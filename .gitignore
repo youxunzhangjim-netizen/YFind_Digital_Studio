@@ -1,0 +1,11 @@
+node_modules/
+dist/
+reports/
+.wrangler/
+.env
+.env.*
+!.env.example
+*.tmp
+
+# Generated single-file preview (includes bundled React).
+Studio.html

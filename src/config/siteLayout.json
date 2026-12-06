@@ -1,0 +1,62 @@
+{
+  "root": {
+    "props": {
+      "title": "YFind Digital Studio",
+      "width": 1152,
+      "gap": 48,
+      "headingFont": "serif"
+    }
+  },
+  "content": [
+    {
+      "type": "Section",
+      "props": {
+        "id": "section-intro",
+        "section": "intro",
+        "heading": "",
+        "body": "",
+        "padding": 0
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "section-products",
+        "section": "products",
+        "heading": "",
+        "body": "",
+        "padding": 0
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "section-services",
+        "section": "services",
+        "heading": "",
+        "body": "",
+        "padding": 0
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "section-policies",
+        "section": "policies",
+        "heading": "",
+        "body": "",
+        "padding": 0
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "section-contact",
+        "section": "contact",
+        "heading": "",
+        "body": "",
+        "padding": 0
+      }
+    }
+  ]
+}

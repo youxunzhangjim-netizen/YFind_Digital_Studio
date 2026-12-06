@@ -1,0 +1,36 @@
+{
+  "name": "yfind-digital-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build && node scripts/local-preview.mjs",
+    "preview": "vite preview --port 4176",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.node.json",
+    "test": "vitest run",
+    "edit": "vite --host 127.0.0.1 --port 5176 --strictPort --open /?edit=1",
+    "verify": "node scripts/verify_all.mjs",
+    "test:browser": "node scripts/editor-browser-check.mjs",
+    "start": "vite --host 127.0.0.1 --port 5176 --strictPort --open /"
+  },
+  "dependencies": {
+    "@puckeditor/core": "0.24.2",
+    "lucide-react": "^0.511.0",
+    "opencc-js": "1.4.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.7",
+    "@types/react": "^19.1.5",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^4.5.0",
+    "playwright": "1.62.1",
+    "tailwindcss": "^4.1.7",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "5.1.2"
+  }
+}

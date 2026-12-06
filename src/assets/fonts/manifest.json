@@ -1,0 +1,42 @@
+[
+  {
+    "file": "newsreader-latin-wght-normal.woff2",
+    "family": "Newsreader",
+    "package": "@fontsource-variable/newsreader",
+    "version": "5.3.0",
+    "source": "https://fontsource.org/fonts/newsreader",
+    "license": "OFL-1.1",
+    "sha256": "62981321d9a3cc7a61a73792729043703fd6112da86e8ec848bb57f088578757",
+    "bytes": 58084
+  },
+  {
+    "file": "newsreader-latin-ext-wght-normal.woff2",
+    "family": "Newsreader",
+    "package": "@fontsource-variable/newsreader",
+    "version": "5.3.0",
+    "source": "https://fontsource.org/fonts/newsreader",
+    "license": "OFL-1.1",
+    "sha256": "ac6fa9ed533278f4c8fd3ae44a1fc78c7df736040237ab86fc1160d020af0af2",
+    "bytes": 36244
+  },
+  {
+    "file": "plus-jakarta-sans-latin-wght-normal.woff2",
+    "family": "Plus Jakarta Sans",
+    "package": "@fontsource-variable/plus-jakarta-sans",
+    "version": "5.3.0",
+    "source": "https://fontsource.org/fonts/plus-jakarta-sans",
+    "license": "OFL-1.1",
+    "sha256": "153fc85b70298beeb1d61a5f723331649e7f23bb77302a66e61cb3e2fbdb5e79",
+    "bytes": 27348
+  },
+  {
+    "file": "plus-jakarta-sans-latin-ext-wght-normal.woff2",
+    "family": "Plus Jakarta Sans",
+    "package": "@fontsource-variable/plus-jakarta-sans",
+    "version": "5.3.0",
+    "source": "https://fontsource.org/fonts/plus-jakarta-sans",
+    "license": "OFL-1.1",
+    "sha256": "38e3b8fd8045048eb311d90170a4429ed2c8f405852dc3d91b5af8452758703f",
+    "bytes": 21728
+  }
+]

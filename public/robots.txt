@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yfind-digital-studio.youxunzhangjim.workers.dev/sitemap.xml

@@ -17,7 +17,6 @@ const ENV = (import.meta as ImportMeta & { env?: Record<string, string | undefin
 export const STUDIO_CONFIG = {
   brandZh: '又尋數位工作室',
   brandEn: 'YFind Digital Studio',
-  brandSeal: '又尋',
   statementDescriptor: 'YFIND DIGITAL STUDIO',
   contactEmail: ENV.VITE_STUDIO_EMAIL || 'youxunzhangjim@gmail.com',
   contactPhoneLocal: ENV.VITE_STUDIO_PHONE || '0928-726-969',

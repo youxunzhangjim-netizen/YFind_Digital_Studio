@@ -200,9 +200,6 @@ export const App: React.FC = () => {
       <header className="sticky top-0 z-30 border-b border-[#3D493F] bg-[#1C241F]/95 backdrop-blur-xs">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
           <a href="#top" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 border-2 border-[#D9B48A] bg-[#332C22]/60 text-[#D9B48A] font-studio-serif text-xs font-bold flex items-center justify-center shrink-0">
-              {STUDIO_CONFIG.brandSeal}
-            </div>
             <div>
               <div className="flex items-baseline gap-2">
                 <span className="font-studio-serif text-base sm:text-lg font-bold tracking-tight text-[#F4F0E6]">

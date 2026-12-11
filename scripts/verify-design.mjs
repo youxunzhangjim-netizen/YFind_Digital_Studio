@@ -38,7 +38,7 @@ try{
   await page.locator('#products').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(reportDir,lang+'-'+width+'-products.png')});
   await page.locator('#policies').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(reportDir,lang+'-'+width+'-policies.png')});
   await page.locator('#contact').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(reportDir,lang+'-'+width+'-contact.png')});
-  assert.equal(await page.locator('#products a[href="https://flavorlab.youxunzhangjim.workers.dev/"]').count(),1);assert.equal(await page.locator('#products [data-purchase-status=free]').count(),1);assert.equal(await page.locator('#products a[href="https://topoboardgame.vercel.app/"]').count(),1);assert.equal(await page.locator('#products a[href="https://store.steampowered.com/app/4894560/Topological_Board_Game/"]').count(),1);assert.deepEqual(errors,[]);rows.push({width,lang,passed:true});await context.close();
+  assert.equal(await page.locator('#products a[href="https://olfactier.yfind.studio/"]').count(),1);assert.equal(await page.locator('#products [data-purchase-status=free]').count(),1);assert.equal(await page.locator('#products a[href="https://topoboardgame.vercel.app/"]').count(),1);assert.equal(await page.locator('#products a[href="https://store.steampowered.com/app/4894560/Topological_Board_Game/"]').count(),1);assert.deepEqual(errors,[]);rows.push({width,lang,passed:true});await context.close();
  }
  fs.writeFileSync(path.join(reportDir,'results.json'),JSON.stringify(rows,null,2));console.log(JSON.stringify({passed:true,scenarios:rows.length,reportDir}));
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}

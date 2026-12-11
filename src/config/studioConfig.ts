@@ -46,12 +46,12 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
     slotCode: 'PRODUCT A',
     category: 'tax_property',
     status: 'live',
-    liveUrl: ENV.VITE_URL_PROPLEDGER || 'https://twproptax.youxunzhangjim.workers.dev/',
+    liveUrl: ENV.VITE_URL_PROPLEDGER || 'https://deedmetric.yfind.studio/',
     name: {
-      zh: '不動產精算局 · PropLedger (2026)',
-      en: 'PropLedger — Cross-Border Real Estate Tax Desk (2026)',
-      fr: 'PropLedger — Bureau Fiscal Immobilier 2026',
-      ja: '不動産精算局 · PropLedger (2026)',
+      zh: '不動產精算局 · DeedMetric (2026)',
+      en: 'DeedMetric — Cross-Border Real Estate Tax Desk (2026)',
+      fr: 'DeedMetric — Bureau Fiscal Immobilier 2026',
+      ja: '不動産精算局 · DeedMetric (2026)',
     },
     tagline: {
       "zh": "五國不動產試算、逐筆公式與專業文件工作台",
@@ -96,12 +96,12 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
     slotCode: 'PRODUCT B',
     category: 'tax_property',
     status: 'live',
-    liveUrl: ENV.VITE_URL_TAXDESK || 'https://twfinmap.youxunzhangjim.workers.dev/',
+    liveUrl: ENV.VITE_URL_TAXDESK || 'https://fiscatlas.yfind.studio/',
     name: {
-      "zh": "跨國生活稅務精算室 · FinMap",
-      "en": "FinMap · International Income Tax",
-      "fr": "FinMap · Fiscalité internationale des revenus",
-      "ja": "FinMap · 国際所得税試算"
+      "zh": "跨國生活稅務精算室 · FiscAtlas",
+      "en": "FiscAtlas · International Income Tax",
+      "fr": "FiscAtlas · Fiscalité internationale des revenus",
+      "ja": "FiscAtlas · 国際所得税試算"
 },
     tagline: {
       "zh": "六國所得稅與生活決策，逐步輸入、公開公式",
@@ -428,18 +428,18 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
   "slotCode": "PRODUCT H",
   "category": "creative_tools",
   "status": "live",
-  "liveUrl": "https://flavorlab.youxunzhangjim.workers.dev/",
+  "liveUrl": "https://olfactier.yfind.studio/",
   "name": {
-    "zh": "FlavorLab 風味矩陣與比例實驗室",
-    "en": "FlavorLab",
-    "fr": "FlavorLab",
-    "ja": "FlavorLab 風味・調合ラボ"
+    "zh": "風味調韻所 · Olfactier",
+    "en": "Olfactier",
+    "fr": "Olfactier",
+    "ja": "風味調韻所 · Olfactier"
   },
   "tagline": {
-    "zh": "料理、飲品與香氛的本機配方實驗室",
-    "en": "A local recipe lab for food, drinks and fragrance",
-    "fr": "Un laboratoire local de recettes et de parfums",
-    "ja": "料理・飲料・香りのローカル調合ラボ"
+    "zh": "料理、飲品與調香的風味調和室",
+    "en": "Flavor & fragrance studio for culinary, beverage and perfumery formulas",
+    "fr": "Atelier d’assemblage pour cuisine, boissons et parfumerie",
+    "ja": "料理・飲料・調香の風味調合アトリエ"
   },
   "summary": {
     "zh": "料理、飲品與調香三領域的瀏覽器工作台：免費探索世界風味、組裝配方、計算基本比例與成本，保存限額內的日誌與收藏。Creator Pro 進階創作與 R&D Studio 專業研發／報表已分級鎖定；資料在本機處理，暫不收款。",

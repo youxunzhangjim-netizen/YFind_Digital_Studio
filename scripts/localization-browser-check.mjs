@@ -44,7 +44,7 @@ try{
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,'studio overflow '+lang);
    }
    await page.goto(origin+'/?lang=es');assert.match(await page.locator('h1').innerText(),/Software web/);
-   await page.getByRole('searchbox').fill('fragancias');assert(await page.getByRole('heading',{name:'FlavorLab',exact:true}).isVisible());
+   await page.getByRole('searchbox').fill('fragancias');assert(await page.getByRole('heading',{name:'Olfactier',exact:true}).isVisible());
   }else{
    await page.locator('[data-language="zh-CN"]').click();await page.waitForFunction(()=>document.documentElement.lang==='zh-Hans');
    assert.match(await page.locator('main').innerText(),/今天，想做点什么/);

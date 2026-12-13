@@ -11,6 +11,7 @@ import {
   Globe,
   Mail,
   MapPin,
+  Menu,
   Phone,
 } from 'lucide-react';
 import { STUDIO_CONFIG, STUDIO_PRODUCTS } from './config/studioConfig';
@@ -193,6 +194,13 @@ export const App: React.FC = () => {
   );
   const layout=parseSiteLayout(layoutFile);
   const sections={intro,contact,products:<ProductShowcase lang={lang} onInquireProduct={handleInquireProduct}/>,services:<ServicesQuotePanel lang={lang} preselectedNote={preselectedNote}/>,policies:<LegalPoliciesSection lang={lang}/>};
+  const siteLinks = [
+    ['#products', pick4(lang, '旗下產品', 'Products', 'Produits', '製品一覧')],
+    ['#services', pick4(lang, '服務與報價', 'Services & Pricing', 'Services & Devis', 'サービス・見積')],
+    ['#policies', pick4(lang, '付款與條款', 'Policies', 'Conditions', '規約・返金')],
+    ['#contact', pick4(lang, '聯絡我們', 'Contact', 'Contact', 'お問い合わせ')],
+  ] as const;
+  const navigationLabel = pick4(lang, '工作室導覽', 'Studio navigation', 'Navigation du studio', 'スタジオのナビゲーション');
   if(LocalEditor&&isLocalEditorHost(window.location.host)&&new URLSearchParams(window.location.search).get('edit')==='1')return <Suspense fallback={<p>載入本機版面編輯器…</p>}><LocalEditor initial={layout} sections={sections}/></Suspense>;
   return (
     <div className="studio-site min-h-screen bg-[#111714] text-[#F4F0E6] flex flex-col">
@@ -222,19 +230,8 @@ export const App: React.FC = () => {
           </a>
 
           <div className="flex flex-wrap items-center gap-3">
-            <nav aria-label="Studio navigation" className="hidden md:flex items-center gap-4 text-xs font-semibold text-[#BEC5BB]">
-              <a href="#products" className="hover:text-[#DBC39C]">
-                {pick4(lang, '旗下產品', 'Products', 'Produits', '製品一覧')}
-              </a>
-              <a href="#services" className="hover:text-[#DBC39C]">
-                {pick4(lang, '服務與報價', 'Services & Pricing', 'Services & Devis', 'サービス・見積')}
-              </a>
-              <a href="#policies" className="hover:text-[#DBC39C]">
-                {pick4(lang, '付款與條款', 'Policies', 'Conditions', '規約・返金')}
-              </a>
-              <a href="#contact" className="hover:text-[#DBC39C]">
-                {pick4(lang, '聯絡我們', 'Contact', 'Contact', 'お問い合わせ')}
-              </a>
+            <nav aria-label={navigationLabel} className="hidden md:flex items-center gap-4 text-xs font-semibold text-[#BEC5BB]">
+              {siteLinks.map(([href, label]) => <a key={href} href={href} className="hover:text-[#DBC39C]">{label}</a>)}
             </nav>
 
             {/* Language selector (default Traditional Chinese) */}
@@ -271,6 +268,26 @@ export const App: React.FC = () => {
                 </button>
               ))}
             </div>
+            <details
+              className="studio-mobile-nav md:hidden"
+              onKeyDown={(event) => {
+                if (event.key !== 'Escape' || !event.currentTarget.open) return;
+                event.currentTarget.open = false;
+                event.currentTarget.querySelector('summary')?.focus();
+              }}
+            >
+              <summary aria-label={navigationLabel}>
+                <Menu size={16} aria-hidden="true" />
+                {pick4(lang, '選單', 'Menu', 'Menu', 'メニュー')}
+              </summary>
+              <nav aria-label={navigationLabel}>
+                {siteLinks.map(([href, label]) => (
+                  <a key={href} href={href} onClick={(event) => event.currentTarget.closest('details')?.removeAttribute('open')}>
+                    {label}
+                  </a>
+                ))}
+              </nav>
+            </details>
           </div>
         </div>
       </header>

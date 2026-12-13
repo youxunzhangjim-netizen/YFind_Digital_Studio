@@ -27,8 +27,33 @@ const rows=[];
 try{
  browser=await chromium.launch();
  for(const width of [1440,390])for(const lang of ['zh-TW','zh-CN','en','fr','es','ja']){
-  const context=await browser.newContext({viewport:{width,height:960}});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(origin+'/?lang='+lang);await page.locator('.studio-hero h1').waitFor();
+  const mobile=width===390;
+  const context=await browser.newContext({viewport:{width,height:960},isMobile:mobile,hasTouch:mobile});
+  await context.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort('blockedbyclient'));
+  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(origin+'/?lang='+lang);await page.locator('.studio-hero h1').waitFor();
   assert.equal(await page.locator('#products article').count(),9);assert.equal(await page.locator('#products [data-purchase-status=unavailable]').count(),8);assert.equal(await page.locator('#products button[disabled]').count(),3);assert.equal(await page.locator('.studio-selected-item').count(),6);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  const menu=page.locator('.studio-mobile-nav');
+  if(mobile){
+   const trigger=menu.locator('summary');
+   await trigger.tap();
+   const menuLinks=menu.locator('nav a');
+   assert.deepEqual(await menuLinks.evaluateAll(elements=>elements.map(el=>el.getAttribute('href'))),['#products','#services','#policies','#contact']);
+   assert.equal(await menuLinks.filter({visible:true}).count(),4);
+   const bounds=await menu.locator('nav').boundingBox();
+   assert(bounds&&bounds.x>=0&&bounds.x+bounds.width<=width);
+   await page.screenshot({path:path.join(reportDir,lang+'-'+width+'-nav.png')});
+   await page.keyboard.press('Escape');
+   assert(!(await menu.evaluate(el=>el.open)));
+   assert(await trigger.evaluate(el=>el===document.activeElement));
+   await trigger.tap();
+   await menu.locator('a[href="#policies"]').tap();
+   assert.equal(new URL(page.url()).hash,'#policies');
+   assert(!(await menu.evaluate(el=>el.open)));
+   await page.evaluate(()=>{history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);});
+  }else{
+   assert.equal(await menu.isVisible(),false);
+   assert.equal(await page.locator('header nav a:visible').count(),4);
+  }
   const support='youxunzhangjim@gmail.com';
   for(const selector of ['[data-merchant-contact]','footer']) {
    const link=page.locator(selector).locator('a[href="mailto:'+support+'"]');

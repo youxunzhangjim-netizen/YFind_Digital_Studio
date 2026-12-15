@@ -429,6 +429,12 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
   "category": "creative_tools",
   "status": "live",
   "liveUrl": ENV.VITE_URL_OLFACTIER || "https://flavorlab.youxunzhangjim.workers.dev/",
+  "launchLabel": {
+    "zh": "免費開啟",
+    "en": "Open for free",
+    "fr": "Ouvrir gratuitement",
+    "ja": "無料で開く"
+  },
   "name": {
     "zh": "風味調韻所 · Olfactier",
     "en": "Olfactier",

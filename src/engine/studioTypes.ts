@@ -42,6 +42,7 @@ export interface StudioProduct {
   category: Exclude<ProductCategory, 'all'>;
   status: 'live' | 'staging';
   liveUrl: string;
+  launchLabel?: MultiLangCopy;
   steamUrl?: string;
   availability?: 'free-to-play';
   name: MultiLangCopy;

@@ -180,7 +180,9 @@ export const ProductShowcase: React.FC<Props> = ({ lang }) => {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#DBC39C] text-[#142018] text-xs font-semibold hover:bg-[#E8D8BC] transition-colors shrink-0"
                       >
-                        {pick4(lang, '前往線上試用', 'Open Live App', 'Ouvrir l’outil', 'オンラインで開く')}
+                        {product.launchLabel
+                          ? pickStudioLang(lang, product.launchLabel)
+                          : pick4(lang, '前往線上試用', 'Open Live App', 'Ouvrir l’outil', 'オンラインで開く')}
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     ) : (

@@ -65,7 +65,10 @@ try{
   await page.locator('#contact').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(reportDir,lang+'-'+width+'-contact.png')});
   assert.equal(await page.locator('#products a[href="https://twfinmap.youxunzhangjim.workers.dev/"]').count(), 1);
   assert.equal(await page.locator('#products a[href="https://twproptax.youxunzhangjim.workers.dev/"]').count(), 1);
-  assert.equal(await page.locator('#products a[href="https://flavorlab.youxunzhangjim.workers.dev/"]').count(),1);assert.equal(await page.locator('#products [data-purchase-status=free]').count(),1);assert.equal(await page.locator('#products a[href="https://topoboardgame.vercel.app/"]').count(),1);assert.equal(await page.locator('#products a[href="https://store.steampowered.com/app/4894560/Topological_Board_Game/"]').count(),1);assert.deepEqual(errors,[]);rows.push({width,lang,passed:true});await context.close();
+  const olfactierLink = page.locator('#products [data-product-id="flavorlab"] a[href="https://flavorlab.youxunzhangjim.workers.dev/"]');
+  const freeLaunchLabels = {'zh-TW':'免費開啟','zh-CN':'免费开启',en:'Open for free',fr:'Ouvrir gratuitement',es:'Abrir gratis',ja:'無料で開く'};
+  assert.equal((await olfactierLink.innerText()).trim(),freeLaunchLabels[lang]);
+  assert.equal(await page.locator('#products [data-purchase-status=free]').count(),1);assert.equal(await page.locator('#products a[href="https://topoboardgame.vercel.app/"]').count(),1);assert.equal(await page.locator('#products a[href="https://store.steampowered.com/app/4894560/Topological_Board_Game/"]').count(),1);assert.deepEqual(errors,[]);rows.push({width,lang,passed:true});await context.close();
  }
  fs.writeFileSync(path.join(reportDir,'results.json'),JSON.stringify(rows,null,2));console.log(JSON.stringify({passed:true,scenarios:rows.length,reportDir}));
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}

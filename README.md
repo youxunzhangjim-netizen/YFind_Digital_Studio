@@ -26,17 +26,17 @@ npm.cmd run edit
 
 | 作品 | 狀態 |
 | --- | --- |
-| PropLedger / twproptax | https://twproptax.youxunzhangjim.workers.dev/ |
-| Cross-Border Tax Desk / twfinmap | https://twfinmap.youxunzhangjim.workers.dev/ |
+| DeedMetric | https://twproptax.youxunzhangjim.workers.dev/ |
+| FiscAtlas | https://twfinmap.youxunzhangjim.workers.dev/ |
 | PubFigure & ClusterCraft | https://pubfigure.youxunzhangjim.workers.dev/ |
 | FirstPrinciples Tech | https://firstprinciples-tech.youxunzhangjim.workers.dev/ |
 | LeverLab | 作品展示，尚未設定公開網址 |
 | Topological Board Game | [網頁版](https://topoboardgame.vercel.app/) · [Steam](https://store.steampowered.com/app/4894560/Topological_Board_Game/)（免費遊玩） |
 | PartnerPets | 桌面作品，尚未提供公開網站或下載連結 |
 | TopoMosaic | 作品展示，尚未設定公開網址 |
-| FlavorLab | https://flavorlab.youxunzhangjim.workers.dev/ （Free 公開版，升級方案鎖定、暫不收款） |
+| Olfactier | https://flavorlab.youxunzhangjim.workers.dev/ （Free 公開版，升級方案鎖定、暫不收款） |
 
-作品介紹及聯絡設定在 `src/config/studioConfig.ts`。PubFigure、FirstPrinciples 已設定公開網址；網址更新或 LeverLab 上線時可用該檔記載的 `VITE_URL_*` 指定實際網址；PartnerPets、TopoMosaic 可在其 catalog 項目填入實際 `liveUrl` 並設 `status: 'live'`。不要把尚未存在的網址先填入。網站會自動計算實際上線數。
+作品介紹及聯絡設定在 `src/config/studioConfig.ts`。FiscAtlas、DeedMetric 與 Olfactier 預設使用可訪問的 Workers 網址，可分別用 `VITE_URL_TAXDESK`、`VITE_URL_PROPLEDGER` 與 `VITE_URL_OLFACTIER` 指定其他已上線的網域。PubFigure、FirstPrinciples 已設定公開網址；網址更新或 LeverLab 上線時可用該檔記載的 `VITE_URL_*` 指定實際網址；PartnerPets、TopoMosaic 可在其 catalog 項目填入實際 `liveUrl` 並設 `status: 'live'`。不要把尚未存在的網址先填入。網站會自動計算實際上線數。
 
 ## 儲存與安全
 
@@ -73,7 +73,7 @@ npm.cmd run edit
 
 ## 綠界正式啟用
 
-程式整合已在 `Monetize/TWPropTax`（中央付款 Worker）及 `Monetize/TWFinMap` 完成；仍需你在 Cloudflare 設 D1 與正式商店 Secrets 才能收款。完整步驟與限制見 [ECPAY_SETUP.md](../personal_sideproject/Monetize/TWPropTax/ECPAY_SETUP.md)。不要將 HashKey、HashIV 或密鑰寫到主站或任何 `VITE_*` 環境變數。
+程式整合已在 `Monetize/DeedMetric`（中央付款 Worker）及 `Monetize/FiscAtlas` 完成；仍需你在 Cloudflare 設 D1 與正式商店 Secrets 才能收款。完整步驟與限制見 [ECPAY_SETUP.md](../personal_sideproject/Monetize/DeedMetric/ECPAY_SETUP.md)。不要將 HashKey、HashIV 或密鑰寫到主站或任何 `VITE_*` 環境變數。
 
 ## 維護與驗證
 

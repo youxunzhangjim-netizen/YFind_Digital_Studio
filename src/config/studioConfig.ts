@@ -46,7 +46,7 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
     slotCode: 'PRODUCT A',
     category: 'tax_property',
     status: 'live',
-    liveUrl: ENV.VITE_URL_PROPLEDGER || 'https://deedmetric.yfind.studio/',
+    liveUrl: ENV.VITE_URL_PROPLEDGER || 'https://twproptax.youxunzhangjim.workers.dev/',
     name: {
       zh: '不動產精算局 · DeedMetric (2026)',
       en: 'DeedMetric — Cross-Border Real Estate Tax Desk (2026)',
@@ -96,7 +96,7 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
     slotCode: 'PRODUCT B',
     category: 'tax_property',
     status: 'live',
-    liveUrl: ENV.VITE_URL_TAXDESK || 'https://fiscatlas.yfind.studio/',
+    liveUrl: ENV.VITE_URL_TAXDESK || 'https://twfinmap.youxunzhangjim.workers.dev/',
     name: {
       "zh": "跨國生活稅務精算室 · FiscAtlas",
       "en": "FiscAtlas · International Income Tax",
@@ -428,7 +428,7 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
   "slotCode": "PRODUCT H",
   "category": "creative_tools",
   "status": "live",
-  "liveUrl": "https://olfactier.yfind.studio/",
+  "liveUrl": ENV.VITE_URL_OLFACTIER || "https://flavorlab.youxunzhangjim.workers.dev/",
   "name": {
     "zh": "風味調韻所 · Olfactier",
     "en": "Olfactier",

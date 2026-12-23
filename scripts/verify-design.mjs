@@ -34,7 +34,14 @@ try{
   assert.equal(await page.locator('#products article').count(),9);assert.equal(await page.locator('#products [data-purchase-status=unavailable]').count(),8);assert.equal(await page.locator('#products button[disabled]').count(),1);assert.equal(await page.locator('.studio-selected-item').count(),6);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert.equal(await page.locator('.studio-hero-description a').count(),2);
   assert.equal(await page.locator('.studio-hero-description a[href="https://deedmetric.yfindstudio.com/"]').count(),1);
-  assert.equal(await page.locator('.studio-hero-description a[href="https://sevenfold.yfindstudio.com/"]').count(),1);
+  const lead = page.locator(".studio-hero-description a").first();
+  assert.equal(await lead.innerText(), "Topological Board Game");
+  assert.equal(await lead.getAttribute("href"), "https://topoboardgame.vercel.app/");
+  assert.equal(await page.locator('#games > ul a[href="https://sevenfold.yfindstudio.com/"]').count(), 1);
+  const leverCopy = await page.locator('.studio-selected-item[href="https://leverlab.yfindstudio.com/"], article[data-product-id="leverlab"]').allTextContents();
+  assert.equal(leverCopy.length, 2);
+  assert(!/俄式挺身|俄挺|planche|front lever|プランシェ/i.test(leverCopy.join(" ")));
+  assert(/伏地挺身|俯卧撑|push-up|pompe|flexión|腕立て伏せ/i.test(leverCopy.join(" ")));
   assert(!/Clarity for|讓複雜的事|LIVE ONLINE|LIVE 線上運作中|PRODUCT [A-I]\b/.test(await page.locator('body').innerText()));
   const menu=page.locator('.studio-mobile-nav');
   if(mobile){

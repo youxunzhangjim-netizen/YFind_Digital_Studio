@@ -64,16 +64,14 @@ export const App: React.FC = () => {
 
   const featureLinks = new Map([
     ['DeedMetric', 'https://deedmetric.yfindstudio.com/'],
-    ['《迴廊七日》', 'https://sevenfold.yfindstudio.com/'],
-    ['《回廊七日》', 'https://sevenfold.yfindstudio.com/'],
-    ['Sevenfold Corridor', 'https://sevenfold.yfindstudio.com/'],
+    ['Topological Board Game', 'https://topoboardgame.vercel.app/'],
   ]);
   const intro = (
     <section className="studio-hero">
       <div className="studio-hero-copy">
         <p className="studio-kicker">{pick4(lang, "軟體與遊戲", "Software and games", "Logiciels et jeux", "ソフトとゲーム")}</p>
         <h1 className="font-studio-serif"><EditableSectionText field="heading">{pick4(lang, "又尋數位工作室", "YFind Digital Studio", "YFind Digital Studio", "YFind Digital Studio")}</EditableSectionText></h1>
-        <p className="studio-hero-description"><EditableSectionText field="body">{pick4(lang, "我在台灣做軟體，也做遊戲。賣房扣掉稅費和房貸，還能拿回多少錢？用 DeedMetric 算算看。想解謎，歡迎來《迴廊七日》的海邊旅館住幾天。", "I make software and games in Taiwan. DeedMetric helps you work out how much you’ll keep after selling a home and paying off the mortgage. If you’re here for a puzzle, check in at the seaside hotel in Sevenfold Corridor.", "Je crée des logiciels et des jeux à Taïwan. Avec DeedMetric, calculez ce qui vous restera après la vente de votre logement et le remboursement du prêt. Envie d’une énigme ? Posez vos valises à l’hôtel de bord de mer de Sevenfold Corridor.", "台湾でソフトとゲームを作っています。家を売って税金を払い、ローンを返したら、いくら手元に残るか。DeedMetric で試算できます。謎解きがお好きなら、Sevenfold Corridor の海辺のホテルへどうぞ。").split(/(DeedMetric|《[迴回]廊七日》|Sevenfold Corridor)/).map((part) => {
+        <p className="studio-hero-description"><EditableSectionText field="body">{pick4(lang, "在 Topological Board Game 裡，棋盤最左邊和最右邊可以只差一步。我在台灣做遊戲，也寫軟體。賣房扣掉稅費、還完房貸，能留下多少錢？用 DeedMetric 算算看。", "In Topological Board Game, the far left and far right of the board can be one move apart. I make games and software in Taiwan. I built DeedMetric to work out how much you keep from a home sale after taxes, fees and the mortgage.", "Dans Topological Board Game, un seul coup peut suffire pour passer du bord gauche au bord droit. Je crée des jeux et des logiciels à Taïwan. Avec DeedMetric, estimez ce qu’il vous restera après la vente de votre logement, une fois les frais, les impôts et le prêt réglés.", "Topological Board Game では、盤の左端から右端まで、たった一手で移動できることがあります。台湾でゲームやソフトを作っています。DeedMetric では、家を売って税金や諸費用を払い、ローンを返した後に残る金額を試算できます。").split(/(Topological Board Game|DeedMetric)/).map((part) => {
           const href = featureLinks.get(part);
           return href ? <a key={part} href={href} target="_blank" rel="noopener noreferrer">{part}</a> : part;
         })}</EditableSectionText></p>

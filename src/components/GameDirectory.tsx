@@ -12,9 +12,16 @@ export function GameDirectory({lang}: {lang: StudioLang}) {
 
   return (
     <section id="games" ref={section} aria-labelledby="games-title" className="mt-14 scroll-mt-24">
-      <h2 id="games-title" className="font-studio-serif text-2xl text-[#F4F0E6]">
-        {pick4(lang, '瀏覽器遊戲', 'Browser games', 'Jeux sur navigateur', 'ブラウザゲーム')}
-      </h2>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <h2 id="games-title" className="font-studio-serif text-2xl text-[#F4F0E6]">
+          {pick4(lang, '瀏覽器遊戲', 'Browser games', 'Jeux sur navigateur', 'ブラウザゲーム')}
+        </h2>
+        <a className="inline-flex items-center gap-2 py-2 text-sm text-[#DBC39C] underline underline-offset-4 hover:text-[#F4F0E6]"
+           href="https://press.yfindstudio.com/" target="_blank" rel="noopener noreferrer">
+          {pick4(lang, '遊戲介紹與媒體包', 'Game press kits', 'Dossiers de presse des jeux', 'ゲームのプレスキット')}
+          <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
+      </div>
       <ul className="mt-4 grid grid-cols-1 gap-x-12 md:grid-cols-2">
         {GAMES.map(({host, title, zh}) => (
           <li key={host} className="border-t border-[#3D493F]">

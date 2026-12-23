@@ -77,6 +77,7 @@ try{
   assert.equal(await page.locator('#learn a[href="https://french.yfindstudio.com/"]').count(),1);
   assert.equal(await page.locator('#learn a[href="https://topolab.yfindstudio.com/"]').count(),1);
   assert.equal(await page.locator('#learn a[href="https://exam.yfindstudio.com/"]').count(),1);
+  assert.equal(await page.locator('#games a[href="https://press.yfindstudio.com/"]:visible').count(),1);
   const games = page.locator('#games > ul a');
   const hosts = await games.evaluateAll(links => links.map(a => new URL(a.href).hostname));
   assert.equal(hosts.length, 18);

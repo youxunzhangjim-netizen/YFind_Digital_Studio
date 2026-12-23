@@ -39,6 +39,10 @@ npm.cmd run edit
 | TopoLab | https://topolab.yfindstudio.com/ |
 | 研數考場 | https://exam.yfindstudio.com/ |
 
+工作室網址 https://yfindstudio.com/ 。遊戲目錄旁的[媒體包](https://press.yfindstudio.com/)提供各作的圖片、下載檔和試玩連結。提報比賽時，Game Press Kit 使用該作的獨立頁，Playable game 使用遊戲本身的網址。
+
+執行 `node scripts/capture-product-links.mjs` 可從五款工具的公開首頁擷取 1200 × 630 分享圖。檢查 `reports/share-previews/` 內的圖片，再將對應的圖片放進各工具的 `public/og-card.png`。腳本不會自行發佈。
+
 主站建置後可用 `node scripts/capture-homepage.mjs` 擷取桌機首頁更新分享圖。更新 `index.html` 分享圖的版本參數，避免舊內容留在快取。
 
 作品介紹及聯絡設定在 `src/config/studioConfig.ts`。VITE_URL_* 可以指定已驗收的公開網址。遊戲目錄與舊存檔入口位於 `src/config/games.ts`。

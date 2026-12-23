@@ -27,7 +27,7 @@ try{
   await page.goto(origin,{waitUntil:'networkidle'});
   assert.equal(await page.locator('html').getAttribute('lang'),studio?'zh-TW':'zh-Hant');
   if(studio){
-   for(const [label,lang,heading] of [['简中','zh-CN','把复杂法规'],['FR','fr','Des outils logiciels'],['ES','es','Software web'],['繁中','zh-TW','把複雜法規']]){
+   for(const [label,lang,heading] of [['简中','zh-CN','又寻数位工作室'],['FR','fr','YFind Digital Studio'],['ES','es','YFind Digital Studio'],['繁中','zh-TW','又尋數位工作室']]){
     await page.getByRole('group',{name:'Language selector'}).getByRole('button',{name:label,exact:true}).click();
     await page.waitForFunction(lang=>document.documentElement.lang===lang,lang);
     assert((await page.locator('h1').innerText()).includes(heading));
@@ -43,8 +43,8 @@ try{
     await page.screenshot({path:'reports/languages-'+lang+'-'+width+'.png'});
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,'studio overflow '+lang);
    }
-   await page.goto(origin+'/?lang=es');assert.match(await page.locator('h1').innerText(),/Software web/);
-   await page.getByRole('searchbox').fill('fragancias');assert(await page.getByRole('heading',{name:'Olfactier',exact:true}).isVisible());
+   await page.goto(origin+'/?lang=es');assert.match(await page.locator('h1').innerText(),/YFind Digital Studio/);
+   await page.getByRole('searchbox').fill('fragancias');assert(await page.locator('#products').getByRole('heading',{name:'Olfactier',exact:true}).isVisible());
   }else{
    await page.locator('[data-language="zh-CN"]').click();await page.waitForFunction(()=>document.documentElement.lang==='zh-Hans');
    assert.match(await page.locator('main').innerText(),/今天，想做点什么/);

@@ -55,15 +55,20 @@ describe('YFind Digital Studio — Project Quote Estimator', () => {
 
 describe('YFind Digital Studio — Product Catalog & URL Safety', () => {
   it('validates live product URLs and blocks unsafe javascript: schemes', () => {
-    expect(sanitizeProductUrl('https://twproptax.youxunzhangjim.workers.dev/')).toBe(
-      'https://twproptax.youxunzhangjim.workers.dev/'
+    expect(sanitizeProductUrl('https://deedmetric.yfindstudio.com/')).toBe(
+      'https://deedmetric.yfindstudio.com/'
     );
-    expect(sanitizeProductUrl('https://twfinmap.youxunzhangjim.workers.dev/')).toBe(
-      'https://twfinmap.youxunzhangjim.workers.dev/'
+    expect(sanitizeProductUrl('https://fiscatlas.yfindstudio.com/')).toBe(
+      'https://fiscatlas.yfindstudio.com/'
     );
     expect(sanitizeProductUrl('javascript:alert(1)')).toBeNull();
     expect(sanitizeProductUrl('')).toBeNull();
-    expect(countLiveProducts(STUDIO_PRODUCTS)).toBe(6);
+    expect(countLiveProducts(STUDIO_PRODUCTS)).toBe(8);
+    const domains = STUDIO_PRODUCTS.filter(p => p.status === 'live').map(p => new URL(p.liveUrl).hostname);
+    expect(domains.sort()).toEqual([
+      'deedmetric.yfindstudio.com', 'firstprinciples.yfindstudio.com', 'fiscatlas.yfindstudio.com',
+      'leverlab.yfindstudio.com', 'olfactier.yfindstudio.com', 'pubfigure.yfindstudio.com', 'topoboardgame.vercel.app', 'topomosaic.yfindstudio.com',
+    ]);
     expect(STUDIO_PRODUCTS).toHaveLength(9);
     expect(STUDIO_PRODUCTS.filter(p => p.status === "staging").every(p => !p.liveUrl)).toBe(true);
     expect(STUDIO_CONFIG.contactEmail).toBe('youxunzhangjim@gmail.com');

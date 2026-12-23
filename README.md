@@ -1,6 +1,6 @@
 # 又尋數位工作室 · YFind Digital Studio
 
-工作室主網站，位於 `selfprojects/YFind_Digital_Studio`；八款產品原始碼仍位於 `personal_sideproject/Monetize`。作品集另列 Topological Board Game（網頁／Steam），共九款；它與 Topomosaic 是不同作品。主站使用 Cloudflare 免費網址，日後可綁定自有網域。
+主站 https://yfindstudio.com/ 位於 `selfprojects/YFind_Digital_Studio`。首頁選列九款作品，另有[學習與練習](https://yfindstudio.com/#learn)和[瀏覽器遊戲](https://yfindstudio.com/#games)兩個目錄。TopoMosaic 同時出現在選集和遊戲目錄。Topological Board Game 另有網頁版和 Steam 版。
 
 ## 開啟本機視覺編輯器
 
@@ -26,17 +26,22 @@ npm.cmd run edit
 
 | 作品 | 狀態 |
 | --- | --- |
-| DeedMetric | https://twproptax.youxunzhangjim.workers.dev/ |
-| FiscAtlas | https://twfinmap.youxunzhangjim.workers.dev/ |
-| PubFigure & ClusterCraft | https://pubfigure.youxunzhangjim.workers.dev/ |
-| FirstPrinciples Tech | https://firstprinciples-tech.youxunzhangjim.workers.dev/ |
-| LeverLab | 作品展示，尚未設定公開網址 |
+| DeedMetric | https://deedmetric.yfindstudio.com/ |
+| FiscAtlas | https://fiscatlas.yfindstudio.com/ |
+| PubFigure & ClusterCraft | https://pubfigure.yfindstudio.com/ |
+| FirstPrinciples Tech | https://firstprinciples.yfindstudio.com/ |
+| LeverLab | https://leverlab.yfindstudio.com/ |
 | Topological Board Game | [網頁版](https://topoboardgame.vercel.app/) · [Steam](https://store.steampowered.com/app/4894560/Topological_Board_Game/)（免費遊玩） |
 | PartnerPets | 桌面作品，尚未提供公開網站或下載連結 |
-| TopoMosaic | 作品展示，尚未設定公開網址 |
-| Olfactier | https://flavorlab.youxunzhangjim.workers.dev/ （Free 公開版，升級方案鎖定、暫不收款） |
+| TopoMosaic | https://topomosaic.yfindstudio.com/ |
+| Olfactier | https://olfactier.yfindstudio.com/ （Free 公開版，升級方案鎖定、暫不收款） |
+| 法語學習室 | https://french.yfindstudio.com/ |
+| TopoLab | https://topolab.yfindstudio.com/ |
+| 研數考場 | https://exam.yfindstudio.com/ |
 
-作品介紹及聯絡設定在 `src/config/studioConfig.ts`。FiscAtlas、DeedMetric 與 Olfactier 預設使用可訪問的 Workers 網址，可分別用 `VITE_URL_TAXDESK`、`VITE_URL_PROPLEDGER` 與 `VITE_URL_OLFACTIER` 指定其他已上線的網域。PubFigure、FirstPrinciples 已設定公開網址；網址更新或 LeverLab 上線時可用該檔記載的 `VITE_URL_*` 指定實際網址；PartnerPets、TopoMosaic 可在其 catalog 項目填入實際 `liveUrl` 並設 `status: 'live'`。不要把尚未存在的網址先填入。網站會自動計算實際上線數。
+主站建置後可用 `node scripts/capture-homepage.mjs` 擷取桌機首頁更新分享圖。更新 `index.html` 分享圖的版本參數，避免舊內容留在快取。
+
+作品介紹及聯絡設定在 `src/config/studioConfig.ts`。VITE_URL_* 可以指定已驗收的公開網址。遊戲目錄與舊存檔入口位於 `src/config/games.ts`。
 
 ## 儲存與安全
 
@@ -47,17 +52,11 @@ npm.cmd run edit
 - 不接受 SVG、HTML 或任意路徑檔案上傳。刪除圖文區塊不會自動刪除原圖，避免破壞其他區塊或備份引用。
 - 開發伺服器不可用公開 tunnel 或 `--host 0.0.0.0` 對外提供；公開部署只使用 `dist`。
 
-## 先使用 Cloudflare 免費網址，之後綁定 .com
+## 正式網域與部署
 
-主站網址：https://yfind-digital-studio.youxunzhangjim.workers.dev/
+主站為 https://yfindstudio.com/ ，www 與 https://yfind-digital-studio.youxunzhangjim.workers.dev/ 亦可到達同一站。網域在 Cloudflare 的 yfind-digital-studio Worker 管理。程式庫 https://github.com/youxunzhangjim-netizen/YFind_Digital_Studio 。
 
-原始碼：https://github.com/youxunzhangjim-netizen/YFind_Digital_Studio
-
-1. 主站可先使用 Cloudflare 提供的 HTTPS 網址，不必先買網域。本機部署執行 `npm.cmd run build`，再執行 `npx.cmd wrangler deploy`；只部署 `dist`，不公開本機編輯器。
-2. 若希望 GitHub 推送後自動更新，在 Cloudflare 的主站 Worker → Settings → Builds 連接上述 repository。Production branch：`main`；Build command：`npm run build`；Deploy command：`npx wrangler deploy`；Root：`/`。本機 CLI 部署不會自動建立 GitHub Builds 連線。
-3. 日後購買自己的 `.com`，將 DNS 託管至 Cloudflare，再到主站 Worker 的 Domains／Domains & Routes 加入 Custom Domain。無須搬移網站或重新開發；也可另外加入 `www`。
-4. 確認新網域與 HTTPS 正常後，更新 `index.html` 的 canonical、`public/sitemap.xml` 及 `public/robots.txt`，再重新部署。需要轉址時另設定舊網址轉往新網址。
-5. 產品仍可保留各自現有網址；日後將 `tax.你的網域.com`、`property.你的網域.com` 綁定對應 Worker，再更新主站連結。產品登入、回呼、CORS 及瀏覽器本機資料需另外處理，主站換網址不會搬移產品資料。
+先執行 `node scripts/verify_all.mjs`。使用 main 分支、根目錄、建置指令 `npm run build`、部署指令 `npx wrangler deploy`。只發佈 dist，編輯器留在本機。調整自訂網域後同步更新 canonical、分享預覽、robots 與 sitemap，保留原 workers.dev 入口供使用者開啟舊資料。
 
 ## 綠界送審聯絡資訊
 
@@ -113,7 +112,7 @@ npm.cmd run test:browser
 
 現用網址可繼續保留，主站只加入口，沒有搬移遊戲或修改 Vercel 專案。官方網站與 Steam 顯示的功能為作品介紹依據；本機 `personal_sideproject/TopologicalBoardGame` 目前是空資料夾，不能當作已取得或審核遊戲原始碼。
 
-買好網域後，可在 Vercel 專案 Settings → Domains 加入 `play.你的網域.com`，再到 Cloudflare DNS 填入 Vercel 為該專案提供的 CNAME，確認 DNS 與 HTTPS 成功後更新主站及 Steam 連結。無須為使用子網域遷移託管平台。網域變更會分開瀏覽器本機儲存、Cookie 與登入來源；切換前需規劃匯出／匯入並更新登入允許來源與回呼網址。
+可在 Vercel 專案 Settings → Domains 加入 `topoboardgame.yfindstudio.com`，再到 Cloudflare DNS 填入 Vercel 為該專案提供的 CNAME，確認 DNS 與 HTTPS 成功後更新主站及 Steam 連結。無須為使用子網域遷移託管平台。網域變更會分開瀏覽器本機儲存、Cookie 與登入來源；切換前需規劃匯出／匯入並更新登入允許來源與回呼網址。
 
 Vercel Hobby 只允許個人非商業用途；若網站用於工作室商業推廣或營利，應依實際用途確認 Pro 或其他合適託管方案，免費遊戲不自動等於符合 Hobby 條款。
 

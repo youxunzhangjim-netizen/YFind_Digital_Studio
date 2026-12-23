@@ -52,7 +52,7 @@ results.push({
   passed: fs.existsSync(assetDir) && !leaked,
 });
 if (results.every((r) => r.passed)) {
-  const browser = spawnSync(process.execPath, ["scripts/verify-design.mjs"], { cwd: root, stdio: "inherit", timeout: 120000 });
+  const browser = spawnSync(process.execPath, ["scripts/verify-design.mjs"], { cwd: root, stdio: "inherit", timeout: 300000 });
   results.push({ check: "desktop/mobile design in six languages", passed: browser.status === 0 });
 }
 fs.mkdirSync(path.join(root, "reports"), { recursive: true });

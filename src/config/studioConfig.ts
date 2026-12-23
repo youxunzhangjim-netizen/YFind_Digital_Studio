@@ -26,10 +26,10 @@ export const STUDIO_CONFIG = {
   businessHoursEn: 'Mon–Fri 10:00–18:00 (UTC+8 Taipei; email replies within 1–2 business days)',
   businessHoursFr: 'Lun–Ven 10h–18h (UTC+8 Taipei ; réponse courriel sous 1–2 jours ouvrables)',
   businessHoursJa: '平日 10:00〜18:00（台湾時間 UTC+8・メール返信 1〜2営業日以内）',
-  locationZh: '台灣 · 線上遠端跨國交付（支援台灣、北美、日本客戶）',
-  locationEn: 'Taiwan · Remote Global Delivery (Taiwan, North America & Japan)',
-  locationFr: 'Taïwan · Livraison à distance internationale (Taïwan, Amérique du Nord, Japon)',
-  locationJa: '台湾拠点・オンライン遠隔対応（台湾・北米・日本）',
+  locationZh: '工作室在台灣，可遠端合作',
+  locationEn: 'Based in Taiwan, available for remote work',
+  locationFr: 'Basé à Taïwan, je travaille à distance.',
+  locationJa: '台湾を拠点にオンラインで対応します。',
   startingFeeTwd: 3_000,
   startingFeeUsd: 95,
   paymentMethods: {
@@ -46,36 +46,36 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
     slotCode: 'PRODUCT A',
     category: 'tax_property',
     status: 'live',
-    liveUrl: ENV.VITE_URL_PROPLEDGER || 'https://twproptax.youxunzhangjim.workers.dev/',
+    liveUrl: ENV.VITE_URL_PROPLEDGER || 'https://deedmetric.yfindstudio.com/',
     name: {
-      zh: '不動產精算局 · DeedMetric (2026)',
-      en: 'DeedMetric — Cross-Border Real Estate Tax Desk (2026)',
-      fr: 'DeedMetric — Bureau Fiscal Immobilier 2026',
-      ja: '不動産精算局 · DeedMetric (2026)',
+      zh: '不動產精算局 · DeedMetric',
+      en: 'DeedMetric',
+      fr: 'DeedMetric',
+      ja: 'DeedMetric',
     },
     tagline: {
-      "zh": "五國不動產試算、逐筆公式與專業文件工作台",
-      "en": "Property calculations, transparent formulas and professional document workflows",
-      "fr": "Calculs immobiliers, formules détaillées et documents professionnels",
-      "ja": "不動産試算・計算式・専門書類のワークスペース"
+      "zh": "買賣房屋的稅費試算",
+      "en": "Taxes and fees on a home sale",
+      "fr": "Frais et taxes lors d’une vente immobilière",
+      "ja": "住宅売買の税金と諸費用"
 },
     summary: {
-      "zh": "涵蓋台灣、加拿大、美國、日本及澳洲的不同試算模組。提供單筆與多物件分析、事務所抬頭報告、台灣土地登記文件與本機 PDF 合併；澳洲含八州／領地居民投資住宅稅費基準。每個模組明列適用範圍。",
-      "en": "Property workflows for Taiwan, Canada, the US, Japan and Australia: individual and portfolio analysis, firm-branded reports, Taiwan registration documents and local PDF merging. Australia covers eight resident-investor state and territory baselines; each module states its limits.",
-      "fr": "Parcours immobiliers pour Taïwan, le Canada, les États-Unis, le Japon et l’Australie : portefeuilles, rapports personnalisés et documents taïwanais avec fusion PDF locale. Huit juridictions australiennes, sous conditions indiquées.",
-      "ja": "台湾・カナダ・米国・日本・豪州の試算。複数物件分析、事務所名入り報告、台湾登記書類、ローカルPDF結合に対応。豪州は全8州・準州の居住者投資住宅モデル。範囲は各画面で明示。"
+      "zh": "輸入成交價，看買方要付多少、賣方能拿回多少。點開稅費可核對算式。",
+      "en": "Enter a sale price to see what the buyer would pay and what the seller would keep. Open any charge to check the calculation.",
+      "fr": "Saisissez le prix de vente pour estimer le total à payer par l’acheteur et le montant net pour le vendeur. Le détail de chaque calcul est disponible.",
+      "ja": "売買価格を入力すると、買主の支払総額と売主の手取り額の目安がわかります。税金や費用ごとに計算式も確認できます。"
 },
     audience: {
-      zh: '地政士／代書・房仲・會計師・律師・跨國屋主',
-      en: 'Tax Advisors · CPAs · Realtors · Lawyers · Homeowners',
-      fr: 'Notaires · Courtiers · CPA · Propriétaires',
-      ja: '税理士・CPA・不動産仲介・オーナー',
+      zh: '屋主、房仲與地政士',
+      en: 'Homeowners and property professionals',
+      fr: 'Propriétaires et professionnels de l’immobilier',
+      ja: '住宅の所有者・不動産実務者',
     },
     freeTierSummary: {
-      zh: '免費線上全區試算與法條公式展開',
-      en: 'Free interactive calculation & formula inspection',
-      fr: 'Calculs gratuits en ligne avec formules détaillées',
-      ja: '無料オンライン試算・計算式確認',
+      zh: '免費試算，可查看各地適用範圍',
+      en: 'Free estimates with coverage notes for each region',
+      fr: 'Estimations gratuites avec les conditions propres à chaque région',
+      ja: '地域ごとの試算条件を無料で確認',
     },
     paidPricingLabel: {
       zh: '屋主 NT$299 起 · 專業版 NT$490/月（US$19/月）',
@@ -84,10 +84,10 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
       ja: 'パス NT$299〜 · プロ版 NT$490/月（US$19/月）',
     },
     highlights: {
-      zh: ['四國語言（繁中／EN／FR／日文）與即時匯率', '買賣雙方與業者雙式平帳總結算表', '專業版支援白標事務所抬頭與無浮水印 PDF'],
-      en: ['4 languages (zh-TW/EN/FR/JA) + live mid-market FX', 'Double-entry party & professional net settlement', 'Pro white-label firm letterhead & clean PDF/CSV'],
-      fr: ['4 langues (zh-TW/EN/FR/JA) + taux FX en direct', 'Bilan net équilibré acheteur / vendeur / intervenants', 'En-tête cabinet marque blanche et PDF sans filigrane'],
-      ja: ['4言語対応（繁中・EN・FR・日本語）＋為替連動', '売買当事者・専門機関の貸借一致精算表', 'プロ版で事務所ヘッダー印字・CSV出力'],
+      zh: ['台灣、加拿大、美國、日本和澳洲各有適用的試算項目', '可切換四種語言，查詢即時匯率', '結算表列出買賣雙方和經手人的收支'],
+      en: ['Coverage varies by country (Taiwan, Canada, the US, Japan and Australia)', 'Four interface languages and live exchange rates', 'The closing statement lists each party’s payments and receipts'],
+      fr: ['Les calculs disponibles varient selon le pays (Taïwan, Canada, États-Unis, Japon ou Australie)', 'Interface en quatre langues et taux de change en direct', 'Le décompte détaille les sommes versées et reçues par chacun'],
+      ja: ['台湾・カナダ・米国・日本・オーストラリアで試算項目が異なります', '4言語に対応し、最新の為替レートを表示', '精算表に取引関係者ごとの入出金を表示'],
     },
     techTags: ['React', 'TypeScript', 'Zod', 'Cloudflare Workers', '4-Lang i18n'],
   },
@@ -96,36 +96,36 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
     slotCode: 'PRODUCT B',
     category: 'tax_property',
     status: 'live',
-    liveUrl: ENV.VITE_URL_TAXDESK || 'https://twfinmap.youxunzhangjim.workers.dev/',
+    liveUrl: ENV.VITE_URL_TAXDESK || 'https://fiscatlas.yfindstudio.com/',
     name: {
       "zh": "跨國生活稅務精算室 · FiscAtlas",
-      "en": "FiscAtlas · International Income Tax",
-      "fr": "FiscAtlas · Fiscalité internationale des revenus",
-      "ja": "FiscAtlas · 国際所得税試算"
+      "en": "FiscAtlas",
+      "fr": "FiscAtlas",
+      "ja": "FiscAtlas"
 },
     tagline: {
-      "zh": "六國所得稅與生活決策，逐步輸入、公開公式",
-      "en": "Income tax and life decisions across six countries, with visible formulas",
-      "fr": "Fiscalité et décisions de vie dans six pays, avec formules visibles",
-      "ja": "6か国の所得税・生活設計と計算過程"
+      "zh": "比較兩地工作的稅後收入",
+      "en": "Take-home pay in two cities",
+      "fr": "Salaire net dans deux villes",
+      "ja": "2都市の手取り額を比較"
 },
     summary: {
-      "zh": "台灣、加拿大、美國、日本、澳洲、法國各國試算與跨國比較分開操作。新增澳洲州與領地、法國 18 大區所得稅基準；提供海外所得 AMT 反推、換匯與單一目前試算保存。各國年度與未計項目在表單內說明。",
-      "en": "Separate national calculators from cross-border comparison for Taiwan, Canada, the US, Japan, Australia and France. Includes Australian jurisdictions, France’s 18-region income-tax baseline, Taiwan overseas-income planning, FX and one saved current calculation. Years and exclusions are explicit.",
-      "fr": "Calculs nationaux séparés des comparaisons pour Taïwan, le Canada, les États-Unis, le Japon, l’Australie et la France. Régions australiennes et 18 régions françaises, planification des revenus étrangers taïwanais, devises et un calcul sauvegardé.",
-      "ja": "台湾・カナダ・米国・日本・豪州・フランスの国内試算と国際比較を分離。豪州各州・準州、フランス18地域、台湾海外所得の逆算、為替と現在の試算1件保存。年度と対象外項目を明示。"
+      "zh": "填入兩份工作的地點和薪資，扣完當地的稅，再換成同一種貨幣來比。",
+      "en": "For two job offers, enter each salary and location. You’ll see both estimates of take-home pay in the same currency.",
+      "fr": "Vous hésitez entre deux postes ? Indiquez le salaire et la ville de chacun pour comparer les revenus nets estimés dans la même devise.",
+      "ja": "転職先の候補が2つあるときは、それぞれの給与と勤務地を入力すると、手取りの見込み額を同じ通貨で比べられます。"
 },
     audience: {
-      zh: '留學生・外派工程師・打工度假・遠端接案・跨國家庭',
-      en: 'Students · Tech Expats · Working Holiday · 1099 / Freelancers',
-      fr: 'Étudiants · Expatriés · PVT · Travailleurs autonomes',
-      ja: '留学生・駐在員・ワーホリ・フリーランス',
+      zh: '海外求職者、留學生與跨國家庭',
+      en: 'People working or studying abroad',
+      fr: 'Personnes qui travaillent ou étudient à l’étranger',
+      ja: '海外で働く人・留学生',
     },
     freeTierSummary: {
-      zh: '免費單國全情境試算與前 2 地 Offer 比較',
-      en: 'Free single-country calculator & 2-city offer compare',
-      fr: 'Calculs gratuits par pays et comparaison 2 villes',
-      ja: '単一国試算・2都市オファー比較は無料',
+      zh: '免費試算單一國家或比較兩座城市',
+      en: 'Free for one country or a comparison of two cities',
+      fr: 'Calcul par pays et comparaison de deux villes gratuits',
+      ja: '1か国の試算と2都市の比較は無料',
     },
     paidPricingLabel: {
       zh: '2026 報稅季通行證 NT$590（US$19 / CA$25 / JP¥2,900）',
@@ -135,16 +135,16 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
     },
     highlights: {
       "zh": [
-            "所得與稅額比較・公式與假設可查看"
+            "台灣、加拿大、美國、日本、澳洲、法國的試算都列出適用年度和未計入的項目"
       ],
       "en": [
-            "Income comparison with inspectable formulas and assumptions"
+            "Each calculator lists the tax year and exclusions for Taiwan, Canada, the US, Japan, Australia or France"
       ],
       "fr": [
-            "Comparaison de revenus avec formules et hypothèses"
+            "Chaque calcul précise l’année fiscale et les éléments exclus pour Taïwan, le Canada, les États-Unis, le Japon, l’Australie ou la France"
       ],
       "ja": [
-            "所得比較・計算式と条件の確認"
+            "台湾・カナダ・米国・日本・オーストラリア・フランスの各試算で対象年度と対象外の項目を明示"
       ]
 },
     techTags: ['React', 'TypeScript', 'Live FX API', '4-Lang i18n'],
@@ -154,36 +154,36 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
     slotCode: 'PRODUCT C',
     category: 'research_hardware',
     status: 'live',
-    liveUrl: ENV.VITE_URL_PUBFIGURE || 'https://pubfigure.youxunzhangjim.workers.dev/',
+    liveUrl: ENV.VITE_URL_PUBFIGURE || 'https://pubfigure.yfindstudio.com/',
     name: {
-      zh: 'PubFigure & ClusterCraft（期刊統計曲線製圖＋全球超算 Slurm 工作台）',
-      en: 'PubFigure & ClusterCraft (Publication Plotting, Curve Fitting & HPC Slurm)',
-      fr: 'PubFigure & ClusterCraft (Graphiques scientifiques, ajustement & Slurm)',
-      ja: 'PubFigure & ClusterCraft（論文統計作図・曲線フィット・HPC Slurm）',
+      zh: 'PubFigure & ClusterCraft',
+      en: 'PubFigure & ClusterCraft',
+      fr: 'PubFigure & ClusterCraft',
+      ja: 'PubFigure & ClusterCraft',
     },
     tagline: {
-      zh: '14 大期刊實寸向量圖、自訂公式擬合、Python SDK 與全球 13 座超算除錯',
-      en: '14 journal vector specs, custom nonlinear fitting, Python SDK & 13 supercomputer presets',
-      fr: '14 gabarits de revues, ajustement non linéaire, SDK Python & 13 supercalculateurs',
-      ja: '14誌規格ベクター図・非線形フィット・Python SDK・世界13スパコン対応',
+      zh: '論文製圖與 Slurm 作業除錯',
+      en: 'Journal figures and Slurm troubleshooting',
+      fr: 'Figures scientifiques et diagnostic des tâches Slurm',
+      ja: '論文の作図とSlurmジョブの診断',
     },
     summary: {
-      zh: '為生醫與理工實驗室設計的本機端工作台：支援 14 大期刊規格、12 種科學圖表、自訂公式加權非線性擬合（IC50/T1）、原始重複誤差傳播、Python 套件（pip install -e ./python）與 Node CLI，並內建國網中心 NCHC／DRAC／NERSC／TACC 超算腳本產生器、自動續跑與本機 MCP Server。',
-      en: 'Browser-local workbench for STEM & biomedical labs: 14 journal presets, 12 chart types, weighted custom-formula nonlinear fitting (IC50/T1), replicate error propagation, installable Python SDK & Node CLI, plus NCHC/DRAC/NERSC/TACC Slurm script builder, sacct auditor & local MCP Server.',
-      fr: 'Atelier local pour laboratoires : 14 revues, 12 types de graphiques, ajustement non linéaire, propagation d’incertitude, SDK Python & CLI Node, générateur Slurm multi-clusters et serveur MCP local.',
-      ja: '14誌規格・12種プロット・加重非線形曲線フィット・誤差伝播・Python SDK/CLI・世界13スパコンSlurm生成＆sacct監査・ローカルMCPサーバーを統合。',
+      zh: '把實驗數據貼進 PubFigure，擬合曲線後，依投稿期刊的欄寬匯出 SVG 圖檔。',
+      en: 'Paste your measurements into PubFigure, fit a curve and export an SVG sized to the journal’s column width.',
+      fr: 'Collez vos mesures dans PubFigure et ajustez une courbe. Le graphique s’exporte en SVG à la largeur de colonne de la revue.',
+      ja: 'PubFigureに実測値を貼り付けて曲線を当てはめ、投稿先の段幅に合わせたSVGを書き出せます。',
     },
     audience: {
-      zh: '理工／生醫研究生・博士後・實驗室主持人 (PI)',
-      en: 'STEM & Biomedical Researchers · PhD Students · Lab PIs',
-      fr: 'Chercheurs · Doctorants · Directeurs de laboratoire',
-      ja: '理工・生命科学系研究者・大学院生・研究室PI',
+      zh: '理工與生醫研究人員',
+      en: 'Science and engineering labs',
+      fr: 'Laboratoires de recherche',
+      ja: '理工系・生命科学系の研究室',
     },
     freeTierSummary: {
-      zh: '免費單面板 SVG 繪圖、Slurm 除錯與開源 MCP',
-      en: 'Free single-panel SVG, Slurm debugger & open-source MCP',
-      fr: 'SVG simple panneau, débogueur Slurm et MCP gratuits',
-      ja: '単パネルSVG・Slurmデバッグ・MCPは無料',
+      zh: '免費製作單張 SVG 圖、檢查 Slurm 作業',
+      en: 'Single-panel SVG figures and Slurm checks are free',
+      fr: 'Graphiques SVG à un panneau et diagnostic Slurm gratuits',
+      ja: '単一パネルのSVG作成とSlurmの診断は無料',
     },
     paidPricingLabel: {
       zh: '個人 Pro US$19（NT$620）· 實驗室 5 席 US$99/年',
@@ -192,10 +192,10 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
       ja: '個人Pro US$19（NT$620）・研究室5席 US$99/年',
     },
     highlights: {
-      zh: ['Welch t-test / ANOVA + Holm 校正與 * / ** / *** 括號', 'DRAC 2026 叢集範本與 sacct 記憶體超額診斷', '支援 Claude / Cursor 串接之本機 MCP Server'],
-      en: ['Built-in Welch t-test / ANOVA + Holm & significance brackets', 'Lab sacct GPU-hour waste & RAM right-sizing audit', 'Local stdio MCP Server for Claude / Cursor / IDE agents'],
-      fr: ['Tests Welch / ANOVA + parenthèses de significativité', 'Audit de gaspillage GPU/RAM sur journaux sacct', 'Serveur MCP local pour agents de code'],
-      ja: ['Welch t検定・ANOVA有意差ブラケット自動描画', 'Lab sacct GPU浪費・メモリ最適化監査', 'Claude / Cursor連携ローカルMCPサーバー同梱'],
+      zh: ['圖上可標示 Welch t 檢定或變異數分析的結果', 'ClusterCraft 可從 sacct 紀錄檢查記憶體用量', '本機 MCP 伺服器可連接 Claude 或 Cursor'],
+      en: ['Mark significant differences on the plot after a Welch t-test or ANOVA', 'ClusterCraft checks memory use in Slurm’s sacct logs', 'A local MCP server connects to Claude or Cursor'],
+      fr: ['Indiquez sur la figure les différences significatives après un test de Welch ou une ANOVA', 'ClusterCraft vérifie la mémoire utilisée dans les journaux sacct de Slurm', 'Le serveur MCP local se connecte à Claude ou à Cursor'],
+      ja: ['Welchのt検定や分散分析の結果をグラフに表示', 'ClusterCraftでSlurmのsacctログからメモリ使用量を確認', 'ローカルのMCPサーバーからClaudeやCursorに接続'],
     },
     techTags: ['Vector SVG', 'Statistics Engine', 'Slurm / HPC', 'MCP Server'],
   },
@@ -204,36 +204,36 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
     slotCode: 'PRODUCT D',
     category: 'research_hardware',
     status: 'live',
-    liveUrl: ENV.VITE_URL_FIRSTPRINCIPLES || 'https://firstprinciples-tech.youxunzhangjim.workers.dev/',
+    liveUrl: ENV.VITE_URL_FIRSTPRINCIPLES || 'https://firstprinciples.yfindstudio.com/',
     name: {
-      zh: 'FirstPrinciples Tech（硬科技投研與 AI／量子採購決策工作台）',
-      en: 'FirstPrinciples Tech (Hard-Tech AI & Quantum Decision Desk)',
-      fr: 'FirstPrinciples Tech (Bureau de décision IA & Quantique)',
-      ja: 'FirstPrinciples Tech（硬科技AI・量子意思決定ワークベンチ）',
+      zh: 'FirstPrinciples Tech',
+      en: 'FirstPrinciples Tech',
+      fr: 'FirstPrinciples Tech',
+      ja: 'FirstPrinciples Tech',
     },
     tagline: {
-      zh: '共同假設下比較 AI 部署 TCO 與量子資源縮放，輸出可追溯決策備忘錄',
-      en: 'Compare AI deployment TCO & quantum scaling under shared assumptions, with traceable memos',
-      fr: 'Comparez le TCO IA et le dimensionnement quantique sous hypothèses partagées',
-      ja: '共通前提でAI配備TCOと量子資源試算を比較し、検証可能なメモを出力',
+      zh: 'AI 硬體成本與量子運算資源試算',
+      en: 'AI hardware costs and quantum resource estimates',
+      fr: 'Coûts du matériel d’IA et ressources de calcul quantique',
+      ja: 'AI機器の費用と量子計算に必要な資源の試算',
     },
     summary: {
-      zh: '面向科技分析師、企業採購與硬體工程師的本機決策工作台：在同一模型與報價假設下比較 H100/H200/B200/MI325X/TPU 容量、Roofline 與 TCO，檢視表面碼錯誤率敏感度、登錄研究證據與反證，一鍵輸出 A4 PDF／Markdown 決策備忘錄，另附合規 arXiv/USPTO 情報管線與可嵌入教學圖表。',
-      en: 'Browser-local hard-tech decision desk for analysts, procurement leads and engineers: compare H100/H200/B200/MI325X/TPU capacity, Roofline and quote-based TCO, inspect quantum surface-code scaling, track reviewed evidence/counter-evidence, and export A4 PDF/Markdown memos.',
-      fr: 'Bureau de décision local pour analystes et acheteurs : comparez capacité, Roofline et TCO de 5 accélérateurs, sensibilité quantique et registre de preuves avec export PDF/Markdown.',
-      ja: '技術アナリスト・調達・エンジニア向けのローカル意思決定デスク。同一前提でAIチップ容量・Roofline・TCOと量子誤り訂正を比較し、証拠付きメモを出力。',
+      zh: '拿到兩款加速卡的報價，用同一個模型比較容量和總成本，再匯出估算依據。',
+      en: 'With quotes for two accelerators, compare capacity and total cost for the same AI model. The exported report includes your assumptions.',
+      fr: 'À partir de deux devis, comparez la capacité et le coût total des accélérateurs pour un même modèle d’IA. Le rapport reprend vos hypothèses.',
+      ja: '2種類のアクセラレータの見積額を入力し、同じAIモデルで容量と総費用を比較できます。試算の前提もレポートに残せます。',
     },
     audience: {
-      zh: '科技分析師／創投・企業 AI 採購決策者・顧問・硬體工程師',
-      en: 'Tech Analysts / VCs · Enterprise AI Procurement · Consultants · Engineers',
-      fr: 'Analystes tech · Achats IA · Consultants · Ingénieurs',
-      ja: '技術アナリスト・企業AI調達・コンサルタント・エンジニア',
+      zh: '硬體工程師、採購與技術分析師',
+      en: 'Hardware engineers, buyers and analysts',
+      fr: 'Ingénieurs, acheteurs et analystes',
+      ja: 'ハードウェア設計・調達・技術調査の担当者',
     },
     freeTierSummary: {
-      zh: '公開版免費使用完整單案評估、證據登錄與 PDF/Markdown/CSV 匯出',
-      en: 'Free public edition with full single-case assessment, evidence log & PDF/Markdown/CSV',
-      fr: 'Édition publique gratuite avec évaluation complète et exports PDF/Markdown/CSV',
-      ja: '公開版で単一案件の比較・証拠記録・PDF/Markdown/CSV出力を無料提供',
+      zh: '免費評估單一案件，記錄資料來源並匯出報告',
+      en: 'Free for individual assessments, source notes and exports',
+      fr: 'Évaluation d’un dossier, suivi des sources et export gratuits',
+      ja: '1案件の評価、出典の記録、書き出しは無料',
     },
     paidPricingLabel: {
       zh: '公開免費版（團隊協作與客製情報服務籌備中，暫不開放購買）',
@@ -242,10 +242,10 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
       ja: '無料公開版（チーム版・カスタム調査は準備中・未販売）',
     },
     highlights: {
-      zh: ['支援 ?embed=1 嵌入 Ghost／Substack 技術文章', 'CSV 參數掃描匯出與客製硬體預設檔', 'Python 管線強制 arXiv ≥3.5s 串行節流與草稿審查鎖'],
-      en: ['Iframe-embeddable (?embed=1) for Ghost / Substack articles', 'CSV parameter sweep & custom accelerator presets', 'Compliant Python pipeline (>=3.5s arXiv throttle, draft-only)'],
-      fr: ['Intégration iframe (?embed=1) pour infolettres techniques', 'Export CSV des balayages et préréglages matériels', 'Pipeline Python conforme arXiv (≥3,5 s) et mode brouillon'],
-      ja: ['?embed=1 で技術ブログ・ニュースレターへ埋込可能', 'CSVパラメータ出力・ハードウェア設定比較', 'arXiv規約準拠のPython自動収集パイプライン'],
+      zh: ['互動圖表可嵌入技術文章', '調整硬體參數後，可將各組估算結果匯出成 CSV', '從 arXiv 整理的研究資料先存成草稿，供編輯審閱'],
+      en: ['Embed interactive charts in an article', 'Export estimates for different hardware settings to CSV', 'Research notes from arXiv stay in draft for review'],
+      fr: ['Intégrez un graphique interactif dans un article', 'Exportez en CSV les résultats de plusieurs configurations matérielles', 'Les notes issues d’arXiv restent en brouillon pour relecture'],
+      ja: ['記事にインタラクティブなグラフを埋め込み', 'ハードウェア設定ごとの試算結果をCSVで出力', 'arXivの論文をまとめた記事は確認用の下書きとして保存'],
     },
     techTags: ['SVG Physics', 'Python Pipeline', 'arXiv / USPTO', 'Embeddable'],
   },
@@ -253,37 +253,37 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
     id: 'leverlab',
     slotCode: 'PRODUCT E',
     category: 'biomechanics',
-    status: ENV.VITE_URL_LEVERLAB ? 'live' : 'staging',
-    liveUrl: ENV.VITE_URL_LEVERLAB || '',
+    status: 'live',
+    liveUrl: ENV.VITE_URL_LEVERLAB || 'https://leverlab.yfindstudio.com/',
     name: {
-      zh: 'LeverLab（徒手健身生物力學與肌腱負荷離線 PWA）',
-      en: 'LeverLab (Calisthenics Biomechanics & Tendon-Safe PWA)',
-      fr: 'LeverLab (Biomécanique Callisthénie PWA hors ligne)',
-      ja: 'LeverLab（自重トレーニング生体力学・腱負荷PWA）',
+      zh: 'LeverLab',
+      en: 'LeverLab',
+      fr: 'LeverLab',
+      ja: 'LeverLab',
     },
     tagline: {
-      zh: 'Winter / de Leva 個別化肩關節力矩求解、Auto-Bridge 進階階梯與 ACWR 監測',
-      en: 'Individualized Planche/Front Lever torque solver, Auto-Bridge ladder & ACWR log',
-      fr: 'Couple d’épaule Planche/Front Lever, progression Auto-Bridge et suivi ACWR',
-      ja: 'プランシェ・フロントレバー肩トルク計算・Auto-Bridge・ACWR監視',
+      zh: '俄式挺身與前水平的肩關節力矩',
+      en: 'Shoulder torque in the planche and front lever',
+      fr: 'Couple à l’épaule en planche et en front lever',
+      ja: 'プランシェとフロントレバーの肩関節トルク',
     },
     summary: {
-      zh: '專為街頭健身與體操選手打造的離線 PWA，透過身高體重或實測肢段長度計算 Planche／Front Lever 靜態肩力矩，並用 6%–10% Auto-Bridge 階梯與 12 週減量課表降低二頭肌肌腱拉傷風險。',
-      en: 'Offline-capable biomechanics PWA solving individualized static shoulder torque (Winter/de Leva ratios or custom tape measurements), 6%–10% Auto-Bridge progressions, 12-week deload mesocycles, and ACWR tendon-spike alerts.',
-      fr: 'PWA hors ligne calculant le couple articulaire statique personnalisé, progressions 6 %–10 % et suivi de charge tendineuse ACWR.',
-      ja: '体格比率または実測値から静的重心・肩トルクを算出し、6〜10%刻みの段階的負荷と12週計画で腱障害リスクを管理するオフラインPWA。',
+      zh: '填入身高和體重，試著把膝蓋從彎曲改成伸直，看看肩關節的預估力矩差多少。',
+      en: 'Enter your height and weight to see how the estimated torque at your shoulders changes as you straighten your legs from a tuck.',
+      fr: 'Indiquez votre taille et votre poids pour estimer comment le couple à l’épaule varie quand vous passez des jambes repliées aux jambes tendues.',
+      ja: '身長と体重を入力し、膝を抱えた姿勢から脚を伸ばしたときに肩関節の推定トルクがどれだけ変わるかを比べられます。',
     },
     audience: {
-      zh: '徒手街頭健身選手・體操訓練者・肌力與體能教練',
-      en: 'Calisthenics Athletes · Gymnasts · Strength Coaches',
-      fr: 'Athlètes callisthénie · Coachs de force',
-      ja: 'キャリステニクス競技者・トレーナー',
+      zh: '徒手健身與體操選手、教練',
+      en: 'Gymnasts, calisthenics athletes and coaches',
+      fr: 'Gymnastes et entraîneurs de callisthénie',
+      ja: '自重トレーニングをする人・体操選手・コーチ',
     },
     freeTierSummary: {
-      zh: '免費標準比例力矩計算、Auto-Bridge 與本機日誌',
-      en: 'Free torque solver, Auto-Bridge & local session log',
-      fr: 'Calculateur de couple, Auto-Bridge et journal gratuits',
-      ja: '標準トルク計算・Auto-Bridge・ログ記録は無料',
+      zh: '免費試算力矩、安排進度及記錄訓練',
+      en: 'Free estimates, progressions and training log',
+      fr: 'Estimations, progressions et carnet d’entraînement gratuits',
+      ja: '試算、練習段階の設定、トレーニング記録は無料',
     },
     paidPricingLabel: {
       zh: '運動員終身 Pro US$29（NT$950）· 教練版 US$99/年',
@@ -292,10 +292,10 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
       ja: '買い切りPro US$29（NT$950）・コーチ版 US$99/年',
     },
     highlights: {
-      zh: ['Winter / de Leva 人體分節力學模型與即時 SVG 骨架', '專業版支援皮尺實測四肢覆寫與 12 週課表 CSV', '免上架 App Store：手機加入主畫面即完全離線運作'],
-      en: ['Winter/de Leva anthropometric model + live SVG body rig', 'Pro custom tape-measured limbs & 12-week mesocycle CSV', 'Installable offline PWA with gym-floor dark/daylight contrast'],
-      fr: ['Modèle anthropométrique Winter/de Leva + schéma SVG', 'Mesures personnalisées et plan 12 semaines CSV (Pro)', 'PWA hors ligne installable sans boutique d’applications'],
-      ja: ['Winter/de Leva生体モデル＋リアルタイムSVG骨格図', '実測値上書き・12週計画CSV出力（Pro）', '完全オフラインPWA・明暗切替対応'],
+      zh: ['調整姿勢時，人體示意圖會跟著改變', 'Auto-Bridge 把兩個動作之間的力矩差分成幾個練習階段', '加入手機主畫面後，離線也能記錄每次訓練'],
+      en: ['The body diagram updates as you change the pose', 'Auto-Bridge breaks the gap between two holds into smaller steps', 'Add it to your home screen to log sessions offline'],
+      fr: ['Le schéma suit les changements de posture', 'Auto-Bridge propose des étapes intermédiaires entre deux positions', 'Ajoutez l’outil à l’écran d’accueil pour noter vos séances hors ligne'],
+      ja: ['姿勢を変えると人体図も更新', 'Auto-Bridgeで2つの姿勢の間に練習段階を設定', 'ホーム画面に追加すればオフラインでも練習を記録可能'],
     },
     techTags: ['Offline PWA', 'Biomechanics', 'SVG Rig', 'ACWR'],
   },
@@ -312,28 +312,28 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
     "ja": "PartnerPets"
   },
   "tagline": {
-    "zh": "雙人桌面寵物房間",
-    "en": "Shared desktop pet room",
-    "fr": "Animaux de bureau partagés",
-    "ja": "二人で共有するデスクトップペット"
+    "zh": "兩個人一起養的桌面寵物",
+    "en": "A desktop pet for two",
+    "fr": "Un animal de bureau à partager à deux",
+    "ja": "ふたりで楽しむデスクトップペット"
   },
   "summary": {
-    "zh": "透明 Electron 桌面寵物房間，提供寵物互動、對話與配對同步；雙人連線需要另設 Socket.IO 橋接服務。",
-    "en": "Transparent Electron pet room with interactions, chat and paired movement. Online pairing requires a separate Socket.IO bridge.",
-    "fr": "Espace Electron transparent avec interactions, messages et synchronisation via un serveur Socket.IO.",
-    "ja": "透明なElectronペットルーム。操作・チャット・同期に対応し、二人の接続にはSocket.IOサーバーが必要です。"
+    "zh": "你在桌面上移動寵物，連線的朋友也看得到。兩人可以在寵物房間裡聊天。",
+    "en": "Move a pet across your desktop and a friend can follow it on theirs. You can chat in the same room.",
+    "fr": "Déplacez l’animal sur votre bureau et votre ami le verra bouger sur le sien. Vous pouvez discuter dans la même pièce.",
+    "ja": "デスクトップでペットを動かすと、相手の画面でも同じように動きます。ペットの部屋でチャットもできます。"
   },
   "audience": {
-    "zh": "桌面互動・雙人陪伴",
-    "en": "Desktop interaction · Shared play",
-    "fr": "Bureau · Jeu partagé",
-    "ja": "デスクトップ・二人の交流"
+    "zh": "想一起養寵物的朋友",
+    "en": "Friends on separate computers",
+    "fr": "Amis sur deux ordinateurs",
+    "ja": "別々のパソコンを使う友人同士"
   },
   "freeTierSummary": {
     "zh": "尚未提供公開網站",
     "en": "No public website yet",
-    "fr": "Site public non disponible",
-    "ja": "公開サイト準備中"
+    "fr": "Le site n’est pas encore public",
+    "ja": "ウェブサイトは未公開です"
   },
   "paidPricingLabel": {
     "zh": "",
@@ -343,16 +343,16 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
   },
   "highlights": {
     "zh": [
-      "雙人桌面寵物房間"
+      "兩台電腦連線前，需另行架設 Socket.IO 伺服器"
     ],
     "en": [
-      "Shared desktop pet room"
+      "Pairing two computers requires a separate Socket.IO server"
     ],
     "fr": [
-      "Animaux de bureau partagés"
+      "La connexion entre les deux ordinateurs nécessite un serveur Socket.IO distinct"
     ],
     "ja": [
-      "二人で共有するデスクトップペット"
+      "2台の接続には別途Socket.IOサーバーが必要です"
     ]
   },
   "techTags": [
@@ -365,8 +365,9 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
   "id": "topomosaic",
   "slotCode": "PRODUCT G",
   "category": "creative_tools",
-  "status": "staging",
-  "liveUrl": "",
+  "status": "live",
+  "liveUrl": "https://topomosaic.yfindstudio.com/",
+  "launchLabel": {"zh":"開始遊戲","en":"Play now","fr":"Jouer","ja":"プレイする"},
   "name": {
     "zh": "TopoMosaic",
     "en": "TopoMosaic",
@@ -374,28 +375,28 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
     "ja": "TopoMosaic"
   },
   "tagline": {
-    "zh": "跨維度彩色邏輯拼圖",
-    "en": "Multidimensional color logic puzzles",
-    "fr": "Puzzles logiques multidimensionnels",
-    "ja": "多次元カラー論理パズル"
+    "zh": "沿著線索填出彩色格子",
+    "en": "A logic puzzle about color sequences",
+    "fr": "Un casse-tête de suites de couleurs",
+    "ja": "色の並びを手がかりに解くパズル"
   },
   "summary": {
-    "zh": "在 2D、3D 與時間維度中解彩色軌跡線索，包含不同格網、邏輯提示、矛盾檢查與本機進度保存。",
-    "en": "Solve ordered color-track clues in 2D, 3D and time, with multiple grids, logical hints, contradiction checks and local saves.",
-    "fr": "Résolvez des indices colorés en 2D, 3D et dans le temps, avec aides logiques et sauvegarde locale.",
-    "ja": "2D・3D・時間軸の色付きヒントを解くパズル。複数格子・論理ヒント・矛盾検出・ローカル保存に対応。"
+    "zh": "每條路徑都標出顏色的先後順序。兩條路徑交會時，哪個顏色能同時符合兩邊的線索？",
+    "en": "Each path gives you a sequence of colors. Where two paths cross, which color fits both clues?",
+    "fr": "Chaque chemin indique une suite de couleurs. À l’intersection de deux chemins, quelle couleur respecte les deux indices ?",
+    "ja": "線ごとに色の順番が決まっています。2本の線が交わるマスには何色が入るでしょうか。"
   },
   "audience": {
-    "zh": "邏輯解謎・空間推理",
-    "en": "Logic puzzles · Spatial reasoning",
-    "fr": "Logique · Raisonnement spatial",
-    "ja": "論理パズル・空間推論"
+    "zh": "喜歡數織與空間推理的玩家",
+    "en": "Fans of grid puzzles",
+    "fr": "Amateurs de jeux de logique",
+    "ja": "マス目を埋めるパズルが好きな人"
   },
   "freeTierSummary": {
-    "zh": "尚未提供公開網站",
-    "en": "No public website yet",
-    "fr": "Site public non disponible",
-    "ja": "公開サイト準備中"
+    "zh": "可在瀏覽器遊玩，進度保存在此裝置",
+    "en": "Play in your browser. Progress stays on this device.",
+    "fr": "Jouez dans votre navigateur. La progression reste sur cet appareil.",
+    "ja": "ブラウザでプレイ。進行状況はこの端末に保存されます。"
   },
   "paidPricingLabel": {
     "zh": "",
@@ -405,16 +406,16 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
   },
   "highlights": {
     "zh": [
-      "跨維度彩色邏輯拼圖"
+      "平面、立體和時間關卡都有提示，也能檢查哪些格子互相矛盾"
     ],
     "en": [
-      "Multidimensional color logic puzzles"
+      "Hints and contradiction checks work on flat grids, in 3D and across time"
     ],
     "fr": [
-      "Puzzles logiques multidimensionnels"
+      "Les indices et la détection des contradictions fonctionnent en 2D, en 3D et dans les grilles temporelles"
     ],
     "ja": [
-      "多次元カラー論理パズル"
+      "平面・立体・時間軸のある問題でヒントと矛盾チェックを利用可能"
     ]
   },
   "techTags": [
@@ -428,7 +429,7 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
   "slotCode": "PRODUCT H",
   "category": "creative_tools",
   "status": "live",
-  "liveUrl": ENV.VITE_URL_OLFACTIER || "https://flavorlab.youxunzhangjim.workers.dev/",
+  "liveUrl": ENV.VITE_URL_OLFACTIER || "https://olfactier.yfindstudio.com/",
   "launchLabel": {
     "zh": "免費開啟",
     "en": "Open for free",
@@ -439,31 +440,31 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
     "zh": "風味調韻所 · Olfactier",
     "en": "Olfactier",
     "fr": "Olfactier",
-    "ja": "風味調韻所 · Olfactier"
+    "ja": "Olfactier"
   },
   "tagline": {
-    "zh": "料理、飲品與調香的風味調和室",
-    "en": "Flavor & fragrance studio for culinary, beverage and perfumery formulas",
-    "fr": "Atelier d’assemblage pour cuisine, boissons et parfumerie",
-    "ja": "料理・飲料・調香の風味調合アトリエ"
+    "zh": "料理、飲品和香氛的配方筆記",
+    "en": "A recipe notebook for food, drinks and fragrances",
+    "fr": "Un carnet de recettes pour la cuisine, les boissons et les parfums",
+    "ja": "料理・飲み物・香りのレシピノート"
   },
   "summary": {
-    "zh": "料理、飲品與調香三領域的瀏覽器工作台：免費探索世界風味、組裝配方、計算基本比例與成本，保存限額內的日誌與收藏。Creator Pro 進階創作與 R&D Studio 專業研發／報表已分級鎖定；資料在本機處理，暫不收款。",
-    "en": "A browser workbench for food, drinks and perfumery. Explore global flavors, assemble recipes, calculate basic ratios and costs, and keep journals within Free limits. Creator Pro tools and R&D Studio research/reports are locked. Data stays local; checkout is disabled.",
-    "fr": "Un atelier pour cuisine, boissons et parfums : styles du monde, recettes, proportions, coûts de base et journal dans les limites Free. Création avancée Creator Pro et R&D Studio verrouillées. Données locales ; paiement désactivé.",
-    "ja": "料理・飲料・調香のブラウザ作業台。世界の風味、配合、基本比率と原価、無料枠内の日誌を利用可能。Creator ProとR&D Studioの高度機能はロック中。データはローカル処理、決済は未開始。"
+    "zh": "調飲料時，把糖漿減一半，就能重新算出各項材料的比例和成本。",
+    "en": "Halve the syrup in a drink recipe to see how the proportions and ingredient cost change.",
+    "fr": "Divisez la quantité de sirop par deux dans une boisson pour voir comment évoluent les proportions et le coût des ingrédients.",
+    "ja": "ドリンクのシロップを半分にすると、材料の割合と原価がどう変わるかを確認できます。"
   },
   "audience": {
-    "zh": "料理創作・調飲・香氛配方實驗",
-    "en": "Cooks · Drink makers · Fragrance experimenters",
-    "fr": "Cuisine · Boissons · Création olfactive",
-    "ja": "料理・ドリンク・香りの創作"
+    "zh": "料理、調飲與調香愛好者",
+    "en": "Cooks, bartenders and perfumers",
+    "fr": "Cuisiniers, barmans et parfumeurs",
+    "ja": "料理や調香を楽しむ人"
   },
   "freeTierSummary": {
-    "zh": "公開 Free 免費版；進階方案已鎖定，暫不收款",
-    "en": "Public Free edition; upgrades locked, checkout disabled",
-    "fr": "Version Free publique ; options payantes verrouillées, paiement désactivé",
-    "ja": "Free版公開中・上位プランはロック中、決済は未開始"
+    "zh": "目前只提供免費版",
+    "en": "Only the free edition is available",
+    "fr": "Seule la version gratuite est disponible",
+    "ja": "現在は無料版のみ公開中"
   },
   "paidPricingLabel": {
     "zh": "",
@@ -473,24 +474,24 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
   },
   "highlights": {
     "zh": [
-      "料理 66、飲品 102、調香 56 組範本；259 項材料",
-      "Free：25 庫存、5 日誌、3 自訂配方",
-      "本機處理與加密備份；升級方案尚未開賣"
+      "可從 66 份料理、102 份飲品、56 份香氛範本和 259 種材料開始調配",
+      "免費版可記錄 25 項庫存、5 篇日誌和 3 份自訂配方",
+      "配方在本機處理，可備份成加密檔案"
     ],
     "en": [
-      "66 cooking, 102 drink and 56 scent templates; 259 materials",
-      "Free: 25 inventory items, 5 journals, 3 custom recipes",
-      "Local processing and encrypted backups; upgrades not on sale"
+      "259 ingredients and templates for 66 dishes, 102 drinks and 56 fragrances",
+      "Save up to 25 inventory items, 5 journal entries and 3 recipes of your own",
+      "Recipes stay on your device. You can save an encrypted backup."
     ],
     "fr": [
-      "66 recettes culinaires, 102 boissons, 56 études olfactives ; 259 matières",
-      "Free : 25 articles, 5 notes de journal, 3 recettes personnelles",
-      "Traitement local et sauvegardes chiffrées ; options non commercialisées"
+      "259 ingrédients et des modèles pour 66 plats, 102 boissons et 56 parfums",
+      "Enregistrez jusqu’à 25 articles en stock, 5 notes et 3 recettes personnelles",
+      "Les recettes restent sur votre appareil. Vous pouvez en faire une sauvegarde chiffrée."
     ],
     "ja": [
-      "料理66・飲料102・香り56のテンプレート、259素材",
-      "Free：在庫25件・日誌5件・独自レシピ3件",
-      "ローカル処理と暗号化バックアップ・上位プランは未発売"
+      "材料259種類と、料理66件・飲み物102件・香り56件のレシピ例",
+      "在庫25件、日誌5件、自作レシピ3件まで保存可能",
+      "レシピは端末内で処理し、暗号化してバックアップ可能"
     ]
   },
   "techTags": [
@@ -515,28 +516,28 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
     "ja": "Topological Board Game"
   },
   "tagline": {
-    "zh": "在不同空間中探索棋局與科學",
-    "en": "Explore strategy and science across different spaces",
-    "fr": "Explorez la stratégie et la science dans différents espaces",
-    "ja": "さまざまな空間で戦略と科学を探る"
+    "zh": "棋盤的邊界也能改",
+    "en": "Familiar games on unusual boards",
+    "fr": "Les jeux classiques sur de nouveaux plateaux",
+    "ja": "盤面を変えて遊ぶ定番ボードゲーム"
   },
   "summary": {
-    "zh": "將西洋棋、圍棋、黑白棋、跳棋與 Hex 帶入不同晶格、維度與拓撲邊界，另提供 Life 與科學 Labs。可從網頁開始探索，或在 Steam 免費遊玩。",
-    "en": "Explore chess, Go, Reversi, Jump and Hex with different lattices, dimensions and topological boundaries, alongside Life and scientific Labs. Start on the web or play free on Steam.",
-    "fr": "Explorez les échecs, le go, Reversi, Jump et Hex sur différentes grilles, dimensions et frontières topologiques, ainsi que Life et les Labs scientifiques. Disponible sur le web et gratuitement sur Steam.",
-    "ja": "チェス・囲碁・リバーシ・Jump・Hexを、異なる格子・次元・位相的境界で探索。Lifeと科学Labsも搭載。Web版またはSteamの無料版で遊べます。"
+    "zh": "把棋盤的左右兩邊接起來，原本相隔最遠的兩格就成了鄰居。試下一盤圍棋，看看邊上的棋子還有幾口氣。",
+    "en": "Join the left and right edges of the board and opposite sides become neighbors. Try a game of Go and count the liberties of a stone on the edge.",
+    "fr": "Reliez les bords gauche et droit du plateau pour que les cases opposées se touchent. Au go, combien de libertés a désormais une pierre près du bord ?",
+    "ja": "盤の左右をつなぐと、両端のマスが隣り合います。囲碁なら、端に置いた石の呼吸点はいくつになるでしょうか。"
   },
   "audience": {
-    "zh": "策略玩家・數學與科學探索",
-    "en": "Strategy players · Math and science explorers",
-    "fr": "Joueurs de stratégie · Exploration scientifique",
-    "ja": "戦略ゲーム・数学と科学の探究"
+    "zh": "喜歡棋類與數學的玩家",
+    "en": "Board game and math enthusiasts",
+    "fr": "Amateurs de jeux de plateau et de maths",
+    "ja": "ボードゲームや数学が好きな人"
   },
   "freeTierSummary": {
-    "zh": "網頁版與 Steam 版已公開",
-    "en": "Web and Steam editions available",
-    "fr": "Versions web et Steam disponibles",
-    "ja": "Web版・Steam版を公開中"
+    "zh": "網頁版與 Steam 版皆可遊玩",
+    "en": "Available on the web and Steam",
+    "fr": "Sur le Web et sur Steam",
+    "ja": "ブラウザとSteamでプレイ可能"
   },
   "paidPricingLabel": {
     "zh": "",
@@ -551,24 +552,24 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
   ],
   "highlights": {
     "zh": [
-      "2D、3D、4D 與時間變體，探索格網與邊界如何改變策略",
-      "經典棋類、Life 與科學 Labs 共用探索平台",
-      "本機訪客對局無須帳號；線上帳號功能可另行使用"
+      "西洋棋、圍棋、黑白棋、跳棋和 Hex 都有不同棋盤可選",
+      "另有 2D、3D、4D 和時間變體，以及 Life 和科學實驗室",
+      "在同一台裝置上對弈不用註冊"
     ],
     "en": [
-      "2D, 3D, 4D and time variants: explore how grids and boundaries change strategy",
-      "Classic board games, Life and scientific Labs in one exploration platform",
-      "Local guest play without an account; online account features are optional"
+      "Choose a board for chess, Go, Reversi, Jump or Hex",
+      "Try 2D, 3D, 4D and time variants, or open Life and the science labs",
+      "Play on the same device without an account"
     ],
     "fr": [
-      "Variantes 2D, 3D, 4D et temporelles : explorez l’effet des grilles et des frontières sur la stratégie",
-      "Jeux classiques, Life et Labs scientifiques sur une même plateforme",
-      "Jeu local en mode invité sans compte ; fonctions de compte en ligne facultatives"
+      "Choisissez un plateau pour les échecs, le go, Reversi, Jump ou Hex",
+      "Variantes en 2D, 3D, 4D et dans le temps, avec Life et les laboratoires scientifiques",
+      "Jouez sur le même appareil sans créer de compte"
     ],
     "ja": [
-      "2D・3D・4D・時間変種で格子や境界による戦略の変化を探究",
-      "古典ボードゲーム・Life・科学Labsを一つの探索プラットフォームに",
-      "ローカルのゲスト対局はアカウント不要。オンラインアカウント機能は任意"
+      "チェス・囲碁・リバーシ・Jump・Hexの盤面を選択",
+      "2D・3D・4D・時間軸のある対局に加え、Lifeと科学実験も収録",
+      "同じ端末での対局はアカウント不要"
     ]
   }
 },

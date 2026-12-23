@@ -16,6 +16,8 @@ import {
 } from 'lucide-react';
 import { STUDIO_CONFIG, STUDIO_PRODUCTS } from './config/studioConfig';
 import { pick4, parseStudioLang, StudioLang } from './engine/studioTypes';
+import { LearningDirectory } from './components/LearningDirectory';
+import { GameDirectory } from './components/GameDirectory';
 import { ProductShowcase } from './components/ProductShowcase';
 import { ServicesQuotePanel } from './components/ServicesQuotePanel';
 import { LegalPoliciesSection } from './components/LegalPoliciesSection';
@@ -36,24 +38,9 @@ export const App: React.FC = () => {
   const [lang, setLang] = useState<StudioLang>(() => readInitialLang());
   useEffect(()=>{document.documentElement.lang=lang;},[lang]);
   const changeLanguage=(next:StudioLang)=>{setLang(next);const url=new URL(window.location.href);url.searchParams.set('lang',next);window.history.replaceState(null,'',url);};
-  const [preselectedNote, setPreselectedNote] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
 
-
-  const handleInquireProduct = (productName: string): void => {
-    setPreselectedNote(
-      pick4(
-        lang,
-        `對產品「${productName}」有興趣，想預約上線通知或討論客製化整合需求。`,
-        `Interested in "${productName}" — requesting launch access or custom integration.`,
-        `Intéressé par « ${productName} » — demande d’accès ou d’intégration.`,
-        `「${productName}」の公開案内またはカスタム導入について相談希望。`
-      )
-    );
-    const el = document.getElementById('services');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
 
   const handleCopyEmail = async (): Promise<void> => {
     try {
@@ -75,18 +62,26 @@ export const App: React.FC = () => {
     }
   };
 
+  const featureLinks = new Map([
+    ['DeedMetric', 'https://deedmetric.yfindstudio.com/'],
+    ['《迴廊七日》', 'https://sevenfold.yfindstudio.com/'],
+    ['《回廊七日》', 'https://sevenfold.yfindstudio.com/'],
+    ['Sevenfold Corridor', 'https://sevenfold.yfindstudio.com/'],
+  ]);
   const intro = (
     <section className="studio-hero">
       <div className="studio-hero-copy">
-        <p className="studio-kicker">YFIND DIGITAL STUDIO · {pick4(lang,'獨立軟體工作室','Independent software studio','Studio logiciel indépendant','独立ソフトウェアスタジオ')}</p>
-        <h1 className="font-studio-serif"><EditableSectionText field="heading">{pick4(lang,'讓複雜的事，\n有清楚的做法。','Clarity for\ncomplex work.','De la clarté\npour vos projets.','複雑な仕事に、\n明確なかたちを。')}</EditableSectionText></h1>
-        <p className="studio-hero-description"><EditableSectionText field="body">{pick4(lang,'從財稅決策、科學研究到風味創作，我們將專業知識做成實用軟體。為獨立工作者與專業團隊，設計值得長期使用的工具。','From tax decisions and scientific research to flavor creation, we turn specialist knowledge into practical software for independent professionals and teams.','De la fiscalité à la recherche et à la création culinaire, nous transformons les connaissances spécialisées en logiciels utiles aux indépendants et aux équipes.','税務判断、科学研究、風味の創作。専門知識を、個人とチームが長く使える実用的なソフトウェアにします。')}</EditableSectionText></p>
-        <div className="studio-hero-actions"><a href="#products" className="studio-primary">{pick4(lang,'探索作品','Explore the work','Découvrir les projets','作品を見る')} <ArrowDownRight className="w-4 h-4"/></a><a href="#services">{pick4(lang,'討論你的專案','Discuss your project','Parlons de votre projet','プロジェクトの相談')} <ArrowUpRight className="w-4 h-4"/></a></div>
+        <p className="studio-kicker">{pick4(lang, "軟體與遊戲", "Software and games", "Logiciels et jeux", "ソフトとゲーム")}</p>
+        <h1 className="font-studio-serif"><EditableSectionText field="heading">{pick4(lang, "又尋數位工作室", "YFind Digital Studio", "YFind Digital Studio", "YFind Digital Studio")}</EditableSectionText></h1>
+        <p className="studio-hero-description"><EditableSectionText field="body">{pick4(lang, "我在台灣做軟體，也做遊戲。賣房扣掉稅費和房貸，還能拿回多少錢？用 DeedMetric 算算看。想解謎，歡迎來《迴廊七日》的海邊旅館住幾天。", "I make software and games in Taiwan. DeedMetric helps you work out how much you’ll keep after selling a home and paying off the mortgage. If you’re here for a puzzle, check in at the seaside hotel in Sevenfold Corridor.", "Je crée des logiciels et des jeux à Taïwan. Avec DeedMetric, calculez ce qui vous restera après la vente de votre logement et le remboursement du prêt. Envie d’une énigme ? Posez vos valises à l’hôtel de bord de mer de Sevenfold Corridor.", "台湾でソフトとゲームを作っています。家を売って税金を払い、ローンを返したら、いくら手元に残るか。DeedMetric で試算できます。謎解きがお好きなら、Sevenfold Corridor の海辺のホテルへどうぞ。").split(/(DeedMetric|《[迴回]廊七日》|Sevenfold Corridor)/).map((part) => {
+          const href = featureLinks.get(part);
+          return href ? <a key={part} href={href} target="_blank" rel="noopener noreferrer">{part}</a> : part;
+        })}</EditableSectionText></p>
+        <div className="studio-hero-actions"><a href="#products" className="studio-primary">{pick4(lang, "軟體作品", "Software", "Logiciels", "ソフト一覧")} <ArrowDownRight className="w-4 h-4"/></a><a href="#learn">{pick4(lang,'學習與練習','Learn and practice','Apprendre et pratiquer','学習と練習')} <ArrowDownRight className="w-4 h-4"/></a><a href="#games">{pick4(lang,'瀏覽器遊戲','Browser games','Jeux sur navigateur','ブラウザゲーム')} <ArrowDownRight className="w-4 h-4"/></a><a href="#services">{pick4(lang, "委託開發", "Request a quote", "Demander un devis", "開発の相談")} <ArrowUpRight className="w-4 h-4"/></a></div>
       </div>
       <aside className="studio-selected" aria-label="Selected products">
-        <p className="studio-kicker">{pick4(lang,'精選作品 · 已公開','Selected work · Live','Sélection · En ligne','公開中の作品')}</p>
-        {STUDIO_PRODUCTS.filter(p=>p.status==='live').map((p,n)=><a key={p.id} href={p.liveUrl} target="_blank" rel="noreferrer" className="studio-selected-item"><span className="studio-project-index">0{n+1}</span><div><h2>{pick4(lang,p.name.zh,p.name.en,p.name.fr,p.name.ja)}</h2><p>{pick4(lang,p.tagline.zh,p.tagline.en,p.tagline.fr,p.tagline.ja)}</p></div><ArrowUpRight aria-hidden="true" className="w-5 h-5"/></a>)}
-        <div className="studio-principles"><span>{pick4(lang,'清楚的計算','Visible calculations','Calculs transparents','計算過程を明確に')}</span><span>{pick4(lang,'有目的的介面','Purposeful interfaces','Interfaces réfléchies','目的に沿う画面')}</span><span>{pick4(lang,'持續維護','Ongoing care','Suivi dans la durée','継続的な改善')}</span></div>
+        <p className="studio-kicker">{pick4(lang, "線上工具", "Online tools", "Outils en ligne", "オンラインツール")}</p>
+        {STUDIO_PRODUCTS.filter(p=>p.status==='live' && p.id!=='topomosaic' && p.id!=='topological-board-game').map((p,n)=><a key={p.id} href={p.liveUrl} target="_blank" rel="noreferrer" className="studio-selected-item"><span className="studio-project-index">0{n+1}</span><div><h2>{pick4(lang,p.name.zh,p.name.en,p.name.fr,p.name.ja)}</h2><p>{pick4(lang,p.tagline.zh,p.tagline.en,p.tagline.fr,p.tagline.ja)}</p></div><ArrowUpRight aria-hidden="true" className="w-5 h-5"/></a>)}
       </aside>
     </section>
   );
@@ -95,16 +90,10 @@ export const App: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-7 space-y-2">
               <span className="font-mono-spec text-[11px] uppercase tracking-widest text-[#FDE68A]">
-                {pick4(lang, '04 · 聯絡又尋數位工作室', '04 · Contact YFind Digital Studio', '04 · Contacter YFind Digital Studio', '04 · お問い合わせ')}
+                {pick4(lang, "04 · 聯絡", "04 · Contact", "04 · Contact", "04 · お問い合わせ")}
               </span>
               <h2 className="font-studio-serif text-xl sm:text-2xl font-bold"><EditableSectionText field="heading">
-                {pick4(
-                  lang,
-                  '有客製化網頁、精算軟體、自動化腳本或企業授權需求？',
-                  'Need a custom web app, quantitative tool, automation pipeline, or team license?',
-                  'Besoin d’une application sur mesure, d’automatisation ou d’une licence d’équipe ?',
-                  'カスタムWeb開発・専門ツール・自動化・法人ライセンスのご相談はこちら'
-                )}
+                {pick4(lang, "想委託開發？來信說說你現在怎麼做，哪一步最花時間。", "Tell me how you do the work today and which step takes the most time.", "Expliquez-moi comment vous travaillez et quelle étape vous prend le plus de temps.", "今の作業の進め方と、いちばん時間がかかるところをお聞かせください。")}
               </EditableSectionText></h2>
               <p className="text-xs text-[#B8C4BA] leading-relaxed"><EditableSectionText field="body">
                 {pick4(
@@ -122,7 +111,7 @@ export const App: React.FC = () => {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CreditCard className="w-3.5 h-3.5 text-[#FDE68A]" />
-                  {pick4(lang, '軟體暫不開放購買；客製服務另行報價', 'Software purchases unavailable; custom work quoted separately', 'Achat logiciel indisponible ; prestations sur devis', 'ソフトウェアは購入停止中・受託は個別見積')}
+                  {pick4(lang, "目前只開放免費版。委託開發另行報價。", "Only free editions are available. I quote custom projects separately.", "Seules les versions gratuites sont disponibles. Développement sur devis.", "現在は無料版のみ公開中です。受託開発は個別にお見積もりします。")}
                 </span>
               </div>
             </div>
@@ -131,7 +120,7 @@ export const App: React.FC = () => {
               <div className="space-y-2">
                 <div>
                   <span className="font-mono-spec text-[10px] uppercase tracking-wider text-[#FDE68A] block">
-                    {pick4(lang, '客服聯絡 Email', 'Customer service email', 'Courriel du service client', 'カスタマーサポートメール')}
+                    {pick4(lang, "聯絡信箱", "Email", "Courriel", "メール")}
                   </span>
                   <span className="font-mono-spec text-sm sm:text-base font-bold text-white break-all">
                     {STUDIO_CONFIG.contactEmail}
@@ -143,7 +132,7 @@ export const App: React.FC = () => {
                     className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-[#1C241F] text-[#DBC39C] text-xs font-bold hover:bg-[#222B24] transition-colors"
                   >
                     <Mail className="w-3.5 h-3.5" />
-                    {pick4(lang, '立即寫信聯絡', 'Send Email', 'Envoyer un courriel', 'メールを送る')}
+                    {pick4(lang, "寫信", "Write an email", "Écrire", "メールを書く")}
                   </a>
                   <button
                     type="button"
@@ -161,7 +150,7 @@ export const App: React.FC = () => {
               <div className="pt-3 border-t border-white/20 space-y-2">
                 <div>
                   <span className="font-mono-spec text-[10px] uppercase tracking-wider text-[#FDE68A] block">
-                    {pick4(lang, '客服與專案聯絡電話', 'Direct Phone (Taiwan UTC+8)', 'Téléphone direct (Taïwan)', 'お問い合わせ電話（台湾）')}
+                    {pick4(lang, "聯絡電話", "Phone", "Téléphone", "電話")}
                   </span>
                   <span className="font-mono-spec text-sm sm:text-base font-bold text-white tabular-nums">
                     {STUDIO_CONFIG.contactPhoneLocal}
@@ -193,12 +182,12 @@ export const App: React.FC = () => {
         </section>
   );
   const layout=parseSiteLayout(layoutFile);
-  const sections={intro,contact,products:<ProductShowcase lang={lang} onInquireProduct={handleInquireProduct}/>,services:<ServicesQuotePanel lang={lang} preselectedNote={preselectedNote}/>,policies:<LegalPoliciesSection lang={lang}/>};
+  const sections={intro,contact,products:<><ProductShowcase lang={lang}/><LearningDirectory lang={lang}/><GameDirectory lang={lang}/></>,services:<ServicesQuotePanel lang={lang}/>,policies:<LegalPoliciesSection lang={lang}/>};
   const siteLinks = [
-    ['#products', pick4(lang, '旗下產品', 'Products', 'Produits', '製品一覧')],
-    ['#services', pick4(lang, '服務與報價', 'Services & Pricing', 'Services & Devis', 'サービス・見積')],
-    ['#policies', pick4(lang, '付款與條款', 'Policies', 'Conditions', '規約・返金')],
-    ['#contact', pick4(lang, '聯絡我們', 'Contact', 'Contact', 'お問い合わせ')],
+    ['#products', pick4(lang, "作品", "Work", "Projets", "作品")],
+    ['#services', pick4(lang, "開發與報價", "Custom work", "Devis", "受託開発")],
+    ['#policies', pick4(lang, "服務條款", "Terms", "Conditions", "利用規約")],
+    ['#contact', pick4(lang, "聯絡", "Contact", "Contact", "お問い合わせ")],
   ] as const;
   const navigationLabel = pick4(lang, '工作室導覽', 'Studio navigation', 'Navigation du studio', 'スタジオのナビゲーション');
   if(LocalEditor&&isLocalEditorHost(window.location.host)&&new URLSearchParams(window.location.search).get('edit')==='1')return <Suspense fallback={<p>載入本機版面編輯器…</p>}><LocalEditor initial={layout} sections={sections}/></Suspense>;
@@ -217,15 +206,6 @@ export const App: React.FC = () => {
                   {STUDIO_CONFIG.brandEn}
                 </span>
               </div>
-              <p className="text-[11px] text-[#BEC5BB] leading-none mt-0.5">
-                {pick4(
-                  lang,
-                  '客製化網頁系統・軟體解決方案・自動化工具建置',
-                  'Custom Web Systems · Software Solutions · Automation Tools',
-                  'Systèmes web · Logiciels métiers · Outils d’automatisation',
-                  'カスタムWeb開発・専門ソフトウェア・自動化ツール'
-                )}
-              </p>
             </div>
           </a>
 
@@ -302,21 +282,12 @@ export const App: React.FC = () => {
             <strong className="text-[#F4F0E6]">
               © 2026 {STUDIO_CONFIG.brandZh} · {STUDIO_CONFIG.brandEn}
             </strong>
-            <span className="ml-2">
-              {pick4(
-                lang,
-                '客製化網頁與系統開發 · 軟體解決方案 · 自動化工具建置',
-                'Custom Web Systems · Software Solutions · Automation Tooling',
-                'Systèmes web · Solutions logicielles · Automatisation',
-                'カスタムWeb開発・ソフトウェアソリューション・自動化ツール'
-              )}
-            </span>
           </div>
           <div className="font-mono-spec text-[11px] flex flex-wrap items-center gap-3">
-            <a href="#products" className="hover:text-[#DBC39C]">{pick4(lang, '旗下產品', 'Products', 'Produits', '製品')}</a>
+            <a href="#products" className="hover:text-[#DBC39C]">{pick4(lang, "作品", "Work", "Projets", "作品")}</a>
             <a href="#services" className="hover:text-[#DBC39C]">{pick4(lang, '報價試算', 'Pricing', 'Tarifs', '見積')}</a>
             <a href="#policies" className="hover:text-[#DBC39C]">{pick4(lang, '退費與隱私條款', 'Refund & Privacy', 'Conditions', '規約')}</a>
-            <span className="inline-flex flex-wrap gap-x-2 gap-y-1 text-sm">{pick4(lang, '客服聯絡 Email', 'Customer service email', 'Courriel du service client', 'カスタマーサポートメール')}<a href={`mailto:${STUDIO_CONFIG.contactEmail}`} className="underline underline-offset-4 break-all hover:text-[#DBC39C]">{STUDIO_CONFIG.contactEmail}</a></span>
+            <span className="inline-flex flex-wrap gap-x-2 gap-y-1 text-sm">{pick4(lang, "聯絡信箱", "Email", "Courriel", "メール")}<a href={`mailto:${STUDIO_CONFIG.contactEmail}`} className="underline underline-offset-4 break-all hover:text-[#DBC39C]">{STUDIO_CONFIG.contactEmail}</a></span>
             <a href={STUDIO_CONFIG.contactPhoneHref} className="hover:text-[#DBC39C] tabular-nums">{STUDIO_CONFIG.contactPhoneLocal}</a>
           </div>
         </div>

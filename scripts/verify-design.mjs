@@ -31,7 +31,11 @@ try{
   const context=await browser.newContext({viewport:{width,height:960},isMobile:mobile,hasTouch:mobile});
   await context.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort('blockedbyclient'));
   const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(origin+'/?lang='+lang);await page.locator('.studio-hero h1').waitFor();
-  assert.equal(await page.locator('#products article').count(),9);assert.equal(await page.locator('#products [data-purchase-status=unavailable]').count(),8);assert.equal(await page.locator('#products button[disabled]').count(),3);assert.equal(await page.locator('.studio-selected-item').count(),6);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  assert.equal(await page.locator('#products article').count(),9);assert.equal(await page.locator('#products [data-purchase-status=unavailable]').count(),8);assert.equal(await page.locator('#products button[disabled]').count(),1);assert.equal(await page.locator('.studio-selected-item').count(),6);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  assert.equal(await page.locator('.studio-hero-description a').count(),2);
+  assert.equal(await page.locator('.studio-hero-description a[href="https://deedmetric.yfindstudio.com/"]').count(),1);
+  assert.equal(await page.locator('.studio-hero-description a[href="https://sevenfold.yfindstudio.com/"]').count(),1);
+  assert(!/Clarity for|讓複雜的事|LIVE ONLINE|LIVE 線上運作中|PRODUCT [A-I]\b/.test(await page.locator('body').innerText()));
   const menu=page.locator('.studio-mobile-nav');
   if(mobile){
    const trigger=menu.locator('summary');
@@ -63,9 +67,30 @@ try{
   await page.locator('#products').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(reportDir,lang+'-'+width+'-products.png')});
   await page.locator('#policies').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(reportDir,lang+'-'+width+'-policies.png')});
   await page.locator('#contact').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(reportDir,lang+'-'+width+'-contact.png')});
-  assert.equal(await page.locator('#products a[href="https://twfinmap.youxunzhangjim.workers.dev/"]').count(), 1);
-  assert.equal(await page.locator('#products a[href="https://twproptax.youxunzhangjim.workers.dev/"]').count(), 1);
-  const olfactierLink = page.locator('#products [data-product-id="flavorlab"] a[href="https://flavorlab.youxunzhangjim.workers.dev/"]');
+  assert.equal(await page.locator('#products a[href="https://fiscatlas.yfindstudio.com/"]').count(), 1);
+  assert.equal(await page.locator('#products a[href="https://deedmetric.yfindstudio.com/"]').count(), 1);
+  for (const name of ['pubfigure','firstprinciples','topomosaic','leverlab']) {
+    assert.equal(await page.locator('#products a[href="https://'+name+'.yfindstudio.com/"]').count(),1);
+  }
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://yfindstudio.com/');
+  await page.locator('.studio-hero-actions a[href="#games"]').click();
+  assert.equal(await page.locator('#learn a[href="https://french.yfindstudio.com/"]').count(),1);
+  assert.equal(await page.locator('#learn a[href="https://topolab.yfindstudio.com/"]').count(),1);
+  assert.equal(await page.locator('#learn a[href="https://exam.yfindstudio.com/"]').count(),1);
+  const games = page.locator('#games > ul a');
+  const hosts = await games.evaluateAll(links => links.map(a => new URL(a.href).hostname));
+  assert.equal(hosts.length, 18);
+  assert.equal(new Set(hosts).size, 18);
+  assert(hosts.every(host => /^[a-z-]+\.yfindstudio\.com$/.test(host)));
+  assert.equal(new URL(page.url()).hash,'#games');
+  await page.locator('#games summary').click();
+  assert.equal(await page.locator('#games details a:visible').count(),24);
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.locator('#games summary').click();
+  await page.locator('#games').evaluate(el => el.scrollIntoView({behavior:'instant',block:'start'}));
+  assert(await page.locator('#games-title').evaluate(el => el.getBoundingClientRect().top>=0));
+  await page.screenshot({path:path.join(reportDir,lang+'-'+width+'-games.png')});
+  const olfactierLink = page.locator('#products [data-product-id="flavorlab"] a[href="https://olfactier.yfindstudio.com/"]');
   const freeLaunchLabels = {'zh-TW':'免費開啟','zh-CN':'免费开启',en:'Open for free',fr:'Ouvrir gratuitement',es:'Abrir gratis',ja:'無料で開く'};
   assert.equal((await olfactierLink.innerText()).trim(),freeLaunchLabels[lang]);
   assert.equal(await page.locator('#products [data-purchase-status=free]').count(),1);assert.equal(await page.locator('#products a[href="https://topoboardgame.vercel.app/"]').count(),1);assert.equal(await page.locator('#products a[href="https://store.steampowered.com/app/4894560/Topological_Board_Game/"]').count(),1);assert.deepEqual(errors,[]);rows.push({width,lang,passed:true});await context.close();

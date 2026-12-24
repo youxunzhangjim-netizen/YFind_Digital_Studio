@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -6,6 +7,12 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 const product="yfind-studio";
 const dist=path.resolve('dist');
+const preview=fs.readFileSync(path.join(dist,"og-card.png"));
+const version=createHash("sha256").update(preview).digest("hex").slice(0,12);
+const filename="og-studio-"+version+".png";
+assert.deepEqual(fs.readFileSync(path.join(dist,filename)),preview);
+assert.equal(preview.readUInt32BE(16),1200);
+assert.equal(preview.readUInt32BE(20),630);
 const reportDir=path.join(os.tmpdir(),product+'-design-qa');
 fs.mkdirSync(reportDir,{recursive:true});
 const mime={'.html':'text/html;charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.webmanifest':'application/manifest+json'};
@@ -34,6 +41,10 @@ try{
   assert.equal(await page.locator('#products article').count(),9);assert.equal(await page.locator('#products [data-purchase-status=unavailable]').count(),8);assert.equal(await page.locator('#products button[disabled]').count(),1);assert.equal(await page.locator('.studio-selected-item').count(),6);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert.equal(await page.locator('.studio-hero-description a').count(),2);
   assert.equal(await page.locator('.studio-hero-description a[href="https://deedmetric.yfindstudio.com/"]').count(),1);
+  for(const selector of ['meta[property="og:image"]','meta[name="twitter:image"]'])
+    assert.equal(await page.locator(selector).getAttribute('content'),'https://yfindstudio.com/'+filename);
+  if(lang==='zh-TW') for(const selector of ['meta[name="description"]','meta[property="og:description"]'])
+    assert.equal(await page.locator(selector).getAttribute('content'),await page.locator('.studio-hero-description').innerText());
   const intro = page.locator(".studio-hero-description");
   assert.deepEqual(await intro.locator("a").allTextContents(), ["DeedMetric", "Topological Board Game"]);
   assert.equal(await intro.locator("a").last().getAttribute("href"), "https://topoboardgame.vercel.app/");

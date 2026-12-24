@@ -21,6 +21,11 @@ for (const m of [...html.matchAll(/<link[^>]*rel="stylesheet"[^>]*>/g)]) {
 }
 async function cssMap(){const map=new Map(); for (const m of html.matchAll(/href="(\/assets\/[^"]+\.css)"/g)) map.set(m[1],await fs.readFile(path.join(root,"dist",m[1]),"utf8"));return map;}
 
+// Preserve the old image path while giving social crawlers a content-specific URL.
+const previewName=html.match(/og-studio-[a-f0-9]{12}\.png/)?.[0];
+if(!previewName) throw new Error('Missing preview image metadata');
+await fs.copyFile("dist/og-card.png","dist/"+previewName);
+
 // Uploaded public artwork must also resolve from a file URL.
 html=html.replaceAll('"/media/', '"./public/media/');
 const openccNotices=(await fs.readFile("node_modules/opencc-js/LICENSE","utf8"))+"\n"+(await fs.readFile("node_modules/opencc-js/THIRD_PARTY_LICENSES.md","utf8"));

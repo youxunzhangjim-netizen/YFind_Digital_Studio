@@ -75,6 +75,8 @@ try{
   await page.locator('#policies').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(reportDir,lang+'-'+width+'-policies.png')});
   await page.locator('#contact').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(reportDir,lang+'-'+width+'-contact.png')});
   assert.equal(await page.locator('#products a[href="https://fiscatlas.yfindstudio.com/"]').count(), 1);
+  assert.match(await page.locator('.studio-selected-item[href="https://fiscatlas.yfindstudio.com/"]').innerText(), /FiscAtlas/);
+  assert.doesNotMatch(await page.locator('body').innerText(), /(?:TW)?FinMap|PropLedger/i);
   assert.equal(await page.locator('#products a[href="https://deedmetric.yfindstudio.com/"]').count(), 1);
   for (const name of ['pubfigure','firstprinciples','topomosaic','leverlab']) {
     assert.equal(await page.locator('#products a[href="https://'+name+'.yfindstudio.com/"]').count(),1);

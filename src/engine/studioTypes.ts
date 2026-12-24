@@ -6,7 +6,7 @@ const simplify=OpenCC.Converter({from:'tw',to:'cn'});
 export function parseStudioLang(raw:string|null):StudioLang {
   return STUDIO_LANGUAGES.includes(raw as StudioLang)?raw as StudioLang:'zh-TW';
 }
-export function simplifiedCopy(text:string):string{return simplify(text);}
+export function simplifiedCopy(text:string):string{return simplify(text.replaceAll('軟體', '软件'));}
 export function spanishCopy(en:string):string {
   const dictionary:Record<string,string>=es;
   if(Object.hasOwn(dictionary,en))return dictionary[en];

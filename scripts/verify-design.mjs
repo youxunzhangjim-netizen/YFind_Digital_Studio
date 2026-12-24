@@ -34,9 +34,10 @@ try{
   assert.equal(await page.locator('#products article').count(),9);assert.equal(await page.locator('#products [data-purchase-status=unavailable]').count(),8);assert.equal(await page.locator('#products button[disabled]').count(),1);assert.equal(await page.locator('.studio-selected-item').count(),6);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert.equal(await page.locator('.studio-hero-description a').count(),2);
   assert.equal(await page.locator('.studio-hero-description a[href="https://deedmetric.yfindstudio.com/"]').count(),1);
-  const lead = page.locator(".studio-hero-description a").first();
-  assert.equal(await lead.innerText(), "Topological Board Game");
-  assert.equal(await lead.getAttribute("href"), "https://topoboardgame.vercel.app/");
+  const intro = page.locator(".studio-hero-description");
+  assert.deepEqual(await intro.locator("a").allTextContents(), ["DeedMetric", "Topological Board Game"]);
+  assert.equal(await intro.locator("a").last().getAttribute("href"), "https://topoboardgame.vercel.app/");
+  if (lang === 'zh-TW') assert.equal(await intro.innerText(), "我在台灣寫軟體，也做遊戲。賣房扣掉稅費、還完房貸，能留下多少錢？用 DeedMetric 算算看。在 Topological Board Game 裡，棋盤最左邊和最右邊可以只差一步。");
   assert.equal(await page.locator('#games > ul a[href="https://sevenfold.yfindstudio.com/"]').count(), 1);
   const leverCopy = await page.locator('.studio-selected-item[href="https://leverlab.yfindstudio.com/"], article[data-product-id="leverlab"]').allTextContents();
   assert.equal(leverCopy.length, 2);

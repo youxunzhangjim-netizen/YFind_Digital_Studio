@@ -15,6 +15,7 @@ it('covers static product and UI Spanish strings',()=>{
 it('uses Traditional Chinese by default and translates dynamic labels',()=>{
  expect(parseStudioLang(null)).toBe('zh-TW');expect(parseStudioLang('xx')).toBe('zh-TW');expect(parseStudioLang('zh-CN')).toBe('zh-CN');
  expect(pick4('zh-CN','產品與報價','Products','Produits','製品')).toBe('产品与报价');
+ expect(pick4('zh-CN','我在台灣寫軟體，也做遊戲。','','','')).toBe('我在台湾写软件，也做游戏。');
  expect(spanishCopy('View All 8 Projects')).toBe('Ver los 8 proyectos');
  expect(spanishCopy('8 products (2 live now)')).toBe('8 productos (2 en línea)');
  expect(filterStudioProducts(STUDIO_PRODUCTS,'all','fragancias').some(p=>p.id==='flavorlab')).toBe(true);

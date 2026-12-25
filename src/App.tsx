@@ -17,6 +17,7 @@ import {
 import { STUDIO_CONFIG, STUDIO_PRODUCTS } from './config/studioConfig';
 import { pick4, parseStudioLang, StudioLang } from './engine/studioTypes';
 import { LearningDirectory } from './components/LearningDirectory';
+import { ResearchBriefsDirectory } from './components/ResearchBriefsDirectory';
 import { GameDirectory } from './components/GameDirectory';
 import { ProductShowcase } from './components/ProductShowcase';
 import { ServicesQuotePanel } from './components/ServicesQuotePanel';
@@ -180,7 +181,7 @@ export const App: React.FC = () => {
         </section>
   );
   const layout=parseSiteLayout(layoutFile);
-  const sections={intro,contact,products:<><ProductShowcase lang={lang}/><LearningDirectory lang={lang}/><GameDirectory lang={lang}/></>,services:<ServicesQuotePanel lang={lang}/>,policies:<LegalPoliciesSection lang={lang}/>};
+  const sections={intro,contact,products:<><ProductShowcase lang={lang}/><LearningDirectory lang={lang}/><ResearchBriefsDirectory lang={lang}/><GameDirectory lang={lang}/></>,services:<ServicesQuotePanel lang={lang}/>,policies:<LegalPoliciesSection lang={lang}/>};
   const siteLinks = [
     ['#products', pick4(lang, "作品", "Work", "Projets", "作品")],
     ['#services', pick4(lang, "開發與報價", "Custom work", "Devis", "受託開発")],

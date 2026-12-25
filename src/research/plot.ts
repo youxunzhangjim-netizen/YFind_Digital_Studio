@@ -1,3 +1,4 @@
+import {english} from './edition';
 import type { Amount } from "../engine/radarTrends";
 
 export const colors=["#eac383","#8acabb","#aabbe9"];
@@ -13,7 +14,7 @@ export function plot(host:HTMLElement,series:Series[],months:string[],unit:strin
   const width=host.clientWidth, compact=width<520, height=compact?222:272;
   const values=series.flatMap(s=>s.values).filter((n):n is number=>n!==null);
   if (!values.length || !width) {
-    host.textContent="這段期間缺少可繪製的值，請改用實際數值或選擇其他市場。";
+    host.textContent=english?"No values to plot. Try actual values or a different region.":"這段期間缺少可繪製的值，請改用實際數值或選擇其他市場。";
     return;
   }
   const ceiling=Math.max(...values,1);
@@ -24,7 +25,7 @@ export function plot(host:HTMLElement,series:Series[],months:string[],unit:strin
   const x=(i:number)=>left+(right-left)*i/(months.length-1);
   const y=(n:number)=>header+(height-footer-header)*(1-n/max);
   const chart=svg("svg",{viewBox:"0 0 "+width+" "+height,width,height,role:"img",
-    "aria-label":series.map(s=>s.label).join("、")+"，"+months[0]+" 至 "+months.at(-1)+"，"+unit+"。詳細數值在逐月明細表。",
+    "aria-label":english?series.map(s=>s.label).join(", ")+", "+months[0]+" to "+months.at(-1)+", "+unit+". Values in the monthly table.":series.map(s=>s.label).join("、")+"，"+months[0]+" 至 "+months.at(-1)+"，"+unit+"。詳細數值在逐月明細表。",
     "stroke-width":1,"stroke-linecap":"round","stroke-linejoin":"round","stroke-miterlimit":2});
   for(let i=0;i<=tickCount;i++) {
     const amount=max*i/tickCount;

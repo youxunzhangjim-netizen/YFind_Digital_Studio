@@ -1,3 +1,4 @@
+import {english as en,href,taiwanNames} from './edition';
 import {comparison, filingDays, filingLink, fiscal, parsePulse, periods, type Filing} from '../engine/radarPulse';
 import {pct} from '../engine/radarTrends';
 import {display} from './markets';
@@ -54,7 +55,7 @@ function init(root:HTMLElement,bio:boolean){
   const query=new URLSearchParams(location.search);
   const sections=['all','statements','news','sales'];
   const initial=query.get('view')??'', filingMonth=query.get('filed')??'';
-  let en=query.get('lang')==='en', filter=sections.includes(initial)?initial:'all',
+  let filter=sections.includes(initial)?initial:'all',
     month=months.includes(filingMonth)?filingMonth:'', term='', limit=5;
   const tr=(zh:string,english:string)=>en?english:zh;
   const issuers=Object.keys(sec.names).length;
@@ -85,8 +86,7 @@ function init(root:HTMLElement,bio:boolean){
   function render(){
     root.lang=en?'en':'zh-Hant';
     const nav=el('div','','pulse-menu');
-    const lang=btn(tr('English','繁體中文'),()=>{en=!en;render();root.querySelector('button')?.focus()});
-    nav.append(el('h2',tr('最新動態','Latest activity')),link(tr('查看完整月報 ↓','Monthly series ↓'),'#trends'),lang);
+    nav.append(el('h2',tr('最新申報與本月暫計','Filings & monthly activity')),link(tr('查看完整月報 ↓','Monthly series ↓'),href('trends')));
     const panel=el('div','','pulse-panel');
     const line=metric(tr('SEC 申報件數','SEC filings'),sec.asOf,filingDays(sec));
     panel.append(line);
@@ -101,7 +101,7 @@ function init(root:HTMLElement,bio:boolean){
       'Tracking '+issuers+' SEC filers. Through '+sec.asOf+', '+current.filter(fiscal).length+' quarterly or annual reports and '+(current.length-current.filter(fiscal).length)+' announcements or amendments this month. '+last.filter(fiscal).length+' quarterly or annual reports in all of '+months[1]+'.'
     ),'pulse-scope');
     const previous=link(tr(Number(months[1].slice(-2))+' 月財報 '+last.filter(fiscal).length+' 份', 'View '+months[1]+' reports'),
-      '?view=statements&filed='+months[1]+(en?'&lang=en':'')+'#filings');
+      '?view=statements&filed='+months[1]+(en?'':'&lang=zh-TW')+'#filings');
     scope.append(' ',previous);
     root.append(scope);
     if(trials){
@@ -160,7 +160,7 @@ function init(root:HTMLElement,bio:boolean){
       table.className=sales?'sales':reports?'reports':'';
       if(location.protocol!=='file:'){
         const url=new URL(location.href);
-        for(const [key,val] of [['view',filter==='all'?'':filter],['filed',sales?'':month],['lang',en?'en':'']]){
+        for(const [key,val] of [['view',filter==='all'?'':filter],['filed',sales?'':month],['lang',en?'':'zh-TW']]){
           if(val)url.searchParams.set(key,val);else url.searchParams.delete(key);
         }
         history.replaceState(null,'',url);
@@ -182,8 +182,8 @@ function init(root:HTMLElement,bio:boolean){
       if(sales){
         for(const s of tw.rows){
           const pair=Object.values(sec.names).find(n=>n.ticker===s.code);
-          if(!match([s.code,s.name,pair?.symbol,pair?.name].join(' '))||++count>limit)continue;
-          const title=el('span',s.code+'　'+s.name);
+          if(!match([s.code,s.name,taiwanNames[s.code],pair?.symbol,pair?.name].join(' '))||++count>limit)continue;
+          const title=link(s.code+'　'+(en?taiwanNames[s.code]??s.name:s.name),href('company',s.code));
           title.append(el('small',s.market+' · '+s.issued));
           row([title,fmt(s.amount,1000),delta(pct(s.amount,s.last)),delta(pct(s.amount,s.year))]);
         }
@@ -195,7 +195,7 @@ function init(root:HTMLElement,bio:boolean){
           const company=sec.names[f.cik];
           if(!f.filed.startsWith(month) || (filter!=='all'&&reports!==fiscal(f)) ||
             !match([company.name,symbol(f),f.form,tw.rows.find(r=>r.code===company.ticker)?.name].join(' ')) || ++count>limit)continue;
-          const name=el('span',symbol(f));name.append(el('small',company.name));
+          const name=link(symbol(f),href('company',company.symbol));name.append(el('small',company.name));
           const date=f.period?(f.start?f.start+' – ':'')+f.period:'—';
           const record=link(f.form+' · '+filingName(f),filingLink(f));
           row([f.filed,name,record,date,...(reports?[fmt(f.revenue,1e6),fmt(f.balance,1e6)]:[])]);

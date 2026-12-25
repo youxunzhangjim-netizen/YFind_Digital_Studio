@@ -15,7 +15,7 @@ try{
    page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
    page.on('pageerror',e=>errors.push(String(e)));
    const file='research/'+name+'.html';
-   await page.goto(live?'https://yfindstudio.com/'+file.slice(0,-5):pathToFileURL(path.resolve(local,file)).href,{waitUntil:'load'});
+   await page.goto((live?'https://yfindstudio.com/'+file.slice(0,-5):pathToFileURL(path.resolve(local,file)).href)+'?tab=filings&lang=zh-TW',{waitUntil:'load'});
    const root=page.locator('#pulse');
    const shot=async(mode)=>{if(w!==320)await page.screenshot({path:out+'/'+which+w+mode+'.png'})};
    const check=async()=>{
@@ -25,7 +25,7 @@ try{
    };
    await shot('home');await check();
    assert.equal(await root.locator('.pulse-metric').count(),2);
-   assert.equal(await page.locator('#trends .trend-plot svg').count(),1);
+   assert.equal(await root.isVisible(),true);
    const tabs=root.locator('.pulse-tabs button');
    const search=root.locator('input');
    await tabs.nth(1).click();
@@ -35,14 +35,14 @@ try{
    await search.fill(which==='semi'?'AMD':'MRNA');
    await check();
    if(await root.locator('.pulse-fields select').inputValue()==='2026-11'){
-    assert.equal(await root.locator('tbody tr a').count(),1);
-    assert.match(await root.locator('tbody tr a').getAttribute('href'),/^https:\/\/www.sec.gov\/Archives\/edgar/);
+    assert.equal(await root.locator('tbody tr td:nth-child(3) a').count(),1);
+    assert.match(await root.locator('tbody tr td:nth-child(3) a').getAttribute('href'),/^https:\/\/www.sec.gov\/Archives\/edgar/);
    }
    await tabs.nth(2).click(); await check();
    await tabs.last().click();await check();await shot('sales');
    await search.fill(which==='semi'?'台積電':'藥華藥');
    assert.equal(await root.locator('tbody tr td:nth-child(2)').count(),1);
-   await root.getByText('English',{exact:true}).click();
+   await page.locator('#mast').getByText('English',{exact:true}).click();
    await check();await tabs.nth(1).click();await check();
    if(which==='bio'){
     await root.locator('summary').first().click();
@@ -50,7 +50,8 @@ try{
     await check();
    }
    await root.locator('.pulse-menu a').click();
-   assert.equal(new URL(page.url()).hash,'#trends');
+   assert.equal(new URL(page.url()).searchParams.get('tab'),'trends');
+   assert.equal(await page.locator('#trends .trend-plot svg').count(),1);
    console.log(which,w,before,'ok');
    await page.close();
   }

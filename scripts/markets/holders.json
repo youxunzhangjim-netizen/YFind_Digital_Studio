@@ -1,0 +1,74 @@
+{
+  "ABBV": [
+    "ABBVIE",
+    "AbbVie Deutschland GmbH & Co. KG"
+  ],
+  "AMGN": [
+    "AMGEN INC",
+    "Amgen Europe B.V."
+  ],
+  "AZN": [
+    "ASTRAZENECA AB",
+    "ASTRAZENECA UK LTD"
+  ],
+  "BIIB": [
+    "BIOGEN",
+    "Biogen Netherlands B.V."
+  ],
+  "BMY": [
+    "BRISTOL MYERS SQUIBB",
+    "Bristol-Myers Squibb Pharma EEIG"
+  ],
+  "LLY": [
+    "ELI LILLY AND CO",
+    "Eli Lilly Nederland B.V."
+  ],
+  "GILD": [
+    "GILEAD SCIENCES INC",
+    "Gilead Sciences Ireland UC",
+    "Gilead Sciences Ireland Unlimited Company"
+  ],
+  "GSK": [
+    "GLAXOSMITHKLINE",
+    "GLAXOSMITHKLINE LLC"
+  ],
+  "JNJ": [
+    "Janssen-Cilag International NV"
+  ],
+  "MRK": [
+    "MERCK SHARP DOHME",
+    "Merck Sharp & Dohme B.V."
+  ],
+  "MRNA": [
+    "Moderna Biotech Spain, S.L."
+  ],
+  "NOVN.SW": [
+    "NOVARTIS",
+    "NOVARTIS PHARMS CORP",
+    "Novartis Europharm Limited"
+  ],
+  "PFE": [
+    "PFIZER",
+    "PFIZER INC",
+    "Pfizer Europe MA EEIG"
+  ],
+  "REGN": [
+    "REGENERON",
+    "Regeneron Ireland Designated Activity Company (DAC)"
+  ],
+  "SNY": [
+    "SANOFI AVENTIS US",
+    "Sanofi B.V.",
+    "Sanofi Winthrop Industrie",
+    "Sanofi-Aventis Ireland Limited"
+  ],
+  "4502.T": [
+    "TAKEDA PHARMS USA",
+    "Takeda Manufacturing Austria AG",
+    "Takeda Pharmaceuticals International AG Ireland",
+    "Takeda Pharmaceuticals International AG Ireland Branch"
+  ],
+  "VRTX": [
+    "Vertex Pharmaceuticals (Ireland) Limited"
+  ]
+}

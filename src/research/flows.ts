@@ -1,3 +1,4 @@
+import {english} from './edition';
 import { flowSplit, type Point } from "../engine/radarTrends";
 
 const NS="http://www.w3.org/2000/svg", W=240, stroke=1, gap=12, row=40;
@@ -15,7 +16,7 @@ export function renderFlow(host:HTMLElement,rows:Point[],end:number,reporter:str
   const grid=document.createElement("div");grid.className="route-grid"+(inbound?" inbound":"");
   const main=document.createElement("strong");main.textContent=reporter;
   const caption=document.createElement("h3");
-  caption.textContent=month+"　"+product+" · "+(inbound?"進口來源":"出口去向");
+  caption.textContent=month+"　"+product+" · "+(english?(inbound?" imports by origin":" exports by destination"):inbound?"進口來源":"出口去向");
   const ribbon=document.createElementNS(NS,"svg");
   const height=entries.length*row;
   // Match the CSS grid rows even when SVG intrinsic aspect ratio would stretch it.
@@ -39,7 +40,7 @@ export function renderFlow(host:HTMLElement,rows:Point[],end:number,reporter:str
     y+=band;
     const link=document.createElement("button");
     link.type="button";
-    const name=part.id==="REST"?"其他合計":label(part.id);
+    const name=part.id==="REST"?(english?"Other":"其他合計"):label(part.id);
     const share=(part.share*100).toFixed(1)+"%";
     link.title=(inbound?name+" → "+reporter:reporter+" → "+name)+" · "+show(part.value)+" "+unit+" · "+share;
     link.setAttribute("aria-label",link.title);
@@ -54,6 +55,6 @@ export function renderFlow(host:HTMLElement,rows:Point[],end:number,reporter:str
   ribbon.append(axis);
   grid.append(main,ribbon,list);
   const text=document.createElement("p");text.className="subtle";
-  text.textContent=(inbound?"各地 → "+reporter:reporter+" → 各地")+"　金額以"+unit+"計。線寬按占比繪製，其他合計含未單列項目。選擇地區可查看走勢。";
+  text.textContent=english?reporter+" · "+unit+". Band width shows trade share. Other includes unallocated amounts. Select a partner to see the series.":(inbound?"各地 → "+reporter:reporter+" → 各地")+"　金額以"+unit+"計。線寬按占比繪製，其他合計含未單列項目。選擇地區可查看走勢。";
   host.replaceChildren(caption,text,grid);
 }

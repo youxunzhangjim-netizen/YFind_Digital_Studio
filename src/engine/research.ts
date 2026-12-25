@@ -1,0 +1,186 @@
+import {z} from 'zod';
+import {type Pulse} from './radarPulse';
+import {pct,type Point} from './radarTrends';
+
+export const rules = {
+  version:'2026.12', inventorySpread:10, dioDays:15, investmentSpread:20, commitmentGrowth:25,
+  grossMarginPoints:3, cashDrop:20, runwayDrop:3, rdGrowth:25, salesChange:10,
+  oldFilingDays:120, yearGap:[350,380], quarterGap:[75,105], peerDays:45, minPeers:3, tradeMove:25, minPartnerShare:2
+} as const;
+const date=z.iso.date(), nullable=z.int().nullable(), number=z.int().optional();
+const statement=z.object({
+  filed:date, period:date, form:z.enum(['10-Q','10-K','20-F','40-F']),
+  accession:z.string().regex(/^\d{10}-\d{2}-\d{6}$/), revenue:nullable, balance:nullable,
+  start:date.nullable(), cost:number,costStart:date.optional(),gross:number,grossStart:date.optional(),
+  cashFlow:number,cashFlowStart:date.optional(),capex:number,capexStart:date.optional(),
+  rd:number,rdStart:date.optional(),purchases:number,tags:z.record(z.string(),z.string())
+}).refine(r=>r.filed>=r.period && (r.start===null)===(r.revenue===null) &&
+  [r.start,r.rdStart,r.costStart,r.grossStart,r.cashFlowStart,r.capexStart].every(s=>!s||s<=r.period));
+const trialState=z.object({posted:date,status:z.string(),measure:z.string().nullable(),
+  completion:z.union([date,z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/)]).nullable()});
+const trial=trialState.extend({id:z.string().regex(/^NCT\d{8}$/),first:date,phase:z.string(),
+  sponsor:z.string(), ticker:z.string(),previous:trialState.optional()});
+const sales=z.object({code:z.string(),month:z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),amount:z.int(),year:nullable});
+const regulator=z.object({
+  asOf:date,rows:z.array(z.object({ticker:z.string(),holder:z.string().min(1),date,label:z.string().min(1),
+    url:z.string().regex(/^https:\/\/(www\.ema\.europa\.eu\/en\/medicines\/human\/|api\.fda\.gov\/drug\/drugsfda\.json\?)[^\s]+$/)}))
+}).refine(x=>x.rows.every(r=>r.date<=x.asOf));
+export type Decision=z.infer<typeof regulator>['rows'][number]&{source:string};
+const feed=z.object({
+  ema:regulator.optional(),fda:regulator.optional(),
+  sec:z.object({history:z.record(z.string(),z.array(statement))}),
+  studies:z.object({asOf:date,rows:z.array(trial)}).optional(),
+  tw:z.object({history:z.record(z.string(),z.array(sales)).optional()})
+});
+export type Report=z.infer<typeof statement>;
+export type Study=z.infer<typeof trial>;
+
+type Sale=Pulse['tw']['rows'][number];
+type Values=ReturnType<typeof calculate>;
+export type Metric=keyof Values;
+export interface Company {
+  id:string; name:string; decisions:Decision[]; studyDate?:string; symbol:string; ticker:string; cik?:string; reports:Report[]; studies:Study[];
+  sale?:Sale; values:Values[]; prior:number; changes:Change[];
+}
+export type Rule='inventory'|'days'|'capex'|'purchases'|'margin'|'cash'|'runway'|'research'|'turn'|'sales'|'slower'|'delay'|'recruitment'|'endpoint';
+export type Change={
+  rule:Rule; date:string; metric:Metric|'sale'|'trial'; from:number|string; to:number|string;
+  delta:number|null; study?:Study; reference?:string; other?:number;
+};
+const elapsed=(a:string,b:string)=>(Date.parse(a)-Date.parse(b))/86400000;
+const inRange=(days:number,range:readonly [number,number])=>days>=range[0]&&days<=range[1];
+const full=(r:Report)=>r.form!=='10-Q';
+const positive=(x:number|null)=>x!==null&&x>0;
+const growth=(a:number|null,b:number|null)=>positive(b)?pct(a,b):null;
+
+export function cashBasis(r:Report,records:Report[],metric:'capex'|'cashFlow'){
+  const key=metric==='capex'?'capexStart':'cashFlowStart';
+  const start=r[key],amount=r[metric];
+  if(!start||amount==null||!r.tags[metric])return null;
+  if(inRange(elapsed(r.period,start)+1,full(r)?rules.yearGap:rules.quarterGap))return {amount};
+  if(full(r))return null;
+  const previous=records.filter(q=>q.form==='10-Q'&&q[key]===start&&q.filed<=r.filed&&
+    q.tags[metric]===r.tags[metric]&&inRange(elapsed(r.period,q.period),rules.quarterGap));
+  const base=previous.length===1?previous[0][metric]:null;
+  return base==null?null:{amount:amount-base,previous:previous[0]};
+}
+
+export function calculate(r:Report,records:Report[],bio:boolean){
+  const cashFlow=cashBasis(r,records,'cashFlow')?.amount??null, capex=cashBasis(r,records,'capex')?.amount??null;
+  const revenue=r.revenue,balance=r.balance;
+  const gross=r.gross!=null&&r.grossStart===r.start?r.gross:
+    revenue!=null&&r.cost!=null&&r.costStart===r.start?revenue-r.cost:null;
+  const margin=gross!=null&&revenue!=null&&revenue>0?100*gross/revenue:null;
+  const useReported=r.cost!==undefined&&r.costStart&&(!r.start||r.costStart===r.start);
+  const cost=useReported?r.cost:(revenue!=null&&gross!=null?revenue-gross:null);
+  const start=useReported?r.costStart:r.start;
+  const days=!bio&&balance!=null&&cost!=null&&cost>0&&start?balance*(elapsed(r.period,start)+1)/cost:null;
+  const burn=bio&&cashFlow!=null&&cashFlow<0?-cashFlow/(full(r)?12:3):null;
+  return {revenue,balance,margin,days,cashFlow,capex,free:cashFlow!=null&&capex!=null?cashFlow-capex:null,
+    purchases:r.purchases??null,rd:r.rd??null,burn,runway:burn&&balance!=null?balance/burn:null};
+}
+
+export function yearIndex(records:Report[]){
+  const [r]=records;
+  if(!r)return -1;
+  const matches=records.filter(q=>q.form===r.form&&q.filed<=r.filed&&inRange(elapsed(r.period,q.period),rules.yearGap));
+  return matches.length===1?records.indexOf(matches[0]):-1;
+}
+
+export function changesFor(c:Company,bio:boolean,asOf:string,salesHistory:Record<string,z.infer<typeof sales>[]>) {
+  const hits:Change[]=[];
+  const [v]=c.values, b=c.values[c.prior], r=c.reports[0];
+  if(v&&b&&elapsed(asOf,r.filed)>=0&&elapsed(asOf,r.filed)<=rules.oldFilingDays){
+    const sales=growth(v.revenue,b.revenue);
+    function add(rule:Rule,metric:Metric,threshold:number,mode:'gap'|'increase'|'decrease'|'absolute'|'fall'|'rise'){
+      const to=v[metric],from=b[metric];
+      if(to===null||from===null)return;
+      const d=['absolute','fall','rise'].includes(mode)?to-from:growth(to,from);
+      if(d===null)return;
+      const pass=mode==='gap'?sales!==null&&d>0&&d-sales>=threshold:
+        mode==='absolute'?Math.abs(d)>=threshold:mode==='fall'||mode==='decrease'?d<=-threshold:d>=threshold;
+      if(pass)hits.push({rule,date:r.filed,metric,from,to,delta:d,other:mode==='gap'?sales??undefined:undefined});
+    }
+    if(bio){
+      add('cash','balance',rules.cashDrop,'decrease');
+      add('runway','runway',rules.runwayDrop,'fall');
+      add('research','rd',rules.rdGrowth,'increase');
+    }else{
+      add('inventory','balance',rules.inventorySpread,'gap');
+      add('days','days',rules.dioDays,'rise');
+      add('capex','capex',rules.investmentSpread,'gap');
+      add('purchases','purchases',rules.commitmentGrowth,'increase');
+      add('margin','margin',rules.grossMarginPoints,'absolute');
+    }
+  }
+  const s=c.sale;
+  if(s&&s.last!==null&&s.last>0){
+    const delta=growth(s.amount,s.last)!,yoy=growth(s.amount,s.year);
+    const flipped=yoy!==null&&delta*yoy<0;
+    if(flipped||Math.abs(delta)>=rules.salesChange)hits.push({rule:flipped?'turn':'sales',date:s.issued,
+      metric:'sale',from:s.last,to:s.amount,delta,other:yoy??undefined});
+    const rates=[0,1,2,3].map(offset=>{
+      const stamp=new Date(Date.UTC(+s.month.slice(0,4),+s.month.slice(5)-1-offset,1)).toISOString().slice(0,7);
+      const month=offset?salesHistory[stamp]?.find(row=>row.code===s.code&&row.month===stamp):s;
+      return month?growth(month.amount,month.year):null;
+    });
+    if(rates.every((n,i)=>n!==null&&(!i||n>rates[i-1]!)))hits.push({rule:'slower',metric:'sale',
+      date:s.issued,from:rates[3]!,to:rates[0]!,delta:rates[0]!-rates[3]!});
+  }
+  for(const study of c.studies){
+    const old=study.previous;
+    if(!old||old.posted>=study.posted)continue;
+    const base={date:study.posted,study,metric:'trial' as const,delta:null};
+    if(old.status!==study.status)hits.push({...base,rule:'recruitment',from:old.status,to:study.status});
+    if(old.completion&&study.completion&&old.completion.length===study.completion.length&&study.completion>old.completion)
+      hits.push({...base,rule:'delay',from:old.completion,to:study.completion});
+    if(old.measure&&study.measure&&old.measure!==study.measure)
+      hits.push({...base,rule:'endpoint',from:old.posted,to:study.posted});
+  }
+  return hits.sort((a,b)=>b.date.localeCompare(a.date));
+}
+
+export function companies(raw:unknown,data:Pulse,bio:boolean){
+  const source=feed.parse(raw), all:Company[]=[];
+  const studies=source.studies?.rows??[];
+  const decisions=['ema','fda'].flatMap(id=>(id==='ema'?source.ema:source.fda)?.rows
+    .map(row=>({...row,source:id==='ema'?'EMA':'FDA'}))??[]).sort((a,b)=>b.date.localeCompare(a.date));
+  if(new Set(studies.map(s=>s.id)).size!==studies.length || studies.some(s=>s.posted>source.studies!.asOf))throw Error('Invalid trial history');
+  const build=(id:string,ticker:string,symbol:string,name:string,cik?:string,sale?:Sale)=>{
+    const reports=(cik?source.sec.history[cik]??[]:[]).sort((a,b)=>b.period.localeCompare(a.period));
+    if(reports.some(r=>r.filed>data.sec.asOf)||new Set(reports.map(r=>r.period)).size!==reports.length)
+      throw Error('Ambiguous statement periods');
+    const c:Company={id,ticker,symbol,name,cik,sale,reports,prior:yearIndex(reports),changes:[],
+      decisions:decisions.filter(r=>r.ticker===ticker), studyDate:source.studies?.asOf,
+      studies:studies.filter(s=>s.ticker===ticker).sort((a,b)=>b.posted.localeCompare(a.posted)),
+      values:reports.map(r=>calculate(r,reports,bio))};
+    c.changes=changesFor(c,bio,data.sec.asOf,source.tw.history??{});
+    all.push(c);
+  };
+  for(const [cik,n] of Object.entries(data.sec.names)){
+    build(n.symbol,n.ticker,n.symbol,n.name,cik,data.tw.rows.find(r=>r.code===n.ticker));
+  }
+  for(const r of data.tw.rows)if(!all.some(c=>c.ticker===r.code))build(r.code,r.code,r.code,r.name,undefined,r);
+  return all.sort((a,b)=>a.symbol.localeCompare(b.symbol));
+}
+
+export function tradeChanges(points:Point[],end:number){
+  const world=points.find(row=>row.id==='ALL')?.values[end];
+  if(!world || end<1)return [];
+  return points.flatMap(row=>{
+    const v=row.values[end],prev=row.values[end-1];
+    if(row.id==='ALL'||v==null||!prev||prev<0||v*100/world<rules.minPartnerShare)return [];
+    const move=pct(v,prev)!;
+    return Math.abs(move)>=rules.tradeMove?[{id:row.id,move,previous:prev,current:v}]:[];
+  }).sort((a,b)=>Math.abs(b.current-b.previous)-Math.abs(a.current-a.previous));
+}
+
+export function benchmark(c:Company,all:Company[],metric:Metric){
+  const r=c.reports[0];
+  if(!r)return null;
+  const values=all.filter(o=>o.id!==c.id&&o.reports[0]?.form===r.form&&
+    Math.abs(elapsed(r.period,o.reports[0].period))<=rules.peerDays)
+    .map(o=>o.values[0][metric]).filter((n):n is number=>n!==null).sort((a,b)=>a-b);
+  const n=values.length;
+  return n<rules.minPeers?null:{n,median:(values[Math.floor((n-1)/2)]+values[Math.floor(n/2)])/2};
+}

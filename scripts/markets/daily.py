@@ -13,6 +13,8 @@ import httpx
 from pydantic import BaseModel, Field, TypeAdapter, model_validator
 
 import registry
+import studies
+import regulatory
 
 HERE = Path(__file__).resolve().parent
 PUBLIC = HERE.parents[1] / "public" / "research"
@@ -113,14 +115,14 @@ class Filing(BaseModel):
     balance: int | None = None
 
 
-def extract(raw: bytes, cik: str, ticker: str, cutoff: date) -> tuple[str, list[Filing]]:
+def extract(raw: bytes, cik: str, ticker: str, cutoff: date, months: int = 2) -> tuple[str, list[Filing]]:
     sub = Submission.model_validate_json(raw)
     symbol = WATCH.aliases.get(ticker, ticker)
     if sub.cik != int(cik) or (sub.tickers and symbol not in sub.tickers):
         raise ValueError(f"Review issuer mapping for {ticker}")
     table = sub.filings.recent
-    start = month_start(cutoff, 2)
-    if len(table.form) >= 1000 and min(table.filingDate) >= start:
+    start = month_start(cutoff, months)
+    if len(table.form) >= 1000 and min(table.filingDate) >= month_start(cutoff, 2):
         raise ValueError("Truncated observation window")
     records = []
     for i, form in enumerate(table.form):
@@ -167,24 +169,80 @@ def add_amounts(facts: Facts, cik: str, filing: Filing, kind: str) -> None:
         filing.balance = balance.pop()
 
 
+# Values remain in the filing's original USD units. Cash flow is often cumulative.
+# Keep its start rather than comparing three months with six or nine.
+FACTS = {
+    "cost": ("CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold", "CostOfSales"),
+    "gross": ("GrossProfit",),
+    "rd": ("ResearchAndDevelopmentExpense",),
+    "cashFlow": ("NetCashProvidedByUsedInOperatingActivities", "CashFlowsFromUsedInOperatingActivities"),
+    "capex": ("PaymentsToAcquirePropertyPlantAndEquipment", "PurchaseOfPropertyPlantAndEquipment"),
+    "purchases": ("UnconditionalPurchaseObligation",),
+}
+
+
+def financial_history(facts, filing):
+    q = filing.form == "10-Q"
+    out = filing.model_dump(mode="json")
+    out["tags"] = {}
+    for key, tags in FACTS.items():
+        values = {}
+        for ns in ('us-gaap', 'ifrs-full'):
+            concepts = facts.facts.get(ns, {})
+            for tag in tags:
+                if tag not in concepts:
+                    continue
+                for raw in concepts[tag].units.get("USD", []):
+                    if raw.get("accn") != filing.accession:
+                        continue
+                    fact = Fact.model_validate(raw)
+                    if fact.form != filing.form or fact.end != filing.period:
+                        continue
+                    if key == "purchases":
+                        if fact.start is not None:
+                            continue
+                    else:
+                        if not fact.start:
+                            continue
+                        days = (fact.end-fact.start).days + 1
+                        cumulative = key in ("cashFlow", "capex")
+                        if q and not (75 <= days <= 105 or cumulative and (160 <= days <= 200 or 245 <= days <= 295)):
+                            continue
+                        if not q and not 350 <= days <= 380:
+                            continue
+                        if not cumulative and filing.start and fact.start != filing.start:
+                            continue
+                    values[(fact.start, fact.val)] = tag
+        if len(values) == 1:
+            (start, amount), tag = values.popitem()
+            out[key] = amount
+            out["tags"][key] = tag
+            if start:
+                out[key + "Start"] = str(start)
+    return out
+
+
 def sec_data(kind, cutoff, fetch):
     watch = getattr(WATCH, kind)
-    names, rows = {}, []
+    names, rows, history = {}, [], {}
     seen = set()
     for cik, ticker in watch.sec.items():
-        name, reports = extract(fetch(SEC + f"submissions/CIK{cik}.json"), cik, ticker, cutoff)
+        name, reports = extract(fetch(SEC + f"submissions/CIK{cik}.json"), cik, ticker, cutoff, months=32)
         names[cik] = {"name": name, "ticker": ticker, "symbol": WATCH.aliases.get(ticker, ticker)}
-        statements = [f for f in reports if f.form in REPORTS]
+        statements = [f for f in reports if f.form in REPORTS and f.period and f.period <= f.filed]
         if statements:
             facts = Facts.model_validate_json(fetch(SEC + f"api/xbrl/companyfacts/CIK{cik}.json"))
             for f in statements:
                 add_amounts(facts, cik, f, kind)
+            history[cik] = [financial_history(facts, f) for f in statements]
         for f in reports:
+            if f.filed < month_start(cutoff, 2):
+                continue
             if f.accession in seen:
                 raise ValueError("Duplicate accession")
             seen.add(f.accession)
             rows.append(dict(cik=cik, **f.model_dump(mode="json")))
-    return {"asOf": cutoff.isoformat(), "names": names,
+    return {"asOf": cutoff.isoformat(), "names": names, "history": history,
             "rows": sorted(rows, key=lambda r: (r["filed"], r["accession"]), reverse=True)}
 
 
@@ -275,6 +333,11 @@ def publish(path, source, data):
         before = {r["accession"] for r in old["rows"] if r["filed"] >= first}
         if not before.issubset({r["accession"] for r in data["rows"]}):
             raise ValueError("Missing previously published filings, review withdrawals")
+    if source == "tw":
+        months = dict((old or {}).get("history", {}))
+        if old:
+            months[old["rows"][0]["month"]] = old["rows"]
+        data["history"] = {m: months[m] for m in sorted(months)[-13:] if m < data["rows"][0]["month"]}
     if data == old:
         return
     bundle[source] = data
@@ -296,10 +359,16 @@ def refresh(client, now, fetch, folder=PUBLIC):
     cutoff = (now - timedelta(hours=5)).date() - timedelta(days=1)
     failures = []
     for kind in ("semi", "bio"):
-        for source in (["trials"] if kind == "bio" else []) + ["tw", "sec"]:
+        for source in (["trials", "studies", "fda", "ema"] if kind == "bio" else []) + ["tw", "sec"]:
             try:
                 if source == "trials":
                     data = trials(client, today)
+                elif source == "studies":
+                    path = folder / "bio-pulse.js"
+                    bundle = json.loads(path.read_text(encoding="utf8").strip().removeprefix("window.radarPulse = ").removesuffix(";")) if path.exists() else {}
+                    data = studies.collect(client, bundle.get("studies", {}))
+                elif source in ("ema", "fda"):
+                    data = regulatory.collect(source, today, fetch)
                 elif source == "tw":
                     data = tw_data(kind, today, fetch)
                 else:

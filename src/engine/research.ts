@@ -1,4 +1,5 @@
 import {z} from 'zod';
+import registry from './watchlist.2026-12.json';
 import {type Pulse} from './radarPulse';
 import {pct,type Point} from './radarTrends';
 
@@ -138,6 +139,23 @@ export function changesFor(c:Company,bio:boolean,asOf:string,salesHistory:Record
       hits.push({...base,rule:'endpoint',from:old.posted,to:study.posted});
   }
   return hits.sort((a,b)=>b.date.localeCompare(a.date));
+}
+
+const lists=z.array(z.object({group:z.enum(['US','TW','EU','JP','KR']),target:z.int().positive(),
+  published:z.array(z.string().min(1))})).length(5).refine(list=>{
+    const ids=list.flatMap(r=>r.published);
+    return new Set(ids).size===ids.length && new Set(list.map(r=>r.group)).size===list.length &&
+      list.every(r=>r.target>=r.published.length);
+  });
+export function coverage(data:Pulse,bio:boolean){
+  const groups=lists.parse(bio?registry.bio:registry.semi);
+  const filings=new Set(Object.values(data.sec.names).map(n=>n.ticker));
+  const taiwan=new Set(data.tw.rows.map(r=>r.code));
+  const active=new Set([...filings,...taiwan]);
+  const markets=groups.map(g=>({group:g.group,total:g.target,shown:g.published.filter(x=>active.has(x)).length}));
+  return {filers:filings.size,taiwan:taiwan.size,shared:filings.size+taiwan.size-active.size,
+    count:active.size,total:groups.reduce((n,g)=>n+g.target,0),markets,
+    classified:markets.reduce((n,g)=>n+g.shown,0)===active.size};
 }
 
 export function companies(raw:unknown,data:Pulse,bio:boolean){

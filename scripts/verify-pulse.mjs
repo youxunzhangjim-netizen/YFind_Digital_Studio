@@ -43,14 +43,15 @@ try{
    await search.fill(which==='semi'?'台積電':'藥華藥');
    assert.equal(await root.locator('tbody tr td:nth-child(2)').count(),1);
    await page.locator('#mast').getByText('English',{exact:true}).click();
-   await check();await tabs.nth(1).click();await check();
+   await page.locator('html[lang="en"] .pulse-tabs').waitFor();await check();await tabs.nth(1).click();await check();
    if(which==='bio'){
-    await root.locator('summary').first().click();
+    await root.locator('details').filter({has:page.locator('.pulse-locations')}).locator('summary').click();
     await root.locator('.pulse-locations select').selectOption('Taiwan');
     await check();
    }
    await root.locator('.pulse-menu a').click();
    assert.equal(new URL(page.url()).searchParams.get('tab'),'trends');
+   await page.locator('#trends .trend-plot svg').waitFor({state:'visible'});
    assert.equal(await page.locator('#trends .trend-plot svg').count(),1);
    console.log(which,w,before,'ok');
    await page.close();

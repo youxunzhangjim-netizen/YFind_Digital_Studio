@@ -1,6 +1,7 @@
 import {area,bio,english,params,t,taiwanNames,el,link,href,num,change,title} from './edition';
 import {parsePulse,filingLink,type Pulse} from '../engine/radarPulse';
 import {companies,benchmark,cashBasis,rules,type Company,type Change,type Metric,type Report,type Study,type Rule} from '../engine/research';
+import {coverageNote} from './coverage';
 import {pct} from '../engine/radarTrends';
 
 const root=document.querySelector<HTMLElement>('#desk')!;
@@ -190,7 +191,7 @@ function overview(all:Company[],data:Pulse){
   filter.onchange=()=>{limit=8;render()};more.onclick=()=>{limit+=12;render()};render();
   main.append(head,el('p',t('Open a row for the rule, comparison and original sources.','展開一列即可核對比較基期、判定條件及原始資料。'),'quiet'),content,more);
   const scan=el('div','','aside-part');
-  scan.append(el('h2',t('Company lookup','公司搜尋')),directory(all,true));
+  scan.append(el('h2',t('Company lookup','公司搜尋')),coverageNote(data),directory(all,true));
   const update=el('div','','aside-part');
   update.append(el('h2',t('Latest filings','最新公告')));
   for(const r of data.sec.rows.slice(0,4)){
@@ -413,7 +414,7 @@ export function startDesk(){
       root.append(el('h1',t('Companies','企業研究')),
         el('p',selected?t('Company not found. Try a name or symbol.','查無代碼，請用公司名稱或代碼搜尋。'):
           t('Search the watchlist. Dates show the latest fiscal period or Taiwan sales month.','依公司或代碼查詢，日期為最新財期或台股營收月份。'),'quiet'),
-        directory(all));
+        coverageNote(data),directory(all));
     }else overview(all,data);
   }catch(error){
     console.error('Research snapshot unavailable',error);

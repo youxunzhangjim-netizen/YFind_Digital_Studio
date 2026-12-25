@@ -26,6 +26,10 @@ for(const [kind,slug,symbol] of [['semi','semidiff-radar','NVDA'],['bio','biotec
   await page.goto(start);await capture('home');
   if(!quick) {
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
+    const scope=page.locator('.scope-note');
+    await scope.locator('summary').click();
+    assert.equal(await scope.locator('dd').count(),5);
+    await scope.locator('summary').click();
     await page.locator('.change-list summary').first().click();
     assert.ok(await page.locator('.change-list [open] .refs a').count());
     await page.locator('.change-list [open] a.read').click();
@@ -33,6 +37,7 @@ for(const [kind,slug,symbol] of [['semi','semidiff-radar','NVDA'],['bio','biotec
     await page.locator('#mast nav a').nth(1).click();
     await page.locator('.directory input').fill(symbol);
     await page.locator('.directory .issuer-row').first().click();
+    await page.locator('.issuer-title').waitFor();
     assert.equal(new URL(page.url()).searchParams.get('company'),symbol);
   }else await page.goto(start+'?company='+symbol);
   await capture('company');
@@ -57,7 +62,8 @@ for(const [kind,slug,symbol] of [['semi','semidiff-radar','NVDA'],['bio','biotec
     assert.ok(!/[\u4e00-\u9fff]/.test(chinese),'untranslated '+chinese.match(/.{0,20}[\u4e00-\u9fff].{0,20}/g)?.slice(0,3));
     if(kind==='semi'){
       await page.locator('.trend-markets a').last().click();
-      assert.ok(await page.locator('.route-grid').count());
+      await page.locator('.route-grid').waitFor({state:'visible'});
+      assert.ok(new URL(page.url()).searchParams.get('market')==='eu');
     }
     await page.goto(start+'?lang=zh-TW');await capture('homeZh');
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hant');

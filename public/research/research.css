@@ -164,6 +164,12 @@ table{border-collapse:collapse;width:100%}
  #pulse .pulse-fields span{flex-basis:100%}
  #pulse .pulse-tabs{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
 }
+.scope-note,#pulse .scope-note{font-size:14px;color:var(--muted);padding:0;margin:8px 0 16px;border:0}
+.scope-note summary,#pulse .scope-note summary{color:var(--accent);font-size:14px;line-height:1.6;padding:4px 0;cursor:pointer}
+.scope-note p,#pulse .scope-note p{font-size:14px;line-height:1.55;margin:8px 0;color:var(--muted)}
+.scope-note dl{display:flex;flex-wrap:wrap;gap:10px 20px;margin:12px 0}
+.scope-note dd{margin:0;font-weight:600;color:var(--ink)}
+#trends .reporter-note{font-size:14px;color:var(--muted);margin:8px 0 16px;line-height:1.5}
 .mobile-diff{display:none}
 @media(max-width:530px){
  .metrics tr>*:last-child{display:none}

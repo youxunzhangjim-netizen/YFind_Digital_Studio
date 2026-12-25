@@ -1,5 +1,6 @@
 import {english as en,href,taiwanNames} from './edition';
 import {comparison, filingDays, filingLink, fiscal, parsePulse, periods, type Filing} from '../engine/radarPulse';
+import {coverageNote} from './coverage';
 import {pct} from '../engine/radarTrends';
 import {display} from './markets';
 
@@ -50,7 +51,8 @@ function spark(now:number[],last:number[]){
 }
 
 function init(root:HTMLElement,bio:boolean){
-  const {sec,tw,trials}=parsePulse(window.radarPulse,bio);
+  const data=parsePulse(window.radarPulse,bio);
+  const {sec,tw,trials}=data;
   const months=periods(sec.asOf);
   const query=new URLSearchParams(location.search);
   const sections=['all','statements','news','sales'];
@@ -86,7 +88,7 @@ function init(root:HTMLElement,bio:boolean){
   function render(){
     root.lang=en?'en':'zh-Hant';
     const nav=el('div','','pulse-menu');
-    nav.append(el('h2',tr('最新申報與本月暫計','Filings & monthly activity')),link(tr('查看完整月報 ↓','Monthly series ↓'),href('trends')));
+    nav.append(el('h2',tr('最新申報與本月暫計','Filings & monthly activity')),link(tr('查看完整月報 →','Monthly series →'),href('trends')));
     const panel=el('div','','pulse-panel');
     const line=metric(tr('SEC 申報件數','SEC filings'),sec.asOf,filingDays(sec));
     panel.append(line);
@@ -95,9 +97,9 @@ function init(root:HTMLElement,bio:boolean){
     const label=el('div','','pulse-key');
     label.append(el('span',tr('本月暫計','Month to date')),el('span',tr('上月同期','Prior month to same day')),
       el('small',tr('按日累計，各圖刻度獨立','Daily cumulative totals · independent scales')));
-    root.replaceChildren(nav,label,panel);
+    root.replaceChildren(nav,coverageNote(data),label,panel);
     const scope=el('p',tr(
-      '追蹤 '+issuers+' 家公司。'+Number(months[0].slice(-2))+' 月截至 '+Number(sec.asOf.slice(-2))+' 日申報 '+current.filter(fiscal).length+' 份財報、'+(current.length-current.filter(fiscal).length)+' 份公告或修訂。',
+      'SEC 申報名單共 '+issuers+' 家。'+Number(months[0].slice(-2))+' 月截至 '+Number(sec.asOf.slice(-2))+' 日申報 '+current.filter(fiscal).length+' 份財報、'+(current.length-current.filter(fiscal).length)+' 份公告或修訂。',
       'Tracking '+issuers+' SEC filers. Through '+sec.asOf+', '+current.filter(fiscal).length+' quarterly or annual reports and '+(current.length-current.filter(fiscal).length)+' announcements or amendments this month. '+last.filter(fiscal).length+' quarterly or annual reports in all of '+months[1]+'.'
     ),'pulse-scope');
     const previous=link(tr(Number(months[1].slice(-2))+' 月財報 '+last.filter(fiscal).length+' 份', 'View '+months[1]+' reports'),

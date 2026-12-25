@@ -115,7 +115,10 @@ function start(){
   search.type="search";search.placeholder=translate("Country, region or code","搜尋國家、地區或代碼");search.setAttribute("aria-label",search.placeholder);
   search.oninput=()=>{query=search.value.trim().toLowerCase().replaceAll("臺","台").replace(/^(韓國|韩国|南韩|大韓民國|south korea|대한민국)$/,"南韓");limit=10;table()};
   controls.append(search,field(translate("Sort by","排序"),[translate("Latest value","當月數值"),translate("MoM","月增率"),translate("YoY","年增率"),translate("Three months","近三月變化"),translate("Name","名稱")],0,i=>{order=i;limit=10;table()}),count);
-  root.replaceChildren(top,markets,menu,global,summary,legend,chart,cursor,note,report,shifts,routes,details,tableHeading,controls,guide,breakdown,method);
+  const scope=el("p",bio?translate("Trials are grouped by study location. One study may run in several countries.",
+    "按試驗地點統計，同一研究可能在多國進行。"):translate("The US and EU report these flows. Select a trading partner to see its share.",
+    "申報方為美國與歐盟。台灣、日本、韓國等以貿易夥伴列示，可查看各自占比。"),"reporter-note");
+  root.replaceChildren(top,markets,scope,menu,global,summary,legend,chart,cursor,note,report,shifts,routes,details,tableHeading,controls,guide,breakdown,method);
   root.setAttribute("aria-labelledby","trend-heading");top.firstElementChild!.id="trend-heading";
   report.setAttribute("aria-live","polite");
   for(const region of [monthly,breakdown]){region.tabIndex=0;region.setAttribute("role","region")}

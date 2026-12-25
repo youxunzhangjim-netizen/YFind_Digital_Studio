@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {describe,expect,it} from 'vitest';
 import {parsePulse} from './radarPulse';
-import {benchmark,calculate,changesFor,companies,tradeChanges,yearIndex,type Report,type Company,type Study} from './research';
+import {benchmark,calculate,changesFor,companies,coverage,tradeChanges,yearIndex,type Report,type Company,type Study} from './research';
 
 const q:Report={period:'2026-09-30',filed:'2026-11-02',start:'2026-07-01',form:'10-Q',
   accession:'0000000001-26-000001',balance:180,revenue:500,cost:400,costStart:'2026-07-01',
@@ -71,6 +71,12 @@ describe('research evidence',()=>{
       const data=parsePulse(raw,sector==='bio');
       const load=()=>companies(raw,data,sector==='bio');
       const all=load();
+      const totals=coverage(data,sector==='bio');
+      expect(totals.classified).toBe(true);
+      expect(totals.count).toBe(all.length);
+      expect(totals.total).toBe(100);
+      expect(totals.shared).toBe(sector==='bio'?0:3);
+      expect(totals.filers+totals.taiwan-totals.shared).toBe(all.length);
       expect(all.length).toBeGreaterThan(50);
       expect(new Set(all.map(x=>x.id)).size).toBe(all.length);
       expect(all.some(c=>c.prior>=0)).toBe(true);

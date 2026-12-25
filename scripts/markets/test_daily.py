@@ -20,6 +20,11 @@ def submission():
 
 
 class Daily(unittest.TestCase):
+    def test_log_uses_current_registry_window_only(self):
+        data = {"windows": [{"all": {"ALL": 3343}}, {"all": {"ALL": 3355}}]}
+        self.assertEqual(daily.record_count("trials", data), 3343)
+        self.assertEqual(daily.record_count("sec", {"rows": [1, 2]}), 2)
+
     def test_submission_days_and_items(self):
         cutoff = date(2026,12,24)
         obj = submission()

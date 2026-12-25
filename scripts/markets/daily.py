@@ -284,6 +284,12 @@ def publish(path, source, data):
     tmp.replace(path)
 
 
+def record_count(source, data):
+    if source == "trials":
+        return data["windows"][0]["all"]["ALL"]
+    return len(data["rows"])
+
+
 def refresh(client, now, fetch, folder=PUBLIC):
     today = now.date()
     # Run after 05 UTC. Only include closed US filing days, even on an early manual run.
@@ -299,7 +305,7 @@ def refresh(client, now, fetch, folder=PUBLIC):
                 else:
                     data = sec_data(kind, cutoff, fetch)
                 publish(folder / (kind + "-pulse.js"), source, data)
-                print(kind, source, data["asOf"], len(data.get("rows", [])), flush=True)
+                print(kind, source, data["asOf"], record_count(source, data), flush=True)
             except Exception as exc:
                 failures.append((kind, source))
                 print(f"::error::{kind}/{source} {type(exc).__name__} at line {exc.__traceback__.tb_lineno}, kept last verified snapshot", flush=True)

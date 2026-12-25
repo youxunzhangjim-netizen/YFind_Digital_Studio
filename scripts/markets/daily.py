@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import calendar
+import taiwan_accounts
 import json
 import sys
 import time
@@ -38,6 +39,7 @@ class Watch(BaseModel):
     semi: ListSpec
     bio: ListSpec
     aliases: dict[Code, Code]
+    native: dict[Cik, Literal["EUR","GBP","DKK","JPY","TWD"]]
 
 
 WATCH = Watch.model_validate_json((HERE / "issuers.json").read_bytes())
@@ -136,8 +138,8 @@ def extract(raw: bytes, cik: str, ticker: str, cutoff: date, months: int = 2) ->
     return sub.name, records
 
 
-def add_amounts(facts: Facts, cik: str, filing: Filing, kind: str) -> None:
-    """Accept only unambiguous, exact-accession consolidated USD values."""
+def add_amounts(facts: Facts, cik: str, filing: Filing, kind: str, unit="USD") -> None:
+    """Accept only unambiguous, exact-accession consolidated figures in one currency."""
     if facts.cik != int(cik):
         raise ValueError("Incorrect Company Facts CIK")
     if filing.form not in REPORTS or not filing.period:
@@ -147,13 +149,13 @@ def add_amounts(facts: Facts, cik: str, filing: Filing, kind: str) -> None:
     for ns, keys, metric in (
         ("us-gaap", ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet"],
          "InventoryNet" if kind == "semi" else "CashAndCashEquivalentsAtCarryingValue"),
-        ("ifrs-full", ["Revenue"], "Inventories" if kind == "semi" else "CashAndCashEquivalents"),
+        ("ifrs-full", ["Revenue", "RevenueFromContractsWithCustomers"], "Inventories" if kind == "semi" else "CashAndCashEquivalents"),
     ):
         for key in keys + [metric]:
             concept = facts.facts.get(ns, {}).get(key)
             if not concept:
                 continue
-            for row in concept.units.get("USD", []):
+            for row in concept.units.get(unit, []):
                 if row.get("accn") != filing.accession:
                     continue
                 f = Fact.model_validate(row)
@@ -169,7 +171,7 @@ def add_amounts(facts: Facts, cik: str, filing: Filing, kind: str) -> None:
         filing.balance = balance.pop()
 
 
-# Values remain in the filing's original USD units. Cash flow is often cumulative.
+# Values remain in the filing's original currency. Cash flow is often cumulative.
 # Keep its start rather than comparing three months with six or nine.
 FACTS = {
     "cost": ("CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold", "CostOfSales"),
@@ -181,10 +183,21 @@ FACTS = {
 }
 
 
-def financial_history(facts, filing):
+def financial_history(facts, filing, unit="USD"):
     q = filing.form == "10-Q"
     out = filing.model_dump(mode="json")
     out["tags"] = {}
+    if unit != "USD":
+        out["unit"] = unit
+    # A 20-F can be prepared under either standard. Do not infer from the form.
+    bases = {ns for ns in ("us-gaap", "ifrs-full") for concept in facts.facts.get(ns, {}).values()
+             if any(item.get("accn")==filing.accession and item.get("end")==str(filing.period)
+                    for item in concept.units.get(unit, []))}
+    if len(bases)==1:
+        out["basis"] = next(iter(bases))
+    elif len(bases)>1:
+        out.update(start=None,revenue=None,balance=None)
+        return out
     for key, tags in FACTS.items():
         values = {}
         for ns in ('us-gaap', 'ifrs-full'):
@@ -192,7 +205,7 @@ def financial_history(facts, filing):
             for tag in tags:
                 if tag not in concepts:
                     continue
-                for raw in concepts[tag].units.get("USD", []):
+                for raw in concepts[tag].units.get(unit, []):
                     if raw.get("accn") != filing.accession:
                         continue
                     fact = Fact.model_validate(raw)
@@ -234,7 +247,15 @@ def sec_data(kind, cutoff, fetch):
             facts = Facts.model_validate_json(fetch(SEC + f"api/xbrl/companyfacts/CIK{cik}.json"))
             for f in statements:
                 add_amounts(facts, cik, f, kind)
-            history[cik] = [financial_history(facts, f) for f in statements]
+            # Keep the SEC filing log in USD only. Profiles use original reporting
+            # currency throughout the series, including the prior-year denominator.
+            unit = WATCH.native.get(cik, "USD")
+            series = []
+            for filing in statements:
+                local = filing.model_copy(update={"revenue": None, "balance": None, "start": None})
+                add_amounts(facts, cik, local, kind, unit)
+                series.append(financial_history(facts, local, unit))
+            history[cik] = series
         for f in reports:
             if f.filed < month_start(cutoff, 2):
                 continue
@@ -328,6 +349,10 @@ def publish(path, source, data):
     if old and (old["asOf"] > data["asOf"] or
                 (source == "tw" and old["rows"][0]["month"] > data["rows"][0]["month"])):
         raise ValueError("Refusing stale evidence")
+    if source == "accounts" and old:
+        prior = {r["code"]:r["end"] for r in old["rows"]}
+        if any(r["end"] < prior.get(r["code"], "") for r in data["rows"]):
+            raise ValueError("Taiwan period moved backwards")
     if source == "sec" and old:
         first = str(month_start(date.fromisoformat(data["asOf"]), 2))
         before = {r["accession"] for r in old["rows"] if r["filed"] >= first}
@@ -359,7 +384,7 @@ def refresh(client, now, fetch, folder=PUBLIC):
     cutoff = (now - timedelta(hours=5)).date() - timedelta(days=1)
     failures = []
     for kind in ("semi", "bio"):
-        for source in (["trials", "studies", "fda", "ema"] if kind == "bio" else []) + ["tw", "sec"]:
+        for source in (["trials", "studies", "fda", "ema"] if kind == "bio" else []) + ["tw", "accounts", "sec"]:
             try:
                 if source == "trials":
                     data = trials(client, today)
@@ -369,6 +394,8 @@ def refresh(client, now, fetch, folder=PUBLIC):
                     data = studies.collect(client, bundle.get("studies", {}))
                 elif source in ("ema", "fda"):
                     data = regulatory.collect(source, today, fetch)
+                elif source == "accounts":
+                    data = taiwan_accounts.collect(getattr(WATCH, kind).tw, today, fetch)
                 elif source == "tw":
                     data = tw_data(kind, today, fetch)
                 else:
@@ -385,7 +412,7 @@ if __name__ == "__main__":
     with httpx.Client(timeout=45, headers={"User-Agent": "YFind Digital Studio youxunzhangjim@gmail.com"}) as client:
         with_cache = {}
         def fetch(url):
-            if url in MARKETS.values():
+            if url in MARKETS.values() or any(url==v.format(k) for v in taiwan_accounts.BASES.values() for k in ('06','07')):
                 if url not in with_cache:
                     with_cache[url] = get(client, url)
                 return with_cache[url]

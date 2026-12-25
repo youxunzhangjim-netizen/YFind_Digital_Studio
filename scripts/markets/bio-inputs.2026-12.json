@@ -1,0 +1,284 @@
+{
+  "asOf": "2026-12-25",
+  "JP": {
+    "4523.T": {
+      "name": "Eisai Co., Ltd.",
+      "code": "E00939",
+      "doc": "S100ZF9E"
+    },
+    "4507.T": {
+      "name": "Shionogi & Co., Ltd.",
+      "code": "E00923",
+      "doc": "S100ZEGF"
+    },
+    "4503.T": {
+      "name": "Astellas Pharma Inc.",
+      "code": "E00920",
+      "doc": "S100ZA8P"
+    },
+    "4568.T": {
+      "name": "Daiichi Sankyo Company, Limited",
+      "code": "E00984",
+      "doc": "S100ZBLO"
+    },
+    "4528.T": {
+      "name": "Ono Pharmaceutical Co., Ltd.",
+      "code": "E00945",
+      "doc": "S100ZBG1"
+    },
+    "4516.T": {
+      "name": "Nippon Shinyaku Co., Ltd.",
+      "code": "E00931",
+      "doc": "S100ZH7K"
+    },
+    "4151.T": {
+      "name": "Kyowa Kirin Co., Ltd.",
+      "code": "E00816",
+      "doc": "S100YTQK"
+    },
+    "4519.T": {
+      "name": "Chugai Pharmaceutical Co., Ltd.",
+      "code": "E00932",
+      "doc": "S100YS1G"
+    },
+    "4578.T": {
+      "name": "Otsuka Holdings Co., Ltd.",
+      "code": "E21183",
+      "doc": "S100YTLB"
+    },
+    "4502.T": {
+      "name": "Takeda Pharmaceutical Company Limited",
+      "code": "E00919",
+      "doc": "S100ZA8J"
+    }
+  },
+  "KR": {
+    "000100.KS": {
+      "name": "Yuhan Corporation",
+      "corp": "00145109"
+    },
+    "326030.KS": {
+      "name": "SK Biopharmaceuticals Co., Ltd.",
+      "corp": "00878696"
+    },
+    "207940.KS": {
+      "name": "Samsung Biologics Co., Ltd.",
+      "corp": "00877059"
+    },
+    "068270.KS": {
+      "name": "Celltrion, Inc.",
+      "corp": "00413046"
+    },
+    "298380.KS": {
+      "name": "ABL Bio Inc.",
+      "corp": "01256864"
+    },
+    "196170.KS": {
+      "name": "Alteogen Inc.",
+      "corp": "00989619"
+    },
+    "141080.KS": {
+      "name": "LigaChem Biosciences, Inc.",
+      "corp": "00842619"
+    },
+    "128940.KS": {
+      "name": "Hanmi Pharm Co., Ltd.",
+      "corp": "00828497"
+    }
+  },
+  "EU": {
+    "ROG.SW": {
+      "name": "Roche Holding AG",
+      "unit": "CHF",
+      "months": 6,
+      "topLine": "revenue",
+      "source": "https://assets.roche.com/f/176343/x/8a0b362d66/hy26e.pdf",
+      "pages": [
+        45,
+        46,
+        49
+      ],
+      "latest": {
+        "revenue": 31452000000,
+        "cash": 5448000000,
+        "flow": 7635000000,
+        "rd": 7237000000
+      },
+      "previous": {
+        "revenue": 31849000000,
+        "cash": 7554000000,
+        "flow": 7100000000,
+        "rd": 6676000000
+      }
+    },
+    "UCB.BR": {
+      "name": "UCB S.A.",
+      "unit": "EUR",
+      "months": 6,
+      "topLine": "revenue",
+      "source": "https://www.ucb.com/sites/default/files/2026-07/260729_HY%20Management%20Report_2026-EN.pdf",
+      "pages": [
+        17,
+        19,
+        20
+      ],
+      "latest": {
+        "revenue": 4270000000,
+        "cash": 766000000,
+        "flow": 369000000,
+        "rd": 913000000
+      },
+      "previous": {
+        "revenue": 3487000000,
+        "cash": null,
+        "flow": 711000000,
+        "rd": 860000000
+      }
+    },
+    "ZEAL.CO": {
+      "name": "Zealand Pharma A/S",
+      "unit": "DKK",
+      "months": 9,
+      "topLine": "revenue",
+      "source": "https://www.zealandpharma.com/media/25jbitdc/zealand-pharma-q3-2026-interim-report.pdf",
+      "pages": [
+        9,
+        12
+      ],
+      "latest": {
+        "revenue": 4529000000,
+        "cash": 3293000000,
+        "flow": -439000000,
+        "rd": 1557000000
+      },
+      "previous": {
+        "revenue": 9146000000,
+        "cash": 5973000000,
+        "flow": 7575000000,
+        "rd": 1075000000
+      }
+    },
+    "IPN.PA": {
+      "name": "Ipsen S.A.",
+      "unit": "EUR",
+      "months": 6,
+      "topLine": "sales",
+      "source": "https://www.ipsen.com/wp-content/uploads/2026/07/Ipsen-PR_HY-2026_30072026.pdf",
+      "pages": [
+        12,
+        14,
+        15
+      ],
+      "latest": {
+        "revenue": 2190200000,
+        "cash": 1970300000,
+        "flow": 693100000,
+        "rd": 402500000
+      },
+      "previous": {
+        "revenue": 1819800000,
+        "cash": null,
+        "flow": 526700000,
+        "rd": 364900000
+      }
+    },
+    "MRK.DE": {
+      "name": "Merck KGaA",
+      "unit": "EUR",
+      "months": 9,
+      "topLine": "net",
+      "source": "https://www.emdgroup.com/investors/reports-and-financials/earnings-materials/2026-q3/na/2026-Q3-Financial-Statement-NA.pdf",
+      "pages": [
+        3,
+        15,
+        16
+      ],
+      "latest": {
+        "revenue": 16195100000,
+        "cash": 3352300000,
+        "flow": 3083300000,
+        "rd": 1976600000
+      },
+      "previous": {
+        "revenue": 15853200000,
+        "cash": 2250700000,
+        "flow": 2640600000,
+        "rd": 1750600000
+      }
+    },
+    "BAYN.DE": {
+      "name": "Bayer AG",
+      "unit": "EUR",
+      "months": 9,
+      "topLine": "net",
+      "source": "https://reports.bayer.com/quarterly-statement-q3-2026/en/_assets/downloads/financial-info-bayer-ir326.pdf",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "latest": {
+        "revenue": 34330000000,
+        "cash": 9256000000,
+        "flow": -473000000,
+        "rd": 4369000000
+      },
+      "previous": {
+        "revenue": 34137000000,
+        "cash": 5897000000,
+        "flow": 1728000000,
+        "rd": 4364000000
+      }
+    },
+    "SOBI.ST": {
+      "name": "Swedish Orphan Biovitrum AB",
+      "unit": "SEK",
+      "months": 3,
+      "topLine": "revenue",
+      "source": "https://www.sobi.com/en/financial-reports/sobi-q3-2026-report-underpinning-strong-growth-momentum",
+      "pages": [],
+      "latest": {
+        "revenue": 9124000000,
+        "cash": null,
+        "flow": 1871000000,
+        "rd": null
+      },
+      "previous": {
+        "revenue": 7776000000,
+        "cash": null,
+        "flow": 1840000000,
+        "rd": null
+      }
+    }
+  },
+  "US": {
+    "NUVL": {
+      "name": "Nuvalent, Inc.",
+      "cik": "0001861560"
+    },
+    "TERN": {
+      "name": "Terns Pharmaceuticals, Inc.",
+      "cik": "0001831363"
+    },
+    "FOLD": {
+      "name": "Amicus Therapeutics, Inc.",
+      "cik": "0001178879"
+    },
+    "AKRO": {
+      "name": "Akero Therapeutics, Inc.",
+      "cik": "0001744659"
+    },
+    "ETNB": {
+      "name": "89bio, Inc.",
+      "cik": "0001785173"
+    },
+    "APLS": {
+      "name": "Apellis Pharmaceuticals, Inc.",
+      "cik": "0001492422"
+    },
+    "CRNX": {
+      "name": "Crinetics Pharmaceuticals, Inc.",
+      "cik": "0001658247"
+    }
+  }
+}

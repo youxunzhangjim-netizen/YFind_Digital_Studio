@@ -1,3 +1,4 @@
+import {reviewedOn,bioReports} from '../engine/evidence';
 import {regional} from '../engine/regional';
 import {coverage} from '../engine/research';
 import type {Pulse} from '../engine/radarPulse';
@@ -23,12 +24,14 @@ export function coverageNote(data:Pulse){
       pair.append(title,el('dd',m.shown+' / '+m.total));
       list.append(pair);
     }
-    scope.append(list,el('p',t('Profiles / watchlist by listing market. A company with two listings counts once. Profiles can include sales alone.',
-      '各上市市場的公開頁數／追蹤家數。跨市場掛牌只計一次，部分企業只有月營收。')));
+    scope.append(list,el('p',t('Profiles / watchlist by market. Dual listings count once. Figures vary by filing.',
+      '各市場的研究頁數／追蹤家數。跨市場掛牌只計一次，各項數據依申報內容而異。')));
   }
+  if(v.historical)scope.append(el('p',t(v.historical+' US profiles show historical filings only. They are excluded from current comparisons.',
+    '其中 '+v.historical+' 家美國企業僅供歷史查詢，不納入近期異動及同業比較。')));
   if(!bio)scope.append(el('p',t(v.regional+' additional profiles use Japanese and Korean filings and European annual reports. Reviewed '+regional.asOf+'. These snapshots are separate from daily SEC updates.',
     '另有 '+v.regional+' 家來自日本與韓國申報、歐洲年報。這批資料於 '+regional.asOf+' 覆核，未納入每日 SEC 更新。')));
-  if(bio)scope.append(el('p',t('Companies without a verified SEC or Taiwan feed stay off the public list. Coverage varies by measure.',
-    '尚未接上可驗證 SEC 或台股資料的公司暫不列入公開目錄。各指標另依資料完整度顯示。')));
+  if(bio)scope.append(el('p',t(bioReports.length+' Japanese, Korean and European statements reviewed '+reviewedOn+'. Local statements and SEC filings can cover the same issuer.',
+    '日、韓、歐洲共 '+bioReports.length+' 份財報於 '+reviewedOn+' 覆核。同一家公司可能同時有當地及 SEC 申報。')));
   return scope;
 }

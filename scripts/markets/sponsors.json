@@ -1,6 +1,86 @@
 {
+  "000100.KS": [
+    "Yuhan Corporation"
+  ],
+  "068270.KS": [
+    "Celltrion",
+    "Celltrion, Inc."
+  ],
+  "128940.KS": [
+    "Hanmi Pharm Co., Ltd."
+  ],
+  "141080.KS": [
+    "LigaChem Biosciences, Inc.",
+    "LegoChem Biosciences, Inc."
+  ],
+  "1795": [
+    "Lotus Pharmaceutical Co., Ltd."
+  ],
+  "196170.KS": [
+    "Alteogen Inc."
+  ],
+  "207940.KS": [
+    "Samsung Biologics Co., Ltd."
+  ],
+  "298380.KS": [
+    "ABL Bio Inc."
+  ],
+  "326030.KS": [
+    "SK Biopharmaceuticals Co., Ltd."
+  ],
+  "4147": [
+    "TaiMed Biologics, Inc."
+  ],
+  "4151.T": [
+    "Kyowa Kirin Co., Ltd."
+  ],
+  "4162": [
+    "PharmaEngine, Inc."
+  ],
   "4502.T": [
     "Takeda"
+  ],
+  "4503.T": [
+    "Astellas Pharma Inc",
+    "Astellas Pharma Global Development, Inc."
+  ],
+  "4507.T": [
+    "Shionogi & Co., Ltd.",
+    "Shionogi Inc."
+  ],
+  "4516.T": [
+    "Nippon Shinyaku Co., Ltd."
+  ],
+  "4519.T": [
+    "Chugai Pharmaceutical Co., Ltd."
+  ],
+  "4523.T": [
+    "Eisai Inc.",
+    "Eisai Co., Ltd."
+  ],
+  "4528.T": [
+    "Ono Pharmaceutical Co., Ltd."
+  ],
+  "4568.T": [
+    "Daiichi Sankyo, Inc.",
+    "Daiichi Sankyo Co., Ltd.",
+    "Daiichi Sankyo Company, Limited"
+  ],
+  "4578.T": [
+    "Otsuka Pharmaceutical Co., Ltd.",
+    "Otsuka Pharmaceutical Development & Commercialization, Inc."
+  ],
+  "4743": [
+    "Oneness Biotech Co., Ltd."
+  ],
+  "6446": [
+    "PharmaEssentia Corporation"
+  ],
+  "6472": [
+    "Bora Pharmaceuticals Co., Ltd."
+  ],
+  "6589": [
+    "EirGenix, Inc."
   ],
   "ABBV": [
     "AbbVie"
@@ -32,6 +112,10 @@
   "AZN": [
     "AstraZeneca",
     "AstraZeneca AB"
+  ],
+  "BAYN.DE": [
+    "Bayer",
+    "Bayer AG"
   ],
   "BBIO": [
     "BridgeBio"
@@ -100,6 +184,10 @@
     "Ionis Pharmaceuticals",
     "Ionis Pharmaceuticals, Inc."
   ],
+  "IPN.PA": [
+    "Ipsen",
+    "Ipsen Pharma"
+  ],
   "IRON": [
     "Disc Medicine"
   ],
@@ -126,6 +214,9 @@
   "MRK": [
     "Merck Sharp & Dohme",
     "Merck Sharp & Dohme LLC"
+  ],
+  "MRK.DE": [
+    "Merck KGaA"
   ],
   "MRNA": [
     "ModernaTX, Inc."
@@ -163,6 +254,13 @@
   "REGN": [
     "Regeneron Pharmaceuticals"
   ],
+  "RNA": [
+    "Atrium Therapeutics, Inc."
+  ],
+  "ROG.SW": [
+    "Hoffmann-La Roche",
+    "F. Hoffmann-La Roche Ltd"
+  ],
   "ROIV": [
     "Roivant Sciences"
   ],
@@ -180,12 +278,20 @@
   "SNY": [
     "Sanofi"
   ],
+  "SOBI.ST": [
+    "Swedish Orphan Biovitrum AB (publ)",
+    "Swedish Orphan Biovitrum AB"
+  ],
   "SRPT": [
     "Sarepta Therapeutics",
     "Sarepta Therapeutics, Inc."
   ],
   "TVTX": [
     "Travere Therapeutics"
+  ],
+  "UCB.BR": [
+    "UCB Biopharma SRL",
+    "UCB Pharma"
   ],
   "UTHR": [
     "United Therapeutics"
@@ -197,6 +303,9 @@
   "VRTX": [
     "Vertex Pharmaceuticals",
     "Vertex Pharmaceuticals Incorporated"
+  ],
+  "ZEAL.CO": [
+    "Zealand Pharma A/S"
   ],
   "ZLAB": [
     "Zai Lab"

@@ -6,9 +6,11 @@
       "published": [
         "ABBV",
         "ACAD",
+        "AKRO",
         "ALKS",
         "ALNY",
         "AMGN",
+        "APLS",
         "ARWR",
         "AXSM",
         "BBIO",
@@ -18,10 +20,13 @@
         "BMY",
         "CGON",
         "CORT",
+        "CRNX",
         "CRSP",
         "DYN",
         "EDIT",
+        "ETNB",
         "EXEL",
+        "FOLD",
         "GILD",
         "GPCR",
         "HALO",
@@ -41,6 +46,7 @@
         "NAMS",
         "NBIX",
         "NTLA",
+        "NUVL",
         "PCVX",
         "PFE",
         "PTCT",
@@ -52,6 +58,7 @@
         "RYTM",
         "SMMT",
         "SRPT",
+        "TERN",
         "TVTX",
         "UTHR",
         "VKTX",
@@ -78,25 +85,50 @@
       "published": [
         "ARGX",
         "AZN",
+        "BAYN.DE",
         "BNTX",
         "GMAB",
         "GSK",
+        "IPN.PA",
+        "MRK.DE",
         "NOVN.SW",
         "NVO",
-        "SNY"
+        "ROG.SW",
+        "SNY",
+        "SOBI.ST",
+        "UCB.BR",
+        "ZEAL.CO"
       ]
     },
     {
       "group": "JP",
       "target": 10,
       "published": [
-        "4502.T"
+        "4151.T",
+        "4502.T",
+        "4503.T",
+        "4507.T",
+        "4516.T",
+        "4519.T",
+        "4523.T",
+        "4528.T",
+        "4568.T",
+        "4578.T"
       ]
     },
     {
       "group": "KR",
       "target": 8,
-      "published": []
+      "published": [
+        "000100.KS",
+        "068270.KS",
+        "128940.KS",
+        "141080.KS",
+        "196170.KS",
+        "207940.KS",
+        "298380.KS",
+        "326030.KS"
+      ]
     }
   ],
   "semi": [
@@ -230,5 +262,12 @@
         "403870.KS"
       ]
     }
-  ]
+  ],
+  "historicalFilers": {
+    "0001604778": {
+      "ticker": "QRVO",
+      "exitDate": "2026-10-15",
+      "exitId": "0001104659-26-116241"
+    }
+  }
 }

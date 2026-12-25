@@ -25,3 +25,14 @@ python scripts/markets/update.py eu
 ```
 
 若需要從受控研究庫重建初始快照，可另用 scripts/export_radar.py 的 --kind、--project 與 --root 參數。匯出前必須通過唯讀 MCP 品質檢查。月報排程只查官方公開統計，不使用私人研究庫、案例或企業評分。前端以 npm run build 重建，圖表由 src/research 產生。
+
+## Company profiles · 企業研究頁
+
+The directories cover 100 issuers per radar. The total includes archived filings. Only comparable, dated records enter change detection. The SEC log stays in USD. Profiles retain the configured reporting currency. Taiwan's monthly revenue, cumulative income statement and closing balance sheet have separate dates.
+
+兩份名單各 100 家，包含歷史頁。名單家數、最新財報可用家數與臨床登錄配對家數分開計算。歷史頁保留 SEC 15-12G 文件連結，不列入近期異動及同業中位數。當期缺值時保留申報日期及原文連結，先前的金額只放在該財期下。
+
+- Daily / 每日更新。 `scripts/markets/daily.py` reads SEC, TWSE, TPEx, ClinicalTrials.gov, FDA and EMA independently. The Taiwan statement inputs are t187ap06 and t187ap07 for general industries. Match by code, market, period and release date. Retain the previous verified section if a download fails. TWSE and TPEx URLs point to rolling exchange files.
+- Reviewed / 定期覆核。 The Japanese, Korean and European snapshots have a separate review date. `scripts/markets/bio-inputs.2026-12.json` records verified entities, regulator IDs, European report pages and comparative figures in original currency units. To update, review dates, scopes, units and issuer identities anew. An interim statement and an SEC annual report can share one company page.
+- Reproduction / 重建。 Run `python scripts/markets/bio_profiles.py reports/depth` on a machine with the reviewed input files. EDINET type 5 CSV ZIPs use the document ID. OpenDART files use STOCK-YEAR-CFS.json and STOCK-YEAR.period.json for consolidated statements and dates. SEC archived filings use subCIK.json and factsCIK.json with ten-digit CIK. Keep the input directory outside the public root. The public site builds from validated snapshots without credentials.
+- Verification / 驗證。 Run `python -m unittest discover -s scripts/markets`, `node scripts/verify_all.mjs`, `node scripts/verify-profiles.mjs` and `node scripts/verify-research.mjs`. The profile check visits every directory entry in English on desktop and Traditional Chinese on mobile. Add `--live` to the browser checks for the deployed site and representative profiles.

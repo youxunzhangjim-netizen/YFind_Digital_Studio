@@ -1,0 +1,2098 @@
+{
+  "asOf": "2026-12-25",
+  "rows": [
+    {
+      "ticker": "4523.T",
+      "name": "Eisai Co., Ltd.",
+      "market": "JP",
+      "identifier": "E00939",
+      "months": 6,
+      "unit": "JPY",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZF9E.pdf"
+      ],
+      "topLine": "revenue",
+      "filed": "2026-11-12",
+      "end": "2026-09-30",
+      "latest": {
+        "revenue": 469961000000,
+        "cash": 317466000000,
+        "flow": 29748000000,
+        "rd": 88137000000
+      },
+      "previous": {
+        "revenue": 400013000000,
+        "cash": 301646000000,
+        "flow": 22273000000,
+        "rd": 75528000000
+      }
+    },
+    {
+      "ticker": "4507.T",
+      "name": "Shionogi & Co., Ltd.",
+      "market": "JP",
+      "identifier": "E00923",
+      "months": 6,
+      "unit": "JPY",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZEGF.pdf"
+      ],
+      "topLine": "revenue",
+      "filed": "2026-11-11",
+      "end": "2026-09-30",
+      "latest": {
+        "revenue": 350377000000,
+        "cash": 376482000000,
+        "flow": 142605000000,
+        "rd": 67430000000
+      },
+      "previous": {
+        "revenue": 212965000000,
+        "cash": 233864000000,
+        "flow": 91491000000,
+        "rd": 52437000000
+      }
+    },
+    {
+      "ticker": "4503.T",
+      "name": "Astellas Pharma Inc.",
+      "market": "JP",
+      "identifier": "E00920",
+      "months": 6,
+      "unit": "JPY",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZA8P.pdf"
+      ],
+      "topLine": "revenue",
+      "filed": "2026-11-06",
+      "end": "2026-09-30",
+      "latest": {
+        "revenue": 1270861000000,
+        "cash": 238228000000,
+        "flow": 270056000000,
+        "rd": 167717000000
+      },
+      "previous": {
+        "revenue": 1030114000000,
+        "cash": 287054000000,
+        "flow": 282599000000,
+        "rd": 143289000000
+      }
+    },
+    {
+      "ticker": "4568.T",
+      "name": "Daiichi Sankyo Company, Limited",
+      "market": "JP",
+      "identifier": "E00984",
+      "months": 6,
+      "unit": "JPY",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZBLO.pdf"
+      ],
+      "topLine": "revenue",
+      "filed": "2026-11-06",
+      "end": "2026-09-30",
+      "latest": {
+        "revenue": 1167233000000,
+        "cash": 680843000000,
+        "flow": 50738000000,
+        "rd": 240055000000
+      },
+      "previous": {
+        "revenue": 975353000000,
+        "cash": 542157000000,
+        "flow": -28311000000,
+        "rd": 217672000000
+      }
+    },
+    {
+      "ticker": "4528.T",
+      "name": "Ono Pharmaceutical Co., Ltd.",
+      "market": "JP",
+      "identifier": "E00945",
+      "months": 6,
+      "unit": "JPY",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZBG1.pdf"
+      ],
+      "topLine": "revenue",
+      "filed": "2026-11-05",
+      "end": "2026-09-30",
+      "latest": {
+        "revenue": 232504000000,
+        "cash": 258178000000,
+        "flow": 50298000000,
+        "rd": 69093000000
+      },
+      "previous": {
+        "revenue": 257136000000,
+        "cash": 182060000000,
+        "flow": 54564000000,
+        "rd": 71021000000
+      }
+    },
+    {
+      "ticker": "4516.T",
+      "name": "Nippon Shinyaku Co., Ltd.",
+      "market": "JP",
+      "identifier": "E00931",
+      "months": 6,
+      "unit": "JPY",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZH7K.pdf"
+      ],
+      "topLine": "revenue",
+      "filed": "2026-11-16",
+      "end": "2026-09-30",
+      "latest": {
+        "revenue": 97830000000,
+        "cash": 72849000000,
+        "flow": 12919000000,
+        "rd": 20679000000
+      },
+      "previous": {
+        "revenue": 79647000000,
+        "cash": 65291000000,
+        "flow": 13942000000,
+        "rd": 14637000000
+      }
+    },
+    {
+      "ticker": "4151.T",
+      "name": "Kyowa Kirin Co., Ltd.",
+      "market": "JP",
+      "identifier": "E00816",
+      "months": 6,
+      "unit": "JPY",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YTQK.pdf"
+      ],
+      "topLine": "revenue",
+      "filed": "2026-08-03",
+      "end": "2026-06-30",
+      "latest": {
+        "revenue": 263629000000,
+        "cash": 265083000000,
+        "flow": 81334000000,
+        "rd": 46324000000
+      },
+      "previous": {
+        "revenue": 230654000000,
+        "cash": 234603000000,
+        "flow": 39840000000,
+        "rd": 52502000000
+      }
+    },
+    {
+      "ticker": "4519.T",
+      "name": "Chugai Pharmaceutical Co., Ltd.",
+      "market": "JP",
+      "identifier": "E00932",
+      "months": 6,
+      "unit": "JPY",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YS1G.pdf"
+      ],
+      "topLine": "revenue",
+      "filed": "2026-07-27",
+      "end": "2026-06-30",
+      "latest": {
+        "revenue": 663331000000,
+        "cash": 390439000000,
+        "flow": 249102000000,
+        "rd": 89642000000
+      },
+      "previous": {
+        "revenue": 578463000000,
+        "cash": 497088000000,
+        "flow": 186084000000,
+        "rd": 86591000000
+      }
+    },
+    {
+      "ticker": "4578.T",
+      "name": "Otsuka Holdings Co., Ltd.",
+      "market": "JP",
+      "identifier": "E21183",
+      "months": 6,
+      "unit": "JPY",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YTLB.pdf"
+      ],
+      "topLine": "revenue",
+      "filed": "2026-07-31",
+      "end": "2026-06-30",
+      "latest": {
+        "revenue": 1332390000000,
+        "cash": 469548000000,
+        "flow": 217107000000,
+        "rd": 172174000000
+      },
+      "previous": {
+        "revenue": 1180766000000,
+        "cash": 411111000000,
+        "flow": 212725000000,
+        "rd": 162903000000
+      }
+    },
+    {
+      "ticker": "4502.T",
+      "name": "Takeda Pharmaceutical Company Limited",
+      "market": "JP",
+      "identifier": "E00919",
+      "months": 6,
+      "unit": "JPY",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZA8J.pdf"
+      ],
+      "topLine": "revenue",
+      "filed": "2026-10-29",
+      "end": "2026-09-30",
+      "latest": {
+        "revenue": 2406997000000,
+        "cash": 418533000000,
+        "flow": 431890000000,
+        "rd": 338624000000
+      },
+      "previous": {
+        "revenue": 2219481000000,
+        "cash": 681486000000,
+        "flow": 593651000000,
+        "rd": 305373000000
+      }
+    },
+    {
+      "ticker": "000100.KS",
+      "name": "Yuhan Corporation",
+      "market": "KR",
+      "identifier": "00145109",
+      "months": 9,
+      "unit": "KRW",
+      "links": [
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001200",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114001916"
+      ],
+      "revised": false,
+      "topLine": "revenue",
+      "filed": "2026-11-16",
+      "end": "2026-09-30",
+      "latest": {
+        "revenue": 1770540658081,
+        "cash": 378751249136,
+        "flow": 147998241658,
+        "rd": null
+      },
+      "previous": {
+        "revenue": 1640564582720,
+        "cash": 356851346065,
+        "flow": 98530185246,
+        "rd": null
+      }
+    },
+    {
+      "ticker": "326030.KS",
+      "name": "SK Biopharmaceuticals Co., Ltd.",
+      "market": "KR",
+      "identifier": "00878696",
+      "months": 9,
+      "unit": "KRW",
+      "links": [
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000480",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114001570"
+      ],
+      "revised": false,
+      "topLine": "revenue",
+      "filed": "2026-11-16",
+      "end": "2026-09-30",
+      "latest": {
+        "revenue": 733670711124,
+        "cash": 441295870563,
+        "flow": 191081809592,
+        "rd": null
+      },
+      "previous": {
+        "revenue": 512380998760,
+        "cash": 254492412405,
+        "flow": 89329851935,
+        "rd": null
+      }
+    },
+    {
+      "ticker": "207940.KS",
+      "name": "Samsung Biologics Co., Ltd.",
+      "market": "KR",
+      "identifier": "00877059",
+      "months": 9,
+      "unit": "KRW",
+      "links": [
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001659",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114001632"
+      ],
+      "revised": true,
+      "topLine": "revenue",
+      "filed": "2026-11-16",
+      "end": "2026-09-30",
+      "latest": {
+        "revenue": 4068355446882,
+        "cash": 686038617222,
+        "flow": 1801272318883,
+        "rd": null
+      },
+      "previous": {
+        "revenue": 3271265917174,
+        "cash": null,
+        "flow": 1825656399313,
+        "rd": null
+      }
+    },
+    {
+      "ticker": "068270.KS",
+      "name": "Celltrion, Inc.",
+      "market": "KR",
+      "identifier": "00413046",
+      "months": 9,
+      "unit": "KRW",
+      "links": [
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001228",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114002699"
+      ],
+      "revised": false,
+      "topLine": "revenue",
+      "filed": "2026-11-16",
+      "end": "2026-09-30",
+      "latest": {
+        "revenue": 4114226975876,
+        "cash": 1013949637474,
+        "flow": 868407328668,
+        "rd": null
+      },
+      "previous": {
+        "revenue": 2832338101184,
+        "cash": 809992264900,
+        "flow": 506172476965,
+        "rd": null
+      }
+    },
+    {
+      "ticker": "298380.KS",
+      "name": "ABL Bio Inc.",
+      "market": "KR",
+      "identifier": "01256864",
+      "months": 9,
+      "unit": "KRW",
+      "links": [
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001483",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251111000265"
+      ],
+      "revised": false,
+      "topLine": "revenue",
+      "filed": "2026-11-16",
+      "end": "2026-09-30",
+      "latest": {
+        "revenue": 41597333333,
+        "cash": 122565014719,
+        "flow": -17890370472,
+        "rd": null
+      },
+      "previous": {
+        "revenue": 79349848373,
+        "cash": 124363337940,
+        "flow": -17628085144,
+        "rd": null
+      }
+    },
+    {
+      "ticker": "196170.KS",
+      "name": "Alteogen Inc.",
+      "market": "KR",
+      "identifier": "00989619",
+      "months": 9,
+      "unit": "KRW",
+      "links": [
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001577",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114000465"
+      ],
+      "revised": false,
+      "topLine": "revenue",
+      "filed": "2026-11-16",
+      "end": "2026-09-30",
+      "latest": {
+        "revenue": 260284430969,
+        "cash": 48148252768,
+        "flow": 87092609022,
+        "rd": null
+      },
+      "previous": {
+        "revenue": 151352074897,
+        "cash": 51714813900,
+        "flow": 59103817296,
+        "rd": null
+      }
+    },
+    {
+      "ticker": "141080.KS",
+      "name": "LigaChem Biosciences, Inc.",
+      "market": "KR",
+      "identifier": "00842619",
+      "months": 9,
+      "unit": "KRW",
+      "links": [
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000479",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114000697"
+      ],
+      "revised": false,
+      "topLine": "revenue",
+      "filed": "2026-11-13",
+      "end": "2026-09-30",
+      "latest": {
+        "revenue": 55946441777,
+        "cash": 208123802908,
+        "flow": -157538346713,
+        "rd": 196227689591
+      },
+      "previous": {
+        "revenue": 125602208017,
+        "cash": 153497846805,
+        "flow": -51198191548,
+        "rd": 134483434011
+      }
+    },
+    {
+      "ticker": "128940.KS",
+      "name": "Hanmi Pharm Co., Ltd.",
+      "market": "KR",
+      "identifier": "00828497",
+      "months": 9,
+      "unit": "KRW",
+      "links": [
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001605",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114001959"
+      ],
+      "revised": false,
+      "topLine": "revenue",
+      "filed": "2026-11-13",
+      "end": "2026-09-30",
+      "latest": {
+        "revenue": 1237588991037,
+        "cash": 194409391621,
+        "flow": 217757770084,
+        "rd": null
+      },
+      "previous": {
+        "revenue": 1114570609987,
+        "cash": 84402210485,
+        "flow": 158563235005,
+        "rd": null
+      }
+    },
+    {
+      "ticker": "ROG.SW",
+      "market": "EU",
+      "identifier": "ROG.SW",
+      "links": [
+        "https://assets.roche.com/f/176343/x/8a0b362d66/hy26e.pdf#page=45",
+        "https://assets.roche.com/f/176343/x/8a0b362d66/hy26e.pdf#page=46",
+        "https://assets.roche.com/f/176343/x/8a0b362d66/hy26e.pdf#page=49"
+      ],
+      "end": "2026-06-30",
+      "filed": null,
+      "name": "Roche Holding AG",
+      "unit": "CHF",
+      "months": 6,
+      "topLine": "revenue",
+      "latest": {
+        "revenue": 31452000000,
+        "cash": 5448000000,
+        "flow": 7635000000,
+        "rd": 7237000000
+      },
+      "previous": {
+        "revenue": 31849000000,
+        "cash": 7554000000,
+        "flow": 7100000000,
+        "rd": 6676000000
+      }
+    },
+    {
+      "ticker": "UCB.BR",
+      "market": "EU",
+      "identifier": "UCB.BR",
+      "links": [
+        "https://www.ucb.com/sites/default/files/2026-07/260729_HY%20Management%20Report_2026-EN.pdf#page=17",
+        "https://www.ucb.com/sites/default/files/2026-07/260729_HY%20Management%20Report_2026-EN.pdf#page=19",
+        "https://www.ucb.com/sites/default/files/2026-07/260729_HY%20Management%20Report_2026-EN.pdf#page=20"
+      ],
+      "end": "2026-06-30",
+      "filed": null,
+      "name": "UCB S.A.",
+      "unit": "EUR",
+      "months": 6,
+      "topLine": "revenue",
+      "latest": {
+        "revenue": 4270000000,
+        "cash": 766000000,
+        "flow": 369000000,
+        "rd": 913000000
+      },
+      "previous": {
+        "revenue": 3487000000,
+        "cash": null,
+        "flow": 711000000,
+        "rd": 860000000
+      }
+    },
+    {
+      "ticker": "ZEAL.CO",
+      "market": "EU",
+      "identifier": "ZEAL.CO",
+      "links": [
+        "https://www.zealandpharma.com/media/25jbitdc/zealand-pharma-q3-2026-interim-report.pdf#page=9",
+        "https://www.zealandpharma.com/media/25jbitdc/zealand-pharma-q3-2026-interim-report.pdf#page=12"
+      ],
+      "end": "2026-09-30",
+      "filed": null,
+      "name": "Zealand Pharma A/S",
+      "unit": "DKK",
+      "months": 9,
+      "topLine": "revenue",
+      "latest": {
+        "revenue": 4529000000,
+        "cash": 3293000000,
+        "flow": -439000000,
+        "rd": 1557000000
+      },
+      "previous": {
+        "revenue": 9146000000,
+        "cash": 5973000000,
+        "flow": 7575000000,
+        "rd": 1075000000
+      }
+    },
+    {
+      "ticker": "IPN.PA",
+      "market": "EU",
+      "identifier": "IPN.PA",
+      "links": [
+        "https://www.ipsen.com/wp-content/uploads/2026/07/Ipsen-PR_HY-2026_30072026.pdf#page=12",
+        "https://www.ipsen.com/wp-content/uploads/2026/07/Ipsen-PR_HY-2026_30072026.pdf#page=14",
+        "https://www.ipsen.com/wp-content/uploads/2026/07/Ipsen-PR_HY-2026_30072026.pdf#page=15"
+      ],
+      "end": "2026-06-30",
+      "filed": null,
+      "name": "Ipsen S.A.",
+      "unit": "EUR",
+      "months": 6,
+      "topLine": "sales",
+      "latest": {
+        "revenue": 2190200000,
+        "cash": 1970300000,
+        "flow": 693100000,
+        "rd": 402500000
+      },
+      "previous": {
+        "revenue": 1819800000,
+        "cash": null,
+        "flow": 526700000,
+        "rd": 364900000
+      }
+    },
+    {
+      "ticker": "MRK.DE",
+      "market": "EU",
+      "identifier": "MRK.DE",
+      "links": [
+        "https://www.emdgroup.com/investors/reports-and-financials/earnings-materials/2026-q3/na/2026-Q3-Financial-Statement-NA.pdf#page=3",
+        "https://www.emdgroup.com/investors/reports-and-financials/earnings-materials/2026-q3/na/2026-Q3-Financial-Statement-NA.pdf#page=15",
+        "https://www.emdgroup.com/investors/reports-and-financials/earnings-materials/2026-q3/na/2026-Q3-Financial-Statement-NA.pdf#page=16"
+      ],
+      "end": "2026-09-30",
+      "filed": null,
+      "name": "Merck KGaA",
+      "unit": "EUR",
+      "months": 9,
+      "topLine": "net",
+      "latest": {
+        "revenue": 16195100000,
+        "cash": 3352300000,
+        "flow": 3083300000,
+        "rd": 1976600000
+      },
+      "previous": {
+        "revenue": 15853200000,
+        "cash": 2250700000,
+        "flow": 2640600000,
+        "rd": 1750600000
+      }
+    },
+    {
+      "ticker": "BAYN.DE",
+      "market": "EU",
+      "identifier": "BAYN.DE",
+      "links": [
+        "https://reports.bayer.com/quarterly-statement-q3-2026/en/_assets/downloads/financial-info-bayer-ir326.pdf#page=1",
+        "https://reports.bayer.com/quarterly-statement-q3-2026/en/_assets/downloads/financial-info-bayer-ir326.pdf#page=2",
+        "https://reports.bayer.com/quarterly-statement-q3-2026/en/_assets/downloads/financial-info-bayer-ir326.pdf#page=3"
+      ],
+      "end": "2026-09-30",
+      "filed": null,
+      "name": "Bayer AG",
+      "unit": "EUR",
+      "months": 9,
+      "topLine": "net",
+      "latest": {
+        "revenue": 34330000000,
+        "cash": 9256000000,
+        "flow": -473000000,
+        "rd": 4369000000
+      },
+      "previous": {
+        "revenue": 34137000000,
+        "cash": 5897000000,
+        "flow": 1728000000,
+        "rd": 4364000000
+      }
+    },
+    {
+      "ticker": "SOBI.ST",
+      "market": "EU",
+      "identifier": "SOBI.ST",
+      "links": [
+        "https://www.sobi.com/en/financial-reports/sobi-q3-2026-report-underpinning-strong-growth-momentum"
+      ],
+      "end": "2026-09-30",
+      "filed": null,
+      "name": "Swedish Orphan Biovitrum AB",
+      "unit": "SEK",
+      "months": 3,
+      "topLine": "revenue",
+      "latest": {
+        "revenue": 9124000000,
+        "cash": null,
+        "flow": 1871000000,
+        "rd": null
+      },
+      "previous": {
+        "revenue": 7776000000,
+        "cash": null,
+        "flow": 1840000000,
+        "rd": null
+      }
+    }
+  ],
+  "archive": [
+    {
+      "ticker": "NUVL",
+      "name": "Nuvalent, Inc.",
+      "cik": "0001861560",
+      "exitDate": "2026-07-27",
+      "exitId": "0001193125-26-318058",
+      "reports": [
+        {
+          "filed": "2026-05-07",
+          "period": "2026-03-31",
+          "form": "10-Q",
+          "accession": "0001861560-26-000021",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 159733000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 83608000,
+          "rdStart": "2026-01-01",
+          "cashFlow": -92399000,
+          "cashFlowStart": "2026-01-01"
+        },
+        {
+          "filed": "2026-02-26",
+          "period": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001193125-26-073317",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 261745000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 306970000,
+          "rdStart": "2025-01-01",
+          "cashFlow": -275209000,
+          "cashFlowStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-10-30",
+          "period": "2025-09-30",
+          "form": "10-Q",
+          "accession": "0001193125-25-257357",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 115752000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 83843000,
+          "rdStart": "2025-07-01",
+          "cashFlow": -201881000,
+          "cashFlowStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-08-07",
+          "period": "2025-06-30",
+          "form": "10-Q",
+          "accession": "0000950170-25-104532",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 127470000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 80913000,
+          "rdStart": "2025-04-01",
+          "cashFlow": -131419000,
+          "cashFlowStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-05-08",
+          "period": "2025-03-31",
+          "form": "10-Q",
+          "accession": "0000950170-25-066401",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 120835000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 74418000,
+          "rdStart": "2025-01-01",
+          "cashFlow": -54821000,
+          "cashFlowStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-02-27",
+          "period": "2024-12-31",
+          "form": "10-K",
+          "accession": "0000950170-25-028328",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 145691000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 217774000,
+          "rdStart": "2024-01-01",
+          "cashFlow": -185064000,
+          "cashFlowStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-11-12",
+          "period": "2024-09-30",
+          "form": "10-Q",
+          "accession": "0000950170-24-124518",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 369244000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 60551000,
+          "rdStart": "2024-07-01",
+          "cashFlow": -123064000,
+          "cashFlowStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-08-08",
+          "period": "2024-06-30",
+          "form": "10-Q",
+          "accession": "0000950170-24-093285",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 77700000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 49166000,
+          "rdStart": "2024-04-01",
+          "cashFlow": -77247000,
+          "cashFlowStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-05-09",
+          "period": "2024-03-31",
+          "form": "10-Q",
+          "accession": "0000950170-24-056232",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 98515000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 38634000,
+          "rdStart": "2024-01-01",
+          "cashFlow": -36087000,
+          "cashFlowStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-02-27",
+          "period": "2023-12-31",
+          "form": "10-K",
+          "accession": "0000950170-24-020607",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 335387000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 113243000,
+          "rdStart": "2023-01-01",
+          "cashFlow": -99739000,
+          "cashFlowStart": "2023-01-01"
+        }
+      ]
+    },
+    {
+      "ticker": "TERN",
+      "name": "Terns Pharmaceuticals, Inc.",
+      "cik": "0001831363",
+      "exitDate": "2026-05-15",
+      "exitId": "0001193125-26-225474",
+      "reports": [
+        {
+          "filed": "2026-03-30",
+          "period": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001193125-26-131828",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 524747000,
+          "tags": {
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "cashFlow": -82176000,
+          "cashFlowStart": "2025-01-01",
+          "capex": 0,
+          "capexStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-11-10",
+          "period": "2025-09-30",
+          "form": "10-Q",
+          "accession": "0001193125-25-274367",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 150698000,
+          "tags": {
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "cashFlow": -63093000,
+          "cashFlowStart": "2025-01-01",
+          "capex": 0,
+          "capexStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-08-05",
+          "period": "2025-06-30",
+          "form": "10-Q",
+          "accession": "0000950170-25-103124",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 145966000,
+          "tags": {
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "cashFlow": -43320000,
+          "cashFlowStart": "2025-01-01",
+          "capex": 0,
+          "capexStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-05-08",
+          "period": "2025-03-31",
+          "form": "10-Q",
+          "accession": "0000950170-25-067003",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 139023000,
+          "tags": {
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "cashFlow": -24440000,
+          "cashFlowStart": "2025-01-01",
+          "capex": 0,
+          "capexStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-03-20",
+          "period": "2024-12-31",
+          "form": "10-K",
+          "accession": "0000950170-25-042695",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 161439000,
+          "tags": {
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "cashFlow": -70016000,
+          "cashFlowStart": "2024-01-01",
+          "capex": 42000,
+          "capexStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-11-12",
+          "period": "2024-09-30",
+          "form": "10-Q",
+          "accession": "0000950170-24-125584",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 270136000,
+          "tags": {
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "cashFlow": -55432000,
+          "cashFlowStart": "2024-01-01",
+          "capex": 42000,
+          "capexStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-08-05",
+          "period": "2024-06-30",
+          "form": "10-Q",
+          "accession": "0000950170-24-090925",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 91496000,
+          "tags": {
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "cashFlow": -38977000,
+          "cashFlowStart": "2024-01-01",
+          "capex": 42000,
+          "capexStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-05-13",
+          "period": "2024-03-31",
+          "form": "10-Q",
+          "accession": "0000950170-24-058672",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 65099000,
+          "tags": {
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "cashFlow": -22798000,
+          "cashFlowStart": "2024-01-01",
+          "capex": 29000,
+          "capexStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-03-14",
+          "period": "2023-12-31",
+          "form": "10-K",
+          "accession": "0000950170-24-031497",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 79926000,
+          "tags": {
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "cashFlow": -67390000,
+          "cashFlowStart": "2023-01-01",
+          "capex": 52000,
+          "capexStart": "2023-01-01"
+        }
+      ]
+    },
+    {
+      "ticker": "FOLD",
+      "name": "Amicus Therapeutics, Inc.",
+      "cik": "0001178879",
+      "exitDate": "2026-05-07",
+      "exitId": "0001140361-26-019442",
+      "reports": [
+        {
+          "filed": "2026-02-20",
+          "period": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001178879-26-000005",
+          "results": false,
+          "revenue": 634210000,
+          "start": "2025-01-01",
+          "balance": 214010000,
+          "tags": {
+            "cost": "CostOfGoodsAndServicesSold",
+            "gross": "GrossProfit",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "cost": 72929000,
+          "costStart": "2025-01-01",
+          "gross": 561281000,
+          "grossStart": "2025-01-01",
+          "cashFlow": 33145000,
+          "cashFlowStart": "2025-01-01",
+          "capex": 3296000,
+          "capexStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-11-04",
+          "period": "2025-09-30",
+          "form": "10-Q",
+          "accession": "0001178879-25-000015",
+          "results": false,
+          "revenue": 169061000,
+          "start": "2025-07-01",
+          "balance": 190553000,
+          "tags": {
+            "cost": "CostOfGoodsAndServicesSold",
+            "gross": "GrossProfit",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "cost": 19467000,
+          "costStart": "2025-07-01",
+          "gross": 149594000,
+          "grossStart": "2025-07-01",
+          "cashFlow": 16892000,
+          "cashFlowStart": "2025-01-01",
+          "capex": 2997000,
+          "capexStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-07-31",
+          "period": "2025-06-30",
+          "form": "10-Q",
+          "accession": "0001178879-25-000011",
+          "results": false,
+          "revenue": 154688000,
+          "start": "2025-04-01",
+          "balance": 158702000,
+          "tags": {
+            "cost": "CostOfGoodsAndServicesSold",
+            "gross": "GrossProfit",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "cost": 15217000,
+          "costStart": "2025-04-01",
+          "gross": 139471000,
+          "grossStart": "2025-04-01",
+          "cashFlow": -18768000,
+          "cashFlowStart": "2025-01-01",
+          "capex": 2615000,
+          "capexStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-05-01",
+          "period": "2025-03-31",
+          "form": "10-Q",
+          "accession": "0001178879-25-000006",
+          "results": false,
+          "revenue": 125249000,
+          "start": "2025-01-01",
+          "balance": 181657000,
+          "tags": {
+            "cost": "CostOfGoodsAndServicesSold",
+            "gross": "GrossProfit",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "cost": 11698000,
+          "costStart": "2025-01-01",
+          "gross": 113551000,
+          "grossStart": "2025-01-01",
+          "cashFlow": 7758000,
+          "cashFlowStart": "2025-01-01",
+          "capex": 212000,
+          "capexStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-02-19",
+          "period": "2024-12-31",
+          "form": "10-K",
+          "accession": "0001178879-25-000003",
+          "results": false,
+          "revenue": 528295000,
+          "start": "2024-01-01",
+          "balance": 213752000,
+          "tags": {
+            "cost": "CostOfGoodsAndServicesSold",
+            "gross": "GrossProfit",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "cost": 52943000,
+          "costStart": "2024-01-01",
+          "gross": 475352000,
+          "grossStart": "2024-01-01",
+          "cashFlow": -33891000,
+          "cashFlowStart": "2024-01-01",
+          "capex": 3553000,
+          "capexStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-11-06",
+          "period": "2024-09-30",
+          "form": "10-Q",
+          "accession": "0001178879-24-000013",
+          "results": false,
+          "revenue": 141517000,
+          "start": "2024-07-01",
+          "balance": 233647000,
+          "tags": {
+            "cost": "CostOfGoodsAndServicesSold",
+            "gross": "GrossProfit",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "cost": 13279000,
+          "costStart": "2024-07-01",
+          "gross": 128238000,
+          "grossStart": "2024-07-01",
+          "cashFlow": -29975000,
+          "cashFlowStart": "2024-01-01",
+          "capex": 3265000,
+          "capexStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-08-08",
+          "period": "2024-06-30",
+          "form": "10-Q",
+          "accession": "0001178879-24-000009",
+          "results": false,
+          "revenue": 126669000,
+          "start": "2024-04-01",
+          "balance": 209335000,
+          "tags": {
+            "cost": "CostOfGoodsAndServicesSold",
+            "gross": "GrossProfit",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "cost": 11261000,
+          "costStart": "2024-04-01",
+          "gross": 115408000,
+          "grossStart": "2024-04-01",
+          "cashFlow": -7004000,
+          "cashFlowStart": "2024-01-01",
+          "capex": 2909000,
+          "capexStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-05-09",
+          "period": "2024-03-31",
+          "form": "10-Q",
+          "accession": "0001178879-24-000006",
+          "results": false,
+          "revenue": 110403000,
+          "start": "2024-01-01",
+          "balance": 209761000,
+          "tags": {
+            "cost": "CostOfGoodsAndServicesSold",
+            "gross": "GrossProfit",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "cost": 13567000,
+          "costStart": "2024-01-01",
+          "gross": 96836000,
+          "grossStart": "2024-01-01",
+          "cashFlow": -29695000,
+          "cashFlowStart": "2024-01-01",
+          "capex": 1811000,
+          "capexStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-02-28",
+          "period": "2023-12-31",
+          "form": "10-K",
+          "accession": "0001178879-24-000003",
+          "results": false,
+          "revenue": 399356000,
+          "start": "2023-01-01",
+          "balance": 246994000,
+          "tags": {
+            "cost": "CostOfGoodsAndServicesSold",
+            "gross": "GrossProfit",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "cost": 37326000,
+          "costStart": "2023-01-01",
+          "gross": 362030000,
+          "grossStart": "2023-01-01",
+          "cashFlow": -69091000,
+          "cashFlowStart": "2023-01-01",
+          "capex": 7440000,
+          "capexStart": "2023-01-01"
+        }
+      ]
+    },
+    {
+      "ticker": "AKRO",
+      "name": "Akero Therapeutics, Inc.",
+      "cik": "0001744659",
+      "exitDate": "2025-12-19",
+      "exitId": "0001140361-25-046189",
+      "reports": [
+        {
+          "filed": "2025-11-07",
+          "period": "2025-09-30",
+          "form": "10-Q",
+          "accession": "0001193125-25-272569",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 176032000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 78883000,
+          "rdStart": "2025-07-01",
+          "cashFlow": -183081000,
+          "cashFlowStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-08-08",
+          "period": "2025-06-30",
+          "form": "10-Q",
+          "accession": "0001193125-25-176038",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 220449000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 69254000,
+          "rdStart": "2025-04-01",
+          "cashFlow": -115910000,
+          "cashFlowStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-05-12",
+          "period": "2025-03-31",
+          "form": "10-Q",
+          "accession": "0000950170-25-068563",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 185922000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 69567000,
+          "rdStart": "2025-01-01",
+          "cashFlow": -67664000,
+          "cashFlowStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-02-28",
+          "period": "2024-12-31",
+          "form": "10-K",
+          "accession": "0000950170-25-029514",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 340238000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 247497000,
+          "rdStart": "2024-01-01",
+          "cashFlow": -230107000,
+          "cashFlowStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-11-08",
+          "period": "2024-09-30",
+          "form": "10-Q",
+          "accession": "0000950170-24-123689",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 316065000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 72232000,
+          "rdStart": "2024-07-01",
+          "cashFlow": -163017000,
+          "cashFlowStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-08-09",
+          "period": "2024-06-30",
+          "form": "10-Q",
+          "accession": "0000950170-24-094347",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 310355000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 55322000,
+          "rdStart": "2024-04-01",
+          "cashFlow": -92593000,
+          "cashFlowStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-05-10",
+          "period": "2024-03-31",
+          "form": "10-Q",
+          "accession": "0000950170-24-057458",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 623854000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 50650000,
+          "rdStart": "2024-01-01",
+          "cashFlow": -35140000,
+          "cashFlowStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-02-29",
+          "period": "2023-12-31",
+          "form": "10-K",
+          "accession": "0000950170-24-022644",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 234207000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 141798000,
+          "rdStart": "2023-01-01",
+          "cashFlow": -145367000,
+          "cashFlowStart": "2023-01-01"
+        }
+      ]
+    },
+    {
+      "ticker": "ETNB",
+      "name": "89bio, Inc.",
+      "cik": "0001785173",
+      "exitDate": "2025-11-10",
+      "exitId": "0001193125-25-273168",
+      "reports": [
+        {
+          "filed": "2025-08-08",
+          "period": "2025-06-30",
+          "form": "10-Q",
+          "accession": "0000950170-25-105939",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 129076000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "rd": 103902000,
+          "rdStart": "2025-04-01",
+          "cashFlow": -172162000,
+          "cashFlowStart": "2025-01-01",
+          "capex": 72000,
+          "capexStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-05-02",
+          "period": "2025-03-31",
+          "form": "10-Q",
+          "accession": "0000950170-25-062836",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 315396000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "rd": 64394000,
+          "rdStart": "2025-01-01",
+          "cashFlow": -71737000,
+          "cashFlowStart": "2025-01-01",
+          "capex": 72000,
+          "capexStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-02-27",
+          "period": "2024-12-31",
+          "form": "10-K",
+          "accession": "0000950170-25-029243",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 126060000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "rd": 345037000,
+          "rdStart": "2024-01-01",
+          "cashFlow": -367823000,
+          "cashFlowStart": "2024-01-01",
+          "capex": 15000,
+          "capexStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-11-07",
+          "period": "2024-09-30",
+          "form": "10-Q",
+          "accession": "0000950170-24-123429",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 91411000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 141441000,
+          "rdStart": "2024-07-01",
+          "cashFlow": -246243000,
+          "cashFlowStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-08-05",
+          "period": "2024-06-30",
+          "form": "10-Q",
+          "accession": "0000950170-24-090871",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 212218000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 44865000,
+          "rdStart": "2024-04-01",
+          "cashFlow": -100884000,
+          "cashFlowStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-05-09",
+          "period": "2024-03-31",
+          "form": "10-Q",
+          "accession": "0000950170-24-057180",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 217573000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 47428000,
+          "rdStart": "2024-01-01",
+          "cashFlow": -39720000,
+          "cashFlowStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-03-01",
+          "period": "2023-12-31",
+          "form": "10-K",
+          "accession": "0000950170-24-024008",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 316161000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "rd": 122230000,
+          "rdStart": "2023-01-01",
+          "cashFlow": -129186000,
+          "cashFlowStart": "2023-01-01",
+          "capex": 4000,
+          "capexStart": "2023-01-01"
+        }
+      ]
+    },
+    {
+      "ticker": "APLS",
+      "name": "Apellis Pharmaceuticals, Inc.",
+      "cik": "0001492422",
+      "exitDate": "2026-05-26",
+      "exitId": "0000950157-26-000636",
+      "reports": [
+        {
+          "filed": "2026-05-07",
+          "period": "2026-03-31",
+          "form": "10-Q",
+          "accession": "0001492422-26-000108",
+          "results": false,
+          "revenue": 268295000,
+          "start": "2026-01-01",
+          "balance": 405207000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "basis": "us-gaap",
+          "rd": 76958000,
+          "rdStart": "2026-01-01",
+          "cashFlow": -60966000,
+          "cashFlowStart": "2026-01-01"
+        },
+        {
+          "filed": "2026-02-24",
+          "period": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001193125-26-065179",
+          "results": false,
+          "revenue": 1003782000,
+          "start": "2025-01-01",
+          "balance": 466233000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "rd": 295854000,
+          "rdStart": "2025-01-01",
+          "cashFlow": 45327000,
+          "cashFlowStart": "2025-01-01",
+          "capex": 313000,
+          "capexStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-10-30",
+          "period": "2025-09-30",
+          "form": "10-Q",
+          "accession": "0001193125-25-257374",
+          "results": false,
+          "revenue": 458578000,
+          "start": "2025-07-01",
+          "balance": 479171000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "rd": 68186000,
+          "rdStart": "2025-07-01",
+          "cashFlow": 59503000,
+          "cashFlowStart": "2025-01-01",
+          "capex": 205000,
+          "capexStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-07-31",
+          "period": "2025-06-30",
+          "form": "10-Q",
+          "accession": "0000950170-25-100545",
+          "results": false,
+          "revenue": 178494000,
+          "start": "2025-04-01",
+          "balance": 370036000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "rd": 67015000,
+          "rdStart": "2025-04-01",
+          "cashFlow": -48965000,
+          "cashFlowStart": "2025-01-01",
+          "capex": 57000,
+          "capexStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-05-07",
+          "period": "2025-03-31",
+          "form": "10-Q",
+          "accession": "0000950170-25-064976",
+          "results": false,
+          "revenue": 166797000,
+          "start": "2025-01-01",
+          "balance": 358393000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "rd": 86420000,
+          "rdStart": "2025-01-01",
+          "cashFlow": -53410000,
+          "cashFlowStart": "2025-01-01",
+          "capex": 8000,
+          "capexStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-02-28",
+          "period": "2024-12-31",
+          "form": "10-K",
+          "accession": "0000950170-25-029507",
+          "results": false,
+          "revenue": 781367000,
+          "start": "2024-01-01",
+          "balance": 411290000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "rd": 327570000,
+          "rdStart": "2024-01-01",
+          "cashFlow": -87866000,
+          "cashFlowStart": "2024-01-01",
+          "capex": 403000,
+          "capexStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-11-05",
+          "period": "2024-09-30",
+          "form": "10-Q",
+          "accession": "0000950170-24-121062",
+          "results": false,
+          "revenue": 196830000,
+          "start": "2024-07-01",
+          "balance": 396864000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "rd": 88569000,
+          "rdStart": "2024-07-01",
+          "cashFlow": -107226000,
+          "cashFlowStart": "2024-01-01",
+          "capex": 383000,
+          "capexStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-08-01",
+          "period": "2024-06-30",
+          "form": "10-Q",
+          "accession": "0000950170-24-088938",
+          "results": false,
+          "revenue": 199685000,
+          "start": "2024-04-01",
+          "balance": 360087000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "rd": 77947000,
+          "rdStart": "2024-04-01",
+          "cashFlow": -141322000,
+          "cashFlowStart": "2024-01-01",
+          "capex": 383000,
+          "capexStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-05-07",
+          "period": "2024-03-31",
+          "form": "10-Q",
+          "accession": "0000950170-24-053921",
+          "results": false,
+          "revenue": 172325000,
+          "start": "2024-01-01",
+          "balance": 325923000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "rd": 84701000,
+          "rdStart": "2024-01-01",
+          "cashFlow": -132983000,
+          "cashFlowStart": "2024-01-01",
+          "capex": 293000,
+          "capexStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-02-27",
+          "period": "2023-12-31",
+          "form": "10-K",
+          "accession": "0000950170-24-020614",
+          "results": false,
+          "revenue": 396591000,
+          "start": "2023-01-01",
+          "balance": 351185000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "rd": 354387000,
+          "rdStart": "2023-01-01",
+          "cashFlow": -594735000,
+          "cashFlowStart": "2023-01-01",
+          "capex": 773000,
+          "capexStart": "2023-01-01"
+        }
+      ]
+    },
+    {
+      "ticker": "CRNX",
+      "name": "Crinetics Pharmaceuticals, Inc.",
+      "cik": "0001658247",
+      "exitDate": "2026-09-11",
+      "exitId": "0001140361-26-036281",
+      "reports": [
+        {
+          "filed": "2026-08-03",
+          "period": "2026-06-30",
+          "form": "10-Q",
+          "accession": "0001658247-26-000053",
+          "results": false,
+          "revenue": 25118000,
+          "start": "2026-04-01",
+          "balance": 55498000,
+          "tags": {
+            "cost": "CostOfRevenue",
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "cost": 154000,
+          "costStart": "2026-04-01",
+          "rd": 99850000,
+          "rdStart": "2026-04-01",
+          "cashFlow": -218896000,
+          "cashFlowStart": "2026-01-01",
+          "capex": 1341000,
+          "capexStart": "2026-01-01"
+        },
+        {
+          "filed": "2026-05-07",
+          "period": "2026-03-31",
+          "form": "10-Q",
+          "accession": "0001658247-26-000040",
+          "results": false,
+          "revenue": 10734000,
+          "start": "2026-01-01",
+          "balance": 114341000,
+          "tags": {
+            "cost": "CostOfRevenue",
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "cost": 200000,
+          "costStart": "2026-01-01",
+          "rd": 100081000,
+          "rdStart": "2026-01-01",
+          "cashFlow": -124703000,
+          "cashFlowStart": "2026-01-01",
+          "capex": 820000,
+          "capexStart": "2026-01-01"
+        },
+        {
+          "filed": "2026-02-26",
+          "period": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001658247-26-000012",
+          "results": false,
+          "revenue": 7696000,
+          "start": "2025-01-01",
+          "balance": 101536000,
+          "tags": {
+            "cost": "CostOfRevenue",
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "cost": 1076000,
+          "costStart": "2025-01-01",
+          "rd": 332058000,
+          "rdStart": "2025-01-01",
+          "cashFlow": -377922000,
+          "cashFlowStart": "2025-01-01",
+          "capex": 5762000,
+          "capexStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-11-06",
+          "period": "2025-09-30",
+          "form": "10-Q",
+          "accession": "0001658247-25-000019",
+          "results": false,
+          "revenue": 143000,
+          "start": "2025-07-01",
+          "balance": 110901000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "rd": 90464000,
+          "rdStart": "2025-07-01",
+          "cashFlow": -285021000,
+          "cashFlowStart": "2025-01-01",
+          "capex": 5304000,
+          "capexStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-08-07",
+          "period": "2025-06-30",
+          "form": "10-Q",
+          "accession": "0001193125-25-175498",
+          "results": false,
+          "revenue": 1031000,
+          "start": "2025-04-01",
+          "balance": 53726000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "rd": 80301000,
+          "rdStart": "2025-04-01",
+          "cashFlow": -174303000,
+          "cashFlowStart": "2025-01-01",
+          "capex": 4441000,
+          "capexStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-05-08",
+          "period": "2025-03-31",
+          "form": "10-Q",
+          "accession": "0000950170-25-066982",
+          "results": false,
+          "revenue": 361000,
+          "start": "2025-01-01",
+          "balance": 94569000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "rd": 76240000,
+          "rdStart": "2025-01-01",
+          "cashFlow": -88452000,
+          "cashFlowStart": "2025-01-01",
+          "capex": 1239000,
+          "capexStart": "2025-01-01"
+        },
+        {
+          "filed": "2025-02-27",
+          "period": "2024-12-31",
+          "form": "10-K",
+          "accession": "0000950170-25-029050",
+          "results": false,
+          "revenue": 1039000,
+          "start": "2024-01-01",
+          "balance": 264545000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "rd": 240156000,
+          "rdStart": "2024-01-01",
+          "cashFlow": -225970000,
+          "cashFlowStart": "2024-01-01",
+          "capex": 3844000,
+          "capexStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-11-12",
+          "period": "2024-09-30",
+          "form": "10-Q",
+          "accession": "0000950170-24-125420",
+          "results": false,
+          "revenue": 0,
+          "start": "2024-07-01",
+          "balance": 317269000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "rd": 61905000,
+          "rdStart": "2024-07-01",
+          "cashFlow": -161296000,
+          "cashFlowStart": "2024-01-01",
+          "capex": 2815000,
+          "capexStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-08-08",
+          "period": "2024-06-30",
+          "form": "10-Q",
+          "accession": "0000950170-24-093977",
+          "results": false,
+          "revenue": 399000,
+          "start": "2024-04-01",
+          "balance": 302162000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "rd": 58344000,
+          "rdStart": "2024-04-01",
+          "cashFlow": -98473000,
+          "cashFlowStart": "2024-01-01",
+          "capex": 2287000,
+          "capexStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-05-09",
+          "period": "2024-03-31",
+          "form": "10-Q",
+          "accession": "0000950170-24-057150",
+          "results": false,
+          "revenue": 640000,
+          "start": "2024-01-01",
+          "balance": 395924000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "rd": 53341000,
+          "rdStart": "2024-01-01",
+          "cashFlow": -52856000,
+          "cashFlowStart": "2024-01-01",
+          "capex": 1332000,
+          "capexStart": "2024-01-01"
+        },
+        {
+          "filed": "2024-02-28",
+          "period": "2023-12-31",
+          "form": "10-K",
+          "accession": "0000950170-24-022108",
+          "results": false,
+          "revenue": null,
+          "start": null,
+          "balance": 54897000,
+          "tags": {
+            "rd": "ResearchAndDevelopmentExpense",
+            "cashFlow": "NetCashProvidedByUsedInOperatingActivities",
+            "capex": "PaymentsToAcquirePropertyPlantAndEquipment"
+          },
+          "basis": "us-gaap",
+          "rd": 168527000,
+          "rdStart": "2023-01-01",
+          "cashFlow": -166307000,
+          "cashFlowStart": "2023-01-01",
+          "capex": 4688000,
+          "capexStart": "2023-01-01"
+        }
+      ]
+    }
+  ]
+}

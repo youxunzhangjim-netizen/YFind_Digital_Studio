@@ -1,6 +1,7 @@
 import {area,bio,english,params,t,taiwanNames,el,link,href,num,change,title} from './edition';
 import {parsePulse,filingLink,type Pulse} from '../engine/radarPulse';
-import {marketGroups,companies,benchmark,cashBasis,rules,type Company,type Change,type Metric,type Report,type Study,type Rule} from '../engine/research';
+import {cell,reviewLinks,clinicalAccounts,exchangeAccounts} from './evidence';
+import {visibleStatement,comparable,marketGroups,companies,benchmark,cashBasis,rules,type Company,type Change,type Metric,type Report,type Study,type Rule} from '../engine/research';
 import {regionalPage,evidence} from './regional';
 import {coverageNote,marketLabels} from './coverage';
 import {pct} from '../engine/radarTrends';
@@ -20,12 +21,12 @@ const labels:Record<Metric,string>={
 const metrics:Metric[]=bio?['revenue','balance','cashFlow','burn','runway','rd','capex','free']:
  ['revenue','balance','days','margin','cashFlow','capex','free','purchases','rd'];
 const counts=(n:number)=>num(n,0);
-function measure(v:number|null,metric:Metric|'sale',short=false){
+function measure(v:number|null,metric:Metric|'sale',short=false,unit='USD'){
   if(v===null)return '—';
   if(metric==='days'||metric==='runway')return num(v)+ (metric==='days'?t(' days',' 天'):t(' mo',' 月'));
   if(metric==='margin')return num(v)+'%';
   const m=v/(metric==='sale'?1000:1e6);
-  return (short?'':metric==='sale'?'NT$':'$')+((Math.abs(m)<.01&&m!==0)?(m<0?'>−0.01':'<0.01'):num(m,2))+(short?'':'m');
+  return (short?'':metric==='sale'?'NT$':unit==='USD'?'$':unit+' ')+((Math.abs(m)<.01&&m!==0)?(m<0?'>−0.01':'<0.01'):num(m,2))+(short?'':'m');
 }
 const ruleText:Record<Rule,[string,string,string]>={
   inventory:[t('Inventory outgrew sales','存貨增速超過營收'),t('Inventory grew at least 10 percentage points faster than revenue.','存貨成長且增速至少高於營收 10 個百分點。'),t('Check the inventory breakdown and purchase commitments.','核對原料、在製品與採購義務。')],
@@ -52,7 +53,7 @@ function deltaText(x:Change){
 function point(x:Change,before:boolean,c?:Company){
   const v=before?x.from:x.to;
   if(c?.local&&x.metric==='balance'&&typeof v==='number')return c.local.unit+' '+num(v/1e6,2)+'m';
-  return typeof v==='string'?v.replaceAll('_',' '):x.rule==='slower'?num(v)+'%':measure(v,x.metric as Metric|'sale');
+  return typeof v==='string'?v.replaceAll('_',' '):x.rule==='slower'?num(v)+'%':measure(v,x.metric as Metric|'sale',false,x.reference==='review'?c?.review?.unit:c?.reports[0]?.unit);
 }
 function source(c:Company,r:Report){
   return link(r.form+' · '+r.filed+' ↗',filingLink({...r,cik:c.cik!,results:false}));
@@ -68,7 +69,7 @@ function audit(c:Company,x:Change){
   }else if(x.metric==='sale'){
     ref.append(exchange(c.sale!),el('span',c.sale!.month));
   }else{
-    if(c.local)ref.append(...evidence(c.local));else ref.append(source(c,c.reports[c.prior]),source(c,c.reports[0]));
+    if(x.reference==='review'&&c.review)ref.append(...reviewLinks(c.review));else if(c.local)ref.append(...evidence(c.local));else ref.append(source(c,c.reports[c.prior]),source(c,c.reports[0]));
   }
   const extra=x.other===undefined?'':(x.metric==='sale'?t(' Sales YoY ',' 營收年增 '):t(' Revenue YoY ',' 營收年增 '))+change(x.other)+'.';
   a.append(el('p',ruleText[x.rule][1]+extra),el('p',ruleText[x.rule][2],'quiet'),ref);
@@ -133,7 +134,7 @@ function lead({c,x}:Item){
     const track=el('div'),bar=el('i');
     bar.style.width=100*Math.abs(Number(i?x.to:x.from))/max+'%';
     track.append(bar);
-    row.append(el('span',report.period),track,el('strong',point(x,i===0)));view.append(row);
+    row.append(el('span',report.period),track,el('strong',point(x,i===0,c)));view.append(row);
   });
   const refs=el('div','','refs');refs.append(source(c,b),source(c,r));
   view.append(refs);
@@ -145,7 +146,7 @@ function changeList(items:Item[],company=false){
   for(const {x,c} of items){
     const details=el('details');
     const row=el('summary');
-    const tag=x.study?t('Registry','登錄'):x.metric==='sale'?t('Sales','月營收'):c.local?.form??c.reports[0].form;
+    const tag=x.study?t('Registry','登錄'):x.metric==='sale'?t('Sales','月營收'):x.reference==='review'?c.review!.market:c.local?.form??c.reports[0].form;
     const brief=x.metric==='sale'?(x.rule==='slower'?ruleText[x.rule][0]:
       t('Sales '+(x.delta!>0?'rose':'fell')+' MoM','營收月'+(x.delta!>0?'增':'減'))+
         (x.other!==undefined?t(' · '+change(x.other)+' YoY',' · 年增率 '+change(x.other)):'')):ruleText[x.rule][0];
@@ -162,7 +163,7 @@ function changeList(items:Item[],company=false){
 }
 function overview(all:Company[],data:Pulse){
   const items=all.flatMap(c=>c.changes.map(x=>({c,x}))).sort((a,b)=>b.x.date.localeCompare(a.x.date));
-  const featured=items.find(({x,c})=>!c.local&&x.metric!=='sale'&&!x.study&&Number(x.from)>0&&Number(x.to)>0&&
+  const featured=items.find(({x,c})=>!c.local&&x.reference!=='review'&&x.metric!=='sale'&&!x.study&&Number(x.from)>0&&Number(x.to)>0&&
     ['inventory','days','runway','cash','research'].includes(x.rule));
   if(featured)root.append(lead(featured));
   else root.append(el('h1',t('Company research','企業研究')));
@@ -229,8 +230,8 @@ function overview(all:Company[],data:Pulse){
     el('p',t('Only the latest periodic filing per issuer is screened, within '+rules.oldFilingDays+' days of the SEC cutoff. Annual and quarterly periods stay separate. Taiwan sales use exchange release dates. Missing fields are left blank.',
     '依 SEC 資料截止日，僅比較最近 '+rules.oldFilingDays+' 天內各家最新的定期財報。年報與季報分開比，台灣月營收以交易所出表日為準。缺值保留空白。')),
     el('p',t('SEC through ','SEC 截至 ')+data.sec.asOf+'  ·  '+t('Taiwan sales ','台股月營收 ')+data.tw.rows[0].month+'  ·  '+t('Rules ','規則版本 ')+rules.version));
-  if(!bio)info.append(el('p',t('For Japan and Korea, comparisons use the local filing date and the review date of the regional snapshot. European annual reports without a verified filing date appear only in company profiles.',
-    '日、韓財報採當地申報日與該批覆核日。歐洲年報缺少可核實申報日期時，只在企業頁比較。')));
+  info.append(el('p',t('For Japan and Korea, comparisons use the local filing date and the daily reporting cut-off. European reports without a verified filing date appear only in company profiles.',
+    '日、韓財報採當地申報日和每日資料截止日。歐洲財報缺少可核實申報日期時，只在企業頁比較。')));
   if(bio)info.append(el('p',t('Study changes require two observed versions of the same registration and sponsor. A new date alone does not count as a change.',
     '須有同一登錄、同一申辦方的兩次觀測且欄位不同，才會列為研究異動。')));
   root.append(info);
@@ -263,7 +264,7 @@ function directory(all:Company[],compact=false){
     for(const c of matches.slice(0,limit)){
       const a=link('',url(c),'issuer-row');
       a.append(el('b',ticker(c)),el('span',name(c)));
-      if(!compact)a.append(el('time',c.local?.latest.end??c.reports[0]?.period??c.sale?.month??'—'),el('small',c.changes.length+t(c.changes.length===1?' change':' changes',' 項變化')));
+      if(!compact)a.append(el('time',[c.local?.latest.end,c.review?.end,c.reports[0]?.period,c.accounts?.end,c.sale?.month].filter(Boolean).sort().at(-1)??'—'),el('small',c.archive?t('Historical','歷史資料'):c.changes.length+t(c.changes.length===1?' change':' changes',' 項變化')));
       list.append(a);
     }
     if(!matches.length)list.append(el('p',t('No match in this watchlist. Try the listing code.','名單中沒有這家公司，請嘗試股票代碼。')));
@@ -286,7 +287,15 @@ function companyPage(c:Company,all:Company[],data:Pulse){
   root.append(link(t('← Company directory','← 公司名單'),href('companies'),'read'));
   const intro=el('div','','issuer-title');
   intro.append(el('span',ticker(c),'eyebrow'),el('h1',name(c)));root.append(intro);
-  const r=c.reports[0],prior=c.reports[c.prior];
+  const {selected,previous}=visibleStatement(c);
+  const r=c.reports[selected],prior=c.reports[previous];
+  if(c.archive){
+    const note=el('p','','archive-note');
+    note.append(t('Historical filings only. Excluded from current changes and peer medians. ','歷史申報，已排除於近期異動與同業中位數之外。'),
+      link('SEC 15-12G · '+c.archive.exitDate+' ↗',filingLink({...r,cik:c.cik!,accession:c.archive.exitId,results:false})));
+    root.append(note);
+  }
+  if(c.review)root.append(clinicalAccounts(c.review));
   if(c.changes.length)root.append(changeList(c.changes.map(x=>({c,x})),true));
   if(c.local){root.append(regionalPage(c.local));return}
   if(c.sale){
@@ -303,28 +312,44 @@ function companyPage(c:Company,all:Company[],data:Pulse){
     section.append(heading,grid,el('p',t('TWD millions · exchange release ','新台幣百萬元 · 出表日 ')+s.issued,'quiet'));
     root.append(section);
   }
+  if(c.accounts)root.append(exchangeAccounts(c.accounts));
   if(r){
+    if(selected){
+      const disclosure=el('section','','company-block');
+      disclosure.append(el('h2',t('Latest filing','最近申報')));
+      for(const skipped of c.reports.slice(0,selected)){
+        const note=el('p','','quiet');
+        note.append(source(c,skipped),' · ',period(skipped),skipped.period);
+        disclosure.append(note);
+      }
+      disclosure.append(el('p',t('No matching amounts in SEC Company Facts for these filings. The table below covers an earlier period.',
+        'SEC 結構化資料缺少以上申報的對應數字。下表單獨列出較早財期。'),'quiet'));
+      root.append(disclosure);
+    }
+    const unit=r.unit??'USD';
     const heading=el('div','','row-head');
-    heading.append(el('h2',t('Financial comparison','財報比較')),source(c,r));
+    heading.append(el('h2',c.review||c.accounts?t('SEC financial statements','SEC 財務報表'):t('Financial comparison','財報比較')),source(c,r));
     const group=el('section','','company-block');
-    const note=t('USD millions unless noted. ','單位為百萬美元。')+period(r)+r.period;
+    const note=unit+t(' millions unless noted. ',' 百萬 · ')+period(r)+r.period+(r.basis?' · '+r.basis.toUpperCase():'');
     group.append(heading,el('p',note,'quiet'));
     const body=el('tbody'),table=el('table','','metrics');
-    const keys=metrics.filter(k=>c.values.some(v=>v[k]!==null));
+    const keys=metrics.filter(k=>c.values.some((v,i)=>(i===selected||comparable(r,c.reports[i]))&&v[k]!==null));
     const fields=[t('Measure','項目'),r.period,prior?.period??t('Prior year','去年同期'),t('Change','變化')];
     const header=table.createTHead().insertRow();
     fields.forEach(k=>header.append(el('th',k)));
     table.append(body);
     for(const k of keys){
-      const row=body.insertRow(),v=c.values[0][k],b=c.values[c.prior]?.[k]??null;
+      const row=body.insertRow(),v=c.values[selected][k],b=c.values[previous]?.[k]??null;
       const diff=v===null||b===null?'—':k==='margin'?change(v-b,t(' pp',' 個百分點')):k==='days'||k==='runway'?change(v-b,k==='days'?t(' d',' 天'):t(' mo',' 月')):b>0&&v>=0?change(pct(v,b)):'—';
       const label=el('th',labels[k]);
       label.scope='row';
-      label.append(el('small',t('YoY ','年變化 ')+diff,'mobile-diff'));
-      row.append(label,el('td',measure(v,k,true)),el('td',measure(b,k,true)),el('td',diff));
+      if(diff!=='—')label.append(el('small',t('YoY ','年變化 ')+diff,'mobile-diff'));
+      row.append(label,cell(measure(v,k,true)),cell(measure(b,k,true)),cell(diff));
     }
     const scroller=el('div','','table-scroll');scroller.tabIndex=0;scroller.append(table);
-    group.append(scroller);
+    if(keys.length)group.append(scroller);
+    if(!Object.values(c.values[selected]).some(v=>v!==null))
+      group.append(el('p',t('No matching figures for this filing. Earlier amounts stay in their original periods.','這份申報沒有可驗證的對應數值。歷史金額只列於原財期。'),'quiet'));
     if(prior)group.append(link(t('Previous filing ↗','去年同期申報 ↗'),filingLink({...prior,cik:c.cik!,results:false}),'read'));
     else group.append(el('p',t('No unambiguous prior-year filing with the same form.','缺少同表別、可比的去年同期申報。')));
     const history=el('div','','history');
@@ -338,7 +363,8 @@ function companyPage(c:Company,all:Company[],data:Pulse){
     const draw=()=>{
       const key=select.value as Metric;
       historyPlot.replaceChildren();
-      const rows=c.reports.map((row,i)=>({row,v:c.values[i][key]})).filter(x=>x.row.form===r.form);
+      const reference=r;
+      const rows=c.reports.map((row,i)=>({row,v:c.values[i][key]})).filter(x=>x.row===r||comparable(reference,x.row));
       const max=Math.max(1,...rows.map(x=>Math.abs(x.v??0)));
       for(const {row,v} of rows){
         const line=el('div','','history-row');
@@ -349,11 +375,11 @@ function companyPage(c:Company,all:Company[],data:Pulse){
           scale.append(bar);
         }
         const anchor=source(c,row);anchor.textContent=row.period+' ↗';
-        line.append(anchor,scale,el('strong',measure(v,key)));historyPlot.append(line);
+        line.append(anchor,scale,el('strong',v===null?'':measure(v,key,false,unit)));historyPlot.append(line);
       }
-      const peer=benchmark(c,all,key);
+      const peer=selected?null:benchmark(c,all,key);
       if(peer)historyPlot.append(el('p',t('Median for '+peer.n+' other watchlist companies with the same filing type and period ends within 45 days',
-        '同表別且財期末相差 45 天內的其他 '+peer.n+' 家追蹤公司中位數')+' · '+measure(peer.median,key),'quiet'));
+        '同表別且財期末相差 45 天內的其他 '+peer.n+' 家追蹤公司中位數')+' · '+measure(peer.median,key,false,unit),'quiet'));
       historyPlot.append(el('p',r.form+' · '+t('Dates link to source filings. Only the same form is shown. Select a metric to compare its magnitude.',
         '點日期查看原始申報。只比較同表別，長條代表絕對值。'),'quiet'));
     };
@@ -366,7 +392,7 @@ function companyPage(c:Company,all:Company[],data:Pulse){
         '月均消耗 = 負營業現金流絕對值 ÷ 3 或 12。現金可支應月數 = 期末現金及約當現金 ÷ 月均消耗。不納入投資與融資，營運現金流非負不列示。僅為歷史比率。'):
         t('Inventory days = ending inventory ÷ cost of sales × days in period. Gross margin = gross profit ÷ revenue. If one of cost or gross profit is missing, derive it from revenue and the other item when periods match.',
           '庫存天數 = 期末存貨 ÷ 銷貨成本 × 財期天數。毛利率 = 毛利 ÷ 營收。當期毛利與成本缺一時，用營收扣除另一項推算。')),
-      el('p',t('Figures use original filings, in USD only. Amendments appear separately. A dash indicates insufficient comparable data.','只列原始申報中的美元項目。修訂另列，破折號表示缺少可比數據。')));
+      el('p',t('Figures retain the filing currency. Only matching forms, currencies and accounting bases are compared. Blank cells indicate unavailable or incomparable figures.','保留申報原幣。只比較相同表別、幣別和會計準則，資料不足或不可比時留空。')));
     for(const report of [r,prior]){
       if(!report)continue;
       for(const key of ['cashFlow','capex'] as const){
@@ -375,15 +401,15 @@ function companyPage(c:Company,all:Company[],data:Pulse){
         const before=basis.previous;
         const line=el('p');
         const amount=(v:number)=>v<0?'('+num(v,0)+')':num(v,0);
-        line.append(el('b',labels[key]+' · '+report.period+' (USD)'),el('br'),
+        line.append(el('b',labels[key]+' · '+report.period+' ('+unit+')'),el('br'),
           amount(report[key]!)+' − '+amount(before[key]!)+' = '+amount(basis.amount),el('br'),
           source(c,report),' · ',source(c,before));
         details.append(line);
       }
     }
     group.append(details);root.append(group);
-  }else root.append(el('p',t('No periodic SEC filing in this coverage window.','本期追蹤範圍內沒有 SEC 定期財報。'),'quiet'));
-  if(bio){
+  }else if(!c.review&&!c.accounts)root.append(el('p',t('No periodic SEC filing in this coverage window.','本期追蹤範圍內沒有 SEC 定期財報。'),'quiet'));
+  if(bio&&!c.archive){
     const section=el('section','','company-block');
     section.append(el('h2',t('Study records','研究登錄')),
       el('p',t('Up to 20 recent records matched by lead sponsor over 60 days. Changes need a previous snapshot.','近 60 天按主要申辦方配對，最多 20 筆。需有舊版才能判定異動。')+' · '+(c.studyDate??'—'),'quiet'));

@@ -72,6 +72,11 @@ function start(){
   let metric=Math.max(0,metrics.indexOf(params.get("series")??"")), span=12, indexed=false, limit=10, order=0, query="", end=months.length-1;
   let rows=observations(data,months,metrics[metric]);
   let selected=bio?["Taiwan","Japan","South Korea"]:eu?["TW","JP","KR"]:["5830","5880","5800"];
+  const country=params.get("country")?.toUpperCase();
+  if(country && /^(?:[A-Z]{2}|EU27)$/.test(country)){
+    const target=rows.find(({id})=>id!=="ALL" && display(data.names[id]??id).iso===country);
+    if(target)selected=[target.id];
+  }
   let focus=selected[0];
   const find=(id:string)=>rows.find(row=>row.id===id)!;
   const menu=el("div","","trend-controls");
@@ -103,7 +108,7 @@ function start(){
   top.append(el("h2","近期走勢"),el("span","資料擷取 "+data.fetched.slice(0,10)));
   const controls=el("div","","trend-search");
   search.type="search";search.placeholder="搜尋國家、地區或代碼";search.setAttribute("aria-label",search.placeholder);
-  search.oninput=()=>{query=search.value.trim().toLowerCase().replaceAll("臺","台");limit=10;table()};
+  search.oninput=()=>{query=search.value.trim().toLowerCase().replaceAll("臺","台").replace(/^(韓國|韩国|南韩|大韓民國|south korea|대한민국)$/,"南韓");limit=10;table()};
   controls.append(search,field("排序",["當月數值","月增率","年增率","近三月變化","名稱"],0,i=>{order=i;limit=10;table()}),count);
   root.replaceChildren(top,markets,menu,global,summary,legend,chart,cursor,note,report,routes,details,tableHeading,controls,guide,breakdown,method);
   root.setAttribute("aria-labelledby","trend-heading");top.firstElementChild!.id="trend-heading";
@@ -122,7 +127,8 @@ function start(){
     } else {
       for(const [market,title] of [["us","美國 · 美元"],["eu","歐盟對外 · 歐元"]]){
         const link=el("a",title);
-        link.href="?market="+market+"&series="+metrics[metric]+"#trends";
+        const partner=selected.length===1 && focus!=="ALL"?display(data.names[focus]??focus).iso:"";
+        link.href="?market="+market+"&series="+metrics[metric]+(partner?"&country="+partner:"")+"#trends";
         if(eu===(market==="eu"))link.setAttribute("aria-current","page");
         markets.append(link);
       }

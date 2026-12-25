@@ -72,7 +72,8 @@ export const App: React.FC = () => {
       <div className="studio-hero-copy">
         <p className="studio-kicker">{pick4(lang, "軟體與遊戲", "Software and games", "Logiciels et jeux", "ソフトとゲーム")}</p>
         <h1 className="font-studio-serif"><EditableSectionText field="heading">{pick4(lang, "又尋數位工作室", "YFind Digital Studio", "YFind Digital Studio", "YFind Digital Studio")}</EditableSectionText></h1>
-        <p className="studio-hero-description"><EditableSectionText field="body">{pick4(lang, "我在台灣寫軟體，也做遊戲。賣房扣掉稅費、還完房貸，能留下多少錢？用 DeedMetric 算算看。在 Topological Board Game 裡，棋盤最左邊和最右邊可以只差一步。", "I write software and make games in Taiwan. How much will you keep after selling your home, paying taxes and fees, and paying off your mortgage? Try DeedMetric. In Topological Board Game, the left and right edges of the board can be just one move apart.", "Je crée des logiciels et des jeux à Taïwan. Après la vente de votre logement, combien vous restera-t-il une fois les impôts, les frais et le prêt réglés ? Faites le calcul avec DeedMetric. Dans Topological Board Game, un seul coup peut suffire pour passer du bord gauche au bord droit.", "台湾でソフトウェアを開発し、ゲームも作っています。家を売って税金や諸費用を払い、住宅ローンを完済したら、手元にいくら残るでしょうか。DeedMetric で試算できます。Topological Board Game では、盤の左端から右端まで、たった一手で移動できることがあります。").split(/(Topological Board Game|DeedMetric)/).map((part) => {
+        <p className="studio-hero-description"><EditableSectionText field="body">{pick4(lang, "我在台灣寫軟體，也做遊戲。房子賣 1,500 萬，房貸剩 600 萬，交屋時真能拿到 900 萬嗎？用 DeedMetric 算算看。在 Topological Board Game 裡，棋盤的左右兩邊可以只差一步。", "I write software and make games in Taiwan. How much will you keep after selling your home, paying taxes and fees, and paying off your mortgage? Try DeedMetric. In Topological Board Game, the left and right edges of the board can be just one move apart.", "Je crée des logiciels et des jeux à Taïwan. Après la vente de votre logement, combien vous restera-t-il une fois les impôts, les frais et le prêt réglés ? Faites le calcul avec DeedMetric. Dans Topological Board Game, un seul coup peut suffire pour passer du bord gauche au bord droit.", "台湾でソフトウェアを開発し、ゲームも作っています。家を売って税金や諸費用を払い、住宅ローンを完済したら、手元にいくら残るでしょうか。DeedMetric で試算できます。Topological Board Game では、盤の左端から右端まで、たった一手で移動できることがあります。").split(/(Topological Board Game|DeedMetric|[\d,]+ [萬万])/).map((part) => {
+          if (/^[\d,]+ [萬万]$/.test(part)) return <span key={part} className="whitespace-nowrap">{part}</span>;
           const href = featureLinks.get(part);
           return href ? <a key={part} href={href} target="_blank" rel="noopener noreferrer">{part}</a> : part;
         })}</EditableSectionText></p>
@@ -92,7 +93,7 @@ export const App: React.FC = () => {
                 {pick4(lang, "04 · 聯絡", "04 · Contact", "04 · Contact", "04 · お問い合わせ")}
               </span>
               <h2 className="font-studio-serif text-xl sm:text-2xl font-bold"><EditableSectionText field="heading">
-                {pick4(lang, "想委託開發？來信說說你現在怎麼做，哪一步最花時間。", "Tell me how you do the work today and which step takes the most time.", "Expliquez-moi comment vous travaillez et quelle étape vous prend le plus de temps.", "今の作業の進め方と、いちばん時間がかかるところをお聞かせください。")}
+                {pick4(lang, "有個步驟每週都在重做？寫信告訴我輸入的是什麼、最後要交出什麼。", "Tell me how you do the work today and which step takes the most time.", "Expliquez-moi comment vous travaillez et quelle étape vous prend le plus de temps.", "今の作業の進め方と、いちばん時間がかかるところをお聞かせください。")}
               </EditableSectionText></h2>
               <p className="text-xs text-[#B8C4BA] leading-relaxed"><EditableSectionText field="body">
                 {pick4(
@@ -284,6 +285,7 @@ export const App: React.FC = () => {
           </div>
           <div className="font-mono-spec text-[11px] flex flex-wrap items-center gap-3">
             <a href="#products" className="hover:text-[#DBC39C]">{pick4(lang, "作品", "Work", "Projets", "作品")}</a>
+            <a href="https://www.threads.com/@yfind_digital_studio" rel="noopener noreferrer" target="_blank" className="hover:text-[#DBC39C]">Threads</a>
             <a href="#services" className="hover:text-[#DBC39C]">{pick4(lang, '報價試算', 'Pricing', 'Tarifs', '見積')}</a>
             <a href="#policies" className="hover:text-[#DBC39C]">{pick4(lang, '退費與隱私條款', 'Refund & Privacy', 'Conditions', '規約')}</a>
             <span className="inline-flex flex-wrap gap-x-2 gap-y-1 text-sm">{pick4(lang, "聯絡信箱", "Email", "Courriel", "メール")}<a href={`mailto:${STUDIO_CONFIG.contactEmail}`} className="underline underline-offset-4 break-all hover:text-[#DBC39C]">{STUDIO_CONFIG.contactEmail}</a></span>

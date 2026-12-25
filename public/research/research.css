@@ -206,3 +206,20 @@ table{border-collapse:collapse;width:100%}
 
 .company-block .refs+p,.company-block .refs+p+p,.tw-accounts h2+p,.company-block>p+p{margin-top:10px}
 .company-block .account-lines{margin:14px 0 18px}
+
+.period-panel{font-variant-numeric:tabular-nums}
+.period-panel .row-head{flex-wrap:wrap}
+.period-panel select{max-width:100%;min-width:0;text-overflow:ellipsis}
+.period-panel .history-row{grid-template-columns:110px minmax(26px,1fr) minmax(80px,auto);gap:10px}
+.period-panel .compare-peers{margin-top:16px;padding:12px 0;border-top:1px solid var(--border)}
+.period-panel .compare-peers summary{color:var(--accent);cursor:pointer}
+.period-panel .metrics{margin:12px 0;width:100%;min-width:0}
+@media(max-width:560px){
+.period-panel .metrics td,.period-panel .metrics th{padding:8px 2px;font-size:12px}
+.period-panel .history-row{font-size:13px;grid-template-columns:94px 1fr auto}
+}
+.period-panel .quarter-gap{font-size:13px;color:var(--muted);padding:6px 0;margin:4px 0;border-block:1px dashed var(--border)}
+
+.period-panel .peer-table tr>*:last-child{display:table-cell}
+.period-panel .peer-table tr>*:first-child{min-width:0;position:static}
+.period-panel .quiet{text-wrap:pretty}

@@ -1,3 +1,4 @@
+import {collectPanels,coverageLine,periodPanel} from './periodPanel';
 import {area,bio,english,params,t,taiwanNames,el,link,href,num,change,title} from './edition';
 import {parsePulse,filingLink,type Pulse} from '../engine/radarPulse';
 import {cell,reviewLinks,clinicalAccounts,exchangeAccounts} from './evidence';
@@ -6,6 +7,7 @@ import {regionalPage,evidence} from './regional';
 import {coverageNote,marketLabels} from './coverage';
 import {pct} from '../engine/radarTrends';
 
+let panels:ReturnType<typeof collectPanels>=[];
 const root=document.querySelector<HTMLElement>('#desk')!;
 const brand=bio?'BioDiff':'SemiDiff';
 const name=(c:Company)=>english?taiwanNames[c.ticker]??c.name:c.sale?.name??c.name;
@@ -158,7 +160,7 @@ function changeList(items:Item[],company=false){
     if(!company)note.append(link(t('View ','查看 ')+name(c)+' →',url(c),'read'));
     details.append(row,note);box.append(details);
   }
-  if(!items.length)box.append(el('p',t('No changes meet these criteria.','沒有符合條件的變化。'),'quiet'));
+  if(!items.length)box.append(el('p',t('No verified changes match this filter.','目前這個分類沒有可核對的變化。'),'quiet'));
   return box;
 }
 function overview(all:Company[],data:Pulse){
@@ -166,7 +168,7 @@ function overview(all:Company[],data:Pulse){
   const featured=items.find(({x,c})=>!c.local&&x.reference!=='review'&&x.metric!=='sale'&&!x.study&&Number(x.from)>0&&Number(x.to)>0&&
     ['inventory','days','runway','cash','research'].includes(x.rule));
   if(featured)root.append(lead(featured));
-  else root.append(el('h1',t('Company research','企業研究')));
+  else root.append(el('h1',t('Company research','查公司財報')));
   const grid=el('div','','reading-grid'),main=el('div'),aside=el('aside');
   const filter=el('select');filter.ariaLabel=t('Filter changes','篩選差異');
   const choices=[t('All changes','所有變化'),t('Financial reports','財報'),t('Taiwan sales','台股營收')];
@@ -192,9 +194,9 @@ function overview(all:Company[],data:Pulse){
     more.textContent=t('Show more','顯示更多')+'  ·  '+Math.min(limit,subset.length)+' / '+subset.length;
   }
   filter.onchange=()=>{limit=8;render()};more.onclick=()=>{limit+=12;render()};render();
-  main.append(head,el('p',t('Open a row for the rule, comparison and original sources.','展開一列即可核對比較基期、判定條件及原始資料。'),'quiet'),content,more);
+  main.append(head,el('p',t('Select a change to see both dates, the calculation and the original record.','點一筆變化，看它跟哪一期比、怎麼算，再回原文核對。'),'quiet'),content,more);
   const scan=el('div','','aside-part');
-  scan.append(el('h2',t('Company lookup','公司搜尋')),coverageNote(data),directory(all,true));
+  scan.append(el('h2',t('Look up a company','查公司財報')),coverageNote(data),directory(all,true));
   const update=el('div','','aside-part');
   update.append(el('h2',t('Latest filings','最新公告')));
   for(const r of data.sec.rows.slice(0,4)){
@@ -264,7 +266,7 @@ function directory(all:Company[],compact=false){
     for(const c of matches.slice(0,limit)){
       const a=link('',url(c),'issuer-row');
       a.append(el('b',ticker(c)),el('span',name(c)));
-      if(!compact)a.append(el('time',[c.local?.latest.end,c.review?.end,c.reports[0]?.period,c.accounts?.end,c.sale?.month].filter(Boolean).sort().at(-1)??'—'),el('small',c.archive?t('Historical','歷史資料'):c.changes.length+t(c.changes.length===1?' change':' changes',' 項變化')));
+      if(!compact)a.append(el('time',[panels.find(p=>p.company===c)?.rows[0]?.end,c.local?.latest.end,c.review?.end,c.reports[0]?.period,c.accounts?.end,c.sale?.month].filter(Boolean).sort().at(-1)??'—'),el('small',c.archive?t('Historical','歷史資料'):c.changes.length+t(c.changes.length===1?' change':' changes',' 項變化')));
       list.append(a);
     }
     if(!matches.length)list.append(el('p',t('No match in this watchlist. Try the listing code.','名單中沒有這家公司，請嘗試股票代碼。')));
@@ -295,6 +297,7 @@ function companyPage(c:Company,all:Company[],data:Pulse){
       link('SEC 15-12G · '+c.archive.exitDate+' ↗',filingLink({...r,cik:c.cik!,accession:c.archive.exitId,results:false})));
     root.append(note);
   }
+  root.append(periodPanel(c,panels));
   if(c.review)root.append(clinicalAccounts(c.review));
   if(c.changes.length)root.append(changeList(c.changes.map(x=>({c,x})),true));
   if(c.local){root.append(regionalPage(c.local));return}
@@ -455,14 +458,15 @@ export function startDesk(){
   }
   try{
     const data=parsePulse(window.radarPulse,bio),all=companies(window.radarPulse,data,bio);
+    panels=collectPanels(all,window.radarPulse);
     const selected=params.get('company')?.toUpperCase();
     const c=all.find(x=>x.symbol===selected||x.ticker===selected);
     if(area==='company'&&c)companyPage(c,all,data);
     else if(area==='companies'||area==='company'){
       root.append(el('h1',t('Companies','企業研究')),
         el('p',selected?t('Company not found. Try a name or symbol.','查無代碼，請用公司名稱或代碼搜尋。'):
-          t('Search by name or ticker. Dates show the latest period on file.','依名稱或代碼搜尋。日期為本站收錄的最新財期或營收月份。'),'quiet'),
-        coverageNote(data),directory(all));
+          t('Search by name or ticker. Each date marks the latest period on file, including monthly sales.','輸入公司名或股票代碼。右側日期是最新財期或月營收月份，點公司看歷期數字。'),'quiet'),
+        el('p',coverageLine(panels),'quiet'),coverageNote(data),directory(all));
     }else overview(all,data);
   }catch(error){
     console.error('Research snapshot unavailable',error);

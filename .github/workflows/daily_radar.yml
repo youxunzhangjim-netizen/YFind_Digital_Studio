@@ -31,6 +31,15 @@ jobs:
       - name: Refresh each source independently
         id: collect
         run: python scripts/markets/daily.py
+      - name: Check international sales on Sundays and manual runs
+        if: ${{ !cancelled() && (steps.collect.outcome == 'success' || steps.collect.outcome == 'failure') }}
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+          OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$(date -u +%u)" == 7 ]]; then
+            python scripts/markets/period_feed.py
+          fi
       - name: Commit verified snapshots even if another source was unavailable
         if: ${{ !cancelled() && (steps.collect.outcome == 'success' || steps.collect.outcome == 'failure') }}
         run: |

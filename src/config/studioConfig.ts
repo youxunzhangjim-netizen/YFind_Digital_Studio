@@ -54,13 +54,13 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
       ja: 'DeedMetric',
     },
     tagline: {
-      "zh": "買賣房屋的稅費試算",
+      "zh": "賣房扣掉稅費和房貸，還剩多少？",
       "en": "Taxes and fees on a home sale",
       "fr": "Frais et taxes lors d’une vente immobilière",
       "ja": "住宅売買の税金と諸費用"
 },
     summary: {
-      "zh": "輸入成交價，看買方要付多少、賣方能拿回多少。點開稅費可核對算式。",
+      "zh": "把成交價改低 10 萬，實拿也少 10 萬嗎？試算一次，再點開各筆稅費看算式。",
       "en": "Enter a sale price to see what the buyer would pay and what the seller would keep. Open any charge to check the calculation.",
       "fr": "Saisissez le prix de vente pour estimer le total à payer par l’acheteur et le montant net pour le vendeur. Le détail de chaque calcul est disponible.",
       "ja": "売買価格を入力すると、買主の支払総額と売主の手取り額の目安がわかります。税金や費用ごとに計算式も確認できます。"
@@ -104,13 +104,13 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
       "ja": "FiscAtlas"
 },
     tagline: {
-      "zh": "比較兩地工作的稅後收入",
+      "zh": "兩份工作，換成台幣每月差多少？",
       "en": "Take-home pay in two cities",
       "fr": "Salaire net dans deux villes",
       "ja": "2都市の手取り額を比較"
 },
     summary: {
-      "zh": "填入兩份工作的地點和薪資，扣完當地的稅，再換成同一種貨幣來比。",
+      "zh": "拿到海外 offer，先把兩地薪資扣完稅、換成同一種幣別，再看多出來的錢夠不夠付房租。",
       "en": "For two job offers, enter each salary and location. You’ll see both estimates of take-home pay in the same currency.",
       "fr": "Vous hésitez entre deux postes ? Indiquez le salaire et la ville de chacun pour comparer les revenus nets estimés dans la même devise.",
       "ja": "転職先の候補が2つあるときは、それぞれの給与と勤務地を入力すると、手取りの見込み額を同じ通貨で比べられます。"
@@ -162,7 +162,7 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
       ja: 'PubFigure & ClusterCraft',
     },
     tagline: {
-      zh: '論文製圖與 Slurm 作業除錯',
+      zh: '把表格畫成期刊圖，或查 Slurm 錯誤',
       en: 'Journal figures and Slurm troubleshooting',
       fr: 'Figures scientifiques et diagnostic des tâches Slurm',
       ja: '論文の作図とSlurmジョブの診断',
@@ -212,7 +212,7 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
       ja: 'FirstPrinciples Tech',
     },
     tagline: {
-      zh: 'AI 硬體成本與量子運算資源試算',
+      zh: '模型放得下嗎？換張卡要花多少？',
       en: 'AI hardware costs and quantum resource estimates',
       fr: 'Coûts du matériel d’IA et ressources de calcul quantique',
       ja: 'AI機器の費用と量子計算に必要な資源の試算',
@@ -262,13 +262,13 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
       ja: 'LeverLab',
     },
     tagline: {
-      zh: '全身支撐與局部受力分析',
+      zh: '做伏地挺身時，手撐了多少重量？',
       en: 'Weight distribution and joint moments',
       fr: 'Répartition du poids et moments articulaires',
       ja: '体重のかかり方と関節モーメント',
     },
     summary: {
-      zh: '做伏地挺身，雙臂伸直撐住時，雙手和雙腳各承受多少重量？輸入體重、手腳間距和重心位置，就能看到兩端的受力。',
+      zh: '保持手腳距離不變，試著把重心往前移。圖上的兩端受力會跟著變，這裡算的是靜止撐住的情況。',
       en: 'At the top of a push-up, how much weight rests on your hands? Enter your weight, the distance between your hands and feet, and your center of mass to see how the load is shared.',
       fr: 'En position de pompe, bras tendus, quel poids repose sur vos mains ? Indiquez votre poids, la distance entre vos mains et vos pieds et la position de votre centre de gravité pour voir la répartition des appuis.',
       ja: '腕立て伏せで腕を伸ばして静止したとき、手と足にはそれぞれどれだけの重さがかかるでしょうか。体重、手と足の間隔、重心の位置を入力すると、両方にかかる力がわかります。',
@@ -443,13 +443,13 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
     "ja": "Olfactier"
   },
   "tagline": {
-    "zh": "料理、飲品和香氛的配方筆記",
+    "zh": "用手邊的材料，挑晚餐、調飲料或配香",
     "en": "A recipe notebook for food, drinks and fragrances",
     "fr": "Un carnet de recettes pour la cuisine, les boissons et les parfums",
     "ja": "料理・飲み物・香りのレシピノート"
   },
   "summary": {
-    "zh": "調飲料時，把糖漿減一半，就能重新算出各項材料的比例和成本。",
+    "zh": "晚餐不知道煮什麼？選主食，看看手邊的材料能做哪一道。調飲料或配香也能記下每次試的比例。",
     "en": "Halve the syrup in a drink recipe to see how the proportions and ingredient cost change.",
     "fr": "Divisez la quantité de sirop par deux dans une boisson pour voir comment évoluent les proportions et le coût des ingrédients.",
     "ja": "ドリンクのシロップを半分にすると、材料の割合と原価がどう変わるかを確認できます。"

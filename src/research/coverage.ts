@@ -29,8 +29,8 @@ export function coverageNote(data:Pulse){
   }
   if(v.historical)scope.append(el('p',t(v.historical+' US profiles show historical filings only. They are excluded from current comparisons.',
     '其中 '+v.historical+' 家美國企業僅供歷史查詢，不納入近期異動及同業比較。')));
-  if(!bio)scope.append(el('p',t(v.regional+' additional profiles use Japanese and Korean filings and European annual reports. Reviewed '+regional.asOf+'. These snapshots are separate from daily SEC updates.',
-    '另有 '+v.regional+' 家來自日本與韓國申報、歐洲年報。這批資料於 '+regional.asOf+' 覆核，未納入每日 SEC 更新。')));
+  if(!bio)scope.append(el('p',t(v.regional+' additional profiles use Japanese and Korean filings and European annual reports. Reviewed '+regional.asOf+'. The revenue history can include later local filings.',
+    '另有 '+v.regional+' 家來自日本與韓國申報、歐洲年報。這批資料於 '+regional.asOf+' 覆核，歷期營收另列後續取得的申報。')));
   if(bio)scope.append(el('p',t(bioReports.length+' Japanese, Korean and European statements reviewed '+reviewedOn+'. Local statements and SEC filings can cover the same issuer.',
     '日、韓、歐洲共 '+bioReports.length+' 份財報於 '+reviewedOn+' 覆核。同一家公司可能同時有當地及 SEC 申報。')));
   return scope;

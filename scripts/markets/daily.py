@@ -358,6 +358,23 @@ def publish(path, source, data):
         before = {r["accession"] for r in old["rows"] if r["filed"] >= first}
         if not before.issubset({r["accession"] for r in data["rows"]}):
             raise ValueError("Missing previously published filings, review withdrawals")
+    if source == "accounts" and old:
+        # Save unique quarterly snapshots. A rolling exchange file is not an archive.
+        batches = old.get("history", []) + [{"asOf": old["asOf"], "rows": old["rows"]}]
+        current = {r["code"]: r["end"] for r in data["rows"]}
+        kept = set()
+        history = []
+        for batch in reversed(batches):
+            rows = []
+            for row in batch["rows"]:
+                identity = (row["code"], row["end"])
+                if identity not in kept and row["end"] < current.get(row["code"], ""):
+                    rows.append(row)
+                    kept.add(identity)
+            if rows:
+                history.append({"asOf": batch["asOf"], "rows": rows})
+        if history:
+            data["history"] = list(reversed(history[:16]))
     if source == "tw":
         months = dict((old or {}).get("history", {}))
         if old:

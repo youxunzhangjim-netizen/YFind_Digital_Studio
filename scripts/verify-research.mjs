@@ -50,7 +50,7 @@ for(const [kind,slug,symbol] of [['semi','semidiff-radar','NVDA'],['bio','biotec
   }else await page.goto(start+'?company='+symbol);
   await capture('company');
   if(!quick){
-    assert.ok(await page.locator('table.metrics tbody tr').count()>3);
+    assert.ok(await page.locator('table.metrics:not(.peer-table) tbody tr').count()>3);
     await page.locator('.history select').selectOption('cashFlow');
     await page.locator('.mast-line a').last().click();
     await page.locator('html[lang="zh-Hant"]').waitFor({state:'attached',timeout:5000});
@@ -60,7 +60,7 @@ for(const [kind,slug,symbol] of [['semi','semidiff-radar','NVDA'],['bio','biotec
     if(kind==='semi')for(const id of ['005930.KS','8035.T','IFX.DE']){
       await page.goto(start+'?company='+id);
       await capture('local'+id);
-      assert.equal(await page.locator('table.metrics tbody tr').count(),4);
+      assert.equal(await page.locator('table.metrics:not(.peer-table) tbody tr').count(),4);
       assert.ok(await page.locator('.company-block .refs a').count());
       assert.ok(await page.locator('.table-scroll').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
     }

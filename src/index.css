@@ -124,3 +124,5 @@ body {
     border-bottom: 1px solid #3d493f;
   }
 }
+
+.studio-hero-description a, .studio-hero-description .whitespace-nowrap { white-space: nowrap; }

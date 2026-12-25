@@ -32,7 +32,7 @@ const RESEARCH_BRIEFS: readonly ResearchBriefItem[] = [
       ja: 'バイオ・財務と臨床試験',
     },
     summary: {
-      zh: '查公司手上的現金按近期營業現金淨流出速度能用多久，再對照研發費用、試驗進度和監管紀錄。',
+      zh: '公司手上的現金，照最近的速度還能用幾個月？查完財報，再看試驗是改了招募狀態，還是把日期往後移。',
       en: 'How long would cash last at the recent rate of use? Check R&D spending, trial updates and regulatory records for each company.',
       fr: 'Comparez la trésorerie et les dépenses de R&D de chaque entreprise avec les avancées des essais et les décisions réglementaires.',
       ja: '直近の資金消費ペースで手元資金が何か月分あるかを確認し、研究開発費や臨床試験の進捗、規制当局の記録と照らし合わせます。',
@@ -54,7 +54,7 @@ const RESEARCH_BRIEFS: readonly ResearchBriefItem[] = [
       ja: '半導体・財務と貿易',
     },
     summary: {
-      zh: '哪些公司的庫存比營收成長得快？核對財報、台股月營收，再看美歐晶片與設備的進出口流向。',
+      zh: '存貨漲得比營收快，跟去年哪一季比？點開數字查原始財報，也能看美國和歐盟的晶片賣到哪裡。',
       en: 'Where is inventory growing faster than sales? Check filings and monthly sales in Taiwan, then trace chip and equipment trade across the US and EU.',
       fr: 'Comparez les stocks et les ventes par entreprise, les revenus mensuels à Taïwan et les échanges de puces et de machines aux États-Unis et dans l’UE.',
       ja: '売上を上回るペースで在庫が増えた企業を調べ、台湾の月次売上高や米国・EUの半導体と装置の貿易動向を確認できます。',
@@ -118,7 +118,7 @@ export function ResearchBriefsDirectory({ lang }: { lang: StudioLang }) {
                   href={item.previewPath}
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#DBC39C] text-[#142018] text-xs font-semibold hover:bg-[#E8D8BC] transition-colors"
                 >
-                  {pick4(lang, '查看近期變化', 'Explore changes', 'Voir les évolutions', '最近の変化を見る')}
+                  {pick4(lang, '看這次改了什麼', 'Explore changes', 'Voir les évolutions', '最近の変化を見る')}
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
                 <a

@@ -48,7 +48,7 @@ try{
   const intro = page.locator(".studio-hero-description");
   assert.deepEqual(await intro.locator("a").allTextContents(), ["DeedMetric", "Topological Board Game"]);
   assert.equal(await intro.locator("a").last().getAttribute("href"), "https://topoboardgame.vercel.app/");
-  if (lang === 'zh-TW') assert.equal(await intro.innerText(), "我在台灣寫軟體，也做遊戲。賣房扣掉稅費、還完房貸，能留下多少錢？用 DeedMetric 算算看。在 Topological Board Game 裡，棋盤最左邊和最右邊可以只差一步。");
+  if (lang === 'zh-TW') assert.equal(await intro.innerText(), "我在台灣寫軟體，也做遊戲。房子賣 1,500 萬，房貸剩 600 萬，交屋時真能拿到 900 萬嗎？用 DeedMetric 算算看。在 Topological Board Game 裡，棋盤的左右兩邊可以只差一步。");
   assert.equal(await page.locator('#games > ul a[href="https://sevenfold.yfindstudio.com/"]').count(), 1);
   const leverCopy = await page.locator('.studio-selected-item[href="https://leverlab.yfindstudio.com/"], article[data-product-id="leverlab"]').allTextContents();
   assert.equal(leverCopy.length, 2);

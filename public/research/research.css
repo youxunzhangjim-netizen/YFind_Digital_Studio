@@ -170,6 +170,14 @@ table{border-collapse:collapse;width:100%}
 .scope-note dl{display:flex;flex-wrap:wrap;gap:10px 20px;margin:12px 0}
 .scope-note dd{margin:0;font-weight:600;color:var(--ink)}
 #trends .reporter-note{font-size:14px;color:var(--muted);margin:8px 0 16px;line-height:1.5}
+.local-dates,.market-search{display:flex;flex-wrap:wrap;gap:4px 16px}
+.local-dates span{white-space:nowrap}
+.market-search{gap:10px}
+.market-search input{min-width:150px;flex:1 0 210px}
+.market-search select{flex:0 1 auto;max-width:100%}
+.scope-note dt a{text-decoration:underline;text-underline-offset:3px}
+.company-block .table-scroll+.refs{margin-top:16px}
+@media(max-width:480px){.market-search select{width:100%}}
 .mobile-diff{display:none}
 @media(max-width:530px){
  .metrics tr>*:last-child{display:none}

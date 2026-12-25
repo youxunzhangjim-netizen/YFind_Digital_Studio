@@ -76,7 +76,11 @@ describe('research evidence',()=>{
       expect(totals.count).toBe(all.length);
       expect(totals.total).toBe(100);
       expect(totals.shared).toBe(sector==='bio'?0:3);
-      expect(totals.filers+totals.taiwan-totals.shared).toBe(all.length);
+      expect(totals.filers+totals.taiwan+totals.regional-totals.shared).toBe(all.length);
+      if(sector==='semi'){
+        expect(totals.count).toBe(100);
+        expect(totals.markets.every(g=>g.total===g.shown)).toBe(true);
+      }
       expect(all.length).toBeGreaterThan(50);
       expect(new Set(all.map(x=>x.id)).size).toBe(all.length);
       expect(all.some(c=>c.prior>=0)).toBe(true);

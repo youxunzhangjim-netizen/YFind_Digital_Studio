@@ -1,0 +1,669 @@
+{
+  "asOf": "2026-12-25",
+  "rows": [
+    {
+      "ticker": "000660.KS",
+      "name": "SK hynix Inc.",
+      "identifier": "00164779",
+      "market": "KR",
+      "unit": "KRW",
+      "basis": "K-IFRS",
+      "form": "Q3",
+      "scope": "group",
+      "inventoryBasis": "total",
+      "source": "OpenDART",
+      "links": [
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001715",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114001805"
+      ],
+      "released": "2026-11-16",
+      "latest": {
+        "end": "2026-09-30",
+        "sales": 104615483000000,
+        "cost": 14962547000000,
+        "inventory": 19355772000000
+      },
+      "previous": {
+        "end": "2025-09-30",
+        "sales": 24448929000000,
+        "cost": 10419829000000,
+        "inventory": 13156389000000
+      }
+    },
+    {
+      "ticker": "000990.KS",
+      "name": "DB HiTek Co., Ltd.",
+      "identifier": "00160843",
+      "market": "KR",
+      "unit": "KRW",
+      "basis": "K-IFRS",
+      "form": "Q3",
+      "scope": "group",
+      "inventoryBasis": "total",
+      "source": "OpenDART",
+      "links": [
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001333",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114002443"
+      ],
+      "released": "2026-11-13",
+      "latest": {
+        "end": "2026-09-30",
+        "sales": 403357918800,
+        "cost": 250157824112,
+        "inventory": 76440056263
+      },
+      "previous": {
+        "end": "2025-09-30",
+        "sales": 374649575924,
+        "cost": 238677912012,
+        "inventory": 88040405982
+      }
+    },
+    {
+      "ticker": "005930.KS",
+      "name": "Samsung Electronics Co., Ltd.",
+      "identifier": "00126380",
+      "market": "KR",
+      "unit": "KRW",
+      "basis": "K-IFRS",
+      "form": "Q3",
+      "scope": "group",
+      "inventoryBasis": "total",
+      "source": "OpenDART",
+      "links": [
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001482",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114002447"
+      ],
+      "released": "2026-11-16",
+      "latest": {
+        "end": "2026-09-30",
+        "sales": 195253209000000,
+        "cost": 59989357000000,
+        "inventory": 71995171000000
+      },
+      "previous": {
+        "end": "2025-09-30",
+        "sales": 86061747000000,
+        "cost": 52569620000000,
+        "inventory": 50332392000000
+      }
+    },
+    {
+      "ticker": "042700.KS",
+      "name": "HANMI Semiconductor Co., Ltd.",
+      "identifier": "00161383",
+      "market": "KR",
+      "unit": "KRW",
+      "basis": "K-IFRS",
+      "form": "Q3",
+      "scope": "group",
+      "inventoryBasis": "total",
+      "source": "OpenDART",
+      "links": [
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001455",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114003005"
+      ],
+      "released": "2026-11-13",
+      "latest": {
+        "end": "2026-09-30",
+        "sales": 181014186807,
+        "cost": 70242183126,
+        "inventory": 157662107991
+      },
+      "previous": {
+        "end": "2025-09-30",
+        "sales": 166231357101,
+        "cost": 79561812842,
+        "inventory": 150048803880
+      }
+    },
+    {
+      "ticker": "058470.KS",
+      "name": "LEENO Industrial Inc.",
+      "identifier": "00369657",
+      "market": "KR",
+      "unit": "KRW",
+      "basis": "K-IFRS",
+      "form": "Q3",
+      "scope": "separate",
+      "inventoryBasis": "total",
+      "source": "OpenDART",
+      "links": [
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000396",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251113000285"
+      ],
+      "released": "2026-11-13",
+      "latest": {
+        "end": "2026-09-30",
+        "sales": 82694703692,
+        "cost": 40376297944,
+        "inventory": 18146306775
+      },
+      "previous": {
+        "end": "2025-09-30",
+        "sales": 96841827642,
+        "cost": 44107387703,
+        "inventory": 14836098874
+      }
+    },
+    {
+      "ticker": "240810.KS",
+      "name": "Wonik IPS Co., Ltd.",
+      "identifier": "01135941",
+      "market": "KR",
+      "unit": "KRW",
+      "basis": "K-IFRS",
+      "form": "Q3",
+      "scope": "group",
+      "inventoryBasis": "total",
+      "source": "OpenDART",
+      "links": [
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000900",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114000740"
+      ],
+      "released": "2026-11-16",
+      "latest": {
+        "end": "2026-09-30",
+        "sales": 337787344802,
+        "cost": 186477104952,
+        "inventory": 492106900922
+      },
+      "previous": {
+        "end": "2025-09-30",
+        "sales": 268438240597,
+        "cost": 162321724815,
+        "inventory": 343772552413
+      }
+    },
+    {
+      "ticker": "285A.T",
+      "name": "Kioxia Holdings Corporation",
+      "identifier": "E35948",
+      "market": "JP",
+      "unit": "JPY",
+      "basis": "IFRS",
+      "form": "H1",
+      "scope": "group",
+      "inventoryBasis": "total",
+      "source": "EDINET",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZCHE.pdf",
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100X3DB.pdf"
+      ],
+      "released": "2026-11-06",
+      "latest": {
+        "end": "2026-09-30",
+        "sales": 4247152000000,
+        "cost": 813923000000,
+        "inventory": 446026000000
+      },
+      "previous": {
+        "end": "2025-09-30",
+        "sales": 791145000000,
+        "cost": 597828000000,
+        "inventory": 361634000000
+      }
+    },
+    {
+      "ticker": "3436.T",
+      "name": "SUMCO Corporation",
+      "identifier": "E02103",
+      "market": "JP",
+      "unit": "JPY",
+      "basis": "Japan GAAP",
+      "form": "H1",
+      "scope": "group",
+      "inventoryBasis": "components",
+      "source": "EDINET",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YUOR.pdf",
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100WHJV.pdf"
+      ],
+      "released": "2026-08-07",
+      "latest": {
+        "end": "2026-06-30",
+        "sales": 215016000000,
+        "cost": 193083000000,
+        "inventory": 259884000000
+      },
+      "previous": {
+        "end": "2025-06-30",
+        "sales": 205372000000,
+        "cost": 168070000000,
+        "inventory": 238303000000
+      }
+    },
+    {
+      "ticker": "403870.KS",
+      "name": "HPSP Co., Ltd.",
+      "identifier": "01288827",
+      "market": "KR",
+      "unit": "KRW",
+      "basis": "K-IFRS",
+      "form": "Q3",
+      "scope": "separate",
+      "inventoryBasis": "total",
+      "source": "OpenDART",
+      "links": [
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001497",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114002627"
+      ],
+      "released": "2026-11-16",
+      "latest": {
+        "end": "2026-09-30",
+        "sales": 51605771869,
+        "cost": 14268260782,
+        "inventory": 60638129597
+      },
+      "previous": {
+        "end": "2025-09-30",
+        "sales": 32046764312,
+        "cost": 9442384752,
+        "inventory": 18938592786
+      }
+    },
+    {
+      "ticker": "4062.T",
+      "name": "IBIDEN CO., LTD.",
+      "identifier": "E00775",
+      "market": "JP",
+      "unit": "JPY",
+      "basis": "Japan GAAP",
+      "form": "H1",
+      "scope": "group",
+      "inventoryBasis": "components",
+      "source": "EDINET",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZBA2.pdf",
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100WYHM.pdf"
+      ],
+      "released": "2026-11-04",
+      "latest": {
+        "end": "2026-09-30",
+        "sales": 262546000000,
+        "cost": 164840000000,
+        "inventory": 82722000000
+      },
+      "previous": {
+        "end": "2025-09-30",
+        "sales": 195485000000,
+        "cost": 127572000000,
+        "inventory": 68446000000
+      }
+    },
+    {
+      "ticker": "4063.T",
+      "name": "Shin-Etsu Chemical Co., Ltd.",
+      "identifier": "E00776",
+      "market": "JP",
+      "unit": "JPY",
+      "basis": "Japan GAAP",
+      "form": "H1",
+      "scope": "group",
+      "inventoryBasis": "total",
+      "source": "EDINET",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZGX0.pdf",
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100X2UJ.pdf"
+      ],
+      "released": "2026-11-13",
+      "latest": {
+        "end": "2026-09-30",
+        "sales": 1420684000000,
+        "cost": 909789000000,
+        "inventory": 816089000000
+      },
+      "previous": {
+        "end": "2025-09-30",
+        "sales": 1284522000000,
+        "cost": 828780000000,
+        "inventory": 736326000000
+      }
+    },
+    {
+      "ticker": "4186.T",
+      "name": "TOKYO OHKA KOGYO CO., LTD.",
+      "identifier": "E00854",
+      "market": "JP",
+      "unit": "JPY",
+      "basis": "Japan GAAP",
+      "form": "H1",
+      "scope": "group",
+      "inventoryBasis": "components",
+      "source": "EDINET",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YUE3.pdf",
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100WHAN.pdf"
+      ],
+      "released": "2026-08-07",
+      "latest": {
+        "end": "2026-06-30",
+        "sales": 139668000000,
+        "cost": 85718000000,
+        "inventory": 48273000000
+      },
+      "previous": {
+        "end": "2025-06-30",
+        "sales": 111623000000,
+        "cost": 70475000000,
+        "inventory": 38632000000
+      }
+    },
+    {
+      "ticker": "6146.T",
+      "name": "DISCO Corporation",
+      "identifier": "E01506",
+      "market": "JP",
+      "unit": "JPY",
+      "basis": "Japan GAAP",
+      "form": "H1",
+      "scope": "group",
+      "inventoryBasis": "components",
+      "source": "EDINET",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Z9R9.pdf",
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100WXF1.pdf"
+      ],
+      "released": "2026-10-29",
+      "latest": {
+        "end": "2026-09-30",
+        "sales": 257058000000,
+        "cost": 73141000000,
+        "inventory": 160818000000
+      },
+      "previous": {
+        "end": "2025-09-30",
+        "sales": 194537000000,
+        "cost": 60527000000,
+        "inventory": 138740000000
+      }
+    },
+    {
+      "ticker": "6525.T",
+      "name": "KOKUSAI ELECTRIC CORPORATION",
+      "identifier": "E37488",
+      "market": "JP",
+      "unit": "JPY",
+      "basis": "IFRS",
+      "form": "H1",
+      "scope": "group",
+      "inventoryBasis": "total",
+      "source": "EDINET",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZD5H.pdf",
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100X0D2.pdf"
+      ],
+      "released": "2026-11-09",
+      "latest": {
+        "end": "2026-09-30",
+        "sales": 164043000000,
+        "cost": 95398000000,
+        "inventory": 93603000000
+      },
+      "previous": {
+        "end": "2025-09-30",
+        "sales": 117205000000,
+        "cost": 67708000000,
+        "inventory": 89326000000
+      }
+    },
+    {
+      "ticker": "6723.T",
+      "name": "Renesas Electronics Corporation",
+      "identifier": "E02081",
+      "market": "JP",
+      "unit": "JPY",
+      "basis": "IFRS",
+      "form": "H1",
+      "scope": "group",
+      "inventoryBasis": "total",
+      "source": "EDINET",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YTUY.pdf",
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100WF3X.pdf"
+      ],
+      "released": "2026-08-06",
+      "latest": {
+        "end": "2026-06-30",
+        "sales": 798742000000,
+        "cost": 330331000000,
+        "inventory": 212133000000
+      },
+      "previous": {
+        "end": "2025-06-30",
+        "sales": 634311000000,
+        "cost": 280107000000,
+        "inventory": 165666000000
+      }
+    },
+    {
+      "ticker": "6857.T",
+      "name": "Advantest Corporation",
+      "identifier": "E01950",
+      "market": "JP",
+      "unit": "JPY",
+      "basis": "IFRS",
+      "form": "H1",
+      "scope": "group",
+      "inventoryBasis": "total",
+      "source": "EDINET",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZG2A.pdf",
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100X29F.pdf"
+      ],
+      "released": "2026-11-13",
+      "latest": {
+        "end": "2026-09-30",
+        "sales": 845200000000,
+        "cost": 249822000000,
+        "inventory": 352426000000
+      },
+      "previous": {
+        "end": "2025-09-30",
+        "sales": 526733000000,
+        "cost": 191454000000,
+        "inventory": 210038000000
+      }
+    },
+    {
+      "ticker": "6920.T",
+      "name": "Lasertec Corporation",
+      "identifier": "E01991",
+      "market": "JP",
+      "unit": "JPY",
+      "basis": "Japan GAAP",
+      "form": "FY",
+      "scope": "group",
+      "inventoryBasis": "wip-materials",
+      "source": "EDINET",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Z32V.pdf"
+      ],
+      "released": "2026-09-24",
+      "latest": {
+        "end": "2026-06-30",
+        "sales": 230485000000,
+        "cost": 94005000000,
+        "inventory": 167791000000
+      },
+      "previous": {
+        "end": "2025-06-30",
+        "sales": 251477000000,
+        "cost": 103220000000,
+        "inventory": 169005000000
+      }
+    },
+    {
+      "ticker": "7735.T",
+      "name": "SCREEN Holdings Co., Ltd.",
+      "identifier": "E02288",
+      "market": "JP",
+      "unit": "JPY",
+      "basis": "Japan GAAP",
+      "form": "H1",
+      "scope": "group",
+      "inventoryBasis": "components",
+      "source": "EDINET",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZGZQ.pdf",
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100X2Z6.pdf"
+      ],
+      "released": "2026-11-13",
+      "latest": {
+        "end": "2026-09-30",
+        "sales": 308453000000,
+        "cost": 193708000000,
+        "inventory": 209249000000
+      },
+      "previous": {
+        "end": "2025-09-30",
+        "sales": 274299000000,
+        "cost": 172396000000,
+        "inventory": 173406000000
+      }
+    },
+    {
+      "ticker": "8035.T",
+      "name": "Tokyo Electron Limited",
+      "identifier": "E02652",
+      "market": "JP",
+      "unit": "JPY",
+      "basis": "Japan GAAP",
+      "form": "H1",
+      "scope": "group",
+      "inventoryBasis": "components",
+      "source": "EDINET",
+      "links": [
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZEBX.pdf",
+        "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100X1LI.pdf"
+      ],
+      "released": "2026-11-12",
+      "latest": {
+        "end": "2026-09-30",
+        "sales": 1667455000000,
+        "cost": 877352000000,
+        "inventory": 747491000000
+      },
+      "previous": {
+        "end": "2025-09-30",
+        "sales": 1179668000000,
+        "cost": 640807000000,
+        "inventory": 720447000000
+      }
+    },
+    {
+      "ticker": "ASM.AS",
+      "name": "ASM International N.V.",
+      "identifier": "7245001I22ND6ZFHX623",
+      "market": "EU",
+      "unit": "EUR",
+      "basis": "IFRS",
+      "form": "FY",
+      "scope": "group",
+      "inventoryBasis": "total",
+      "source": "ESEF",
+      "links": [
+        "https://filings.xbrl.org/7245001I22ND6ZFHX623/2025-12-31/ESEF/NL/0/asm-2025-12-31-1-en.json"
+      ],
+      "released": null,
+      "latest": {
+        "end": "2025-12-31",
+        "sales": 3173200000,
+        "cost": 1529600000,
+        "inventory": 552100000
+      },
+      "previous": {
+        "end": "2024-12-31",
+        "sales": 2932700000,
+        "cost": 1451400000,
+        "inventory": 567000000
+      }
+    },
+    {
+      "ticker": "BESI.AS",
+      "name": "BE Semiconductor Industries N.V.",
+      "identifier": "7245007A1YFLI2GNYX06",
+      "market": "EU",
+      "unit": "EUR",
+      "basis": "IFRS",
+      "form": "FY",
+      "scope": "group",
+      "inventoryBasis": "total",
+      "source": "ESEF",
+      "links": [
+        "https://filings.xbrl.org/7245007A1YFLI2GNYX06/2025-12-31/ESEF/NL/0/7245007A1YFLI2GNYX06-2025-12-31-0-en.json"
+      ],
+      "released": null,
+      "latest": {
+        "end": "2025-12-31",
+        "sales": 591331000,
+        "cost": 217057000,
+        "inventory": 104071000
+      },
+      "previous": {
+        "end": "2024-12-31",
+        "sales": 607473000,
+        "cost": 211529000,
+        "inventory": 103285000
+      }
+    },
+    {
+      "ticker": "IFX.DE",
+      "name": "Infineon Technologies AG",
+      "identifier": "TSI2PJM6EPETEQ4X1U25",
+      "market": "EU",
+      "unit": "EUR",
+      "basis": "IFRS",
+      "form": "FY",
+      "scope": "group",
+      "inventoryBasis": "total",
+      "source": "Annual report",
+      "links": [
+        "https://www.infineon.com/assets/row/public/documents/corporate/investors/annual-reports/2026/2026-annual-report-v01-00-en.pdf#page=222",
+        "https://www.infineon.com/assets/row/public/documents/corporate/investors/annual-reports/2026/2026-annual-report-v01-00-en.pdf#page=224"
+      ],
+      "released": null,
+      "latest": {
+        "end": "2026-09-30",
+        "sales": 16353000000,
+        "cost": 9744000000,
+        "inventory": 4149000000
+      },
+      "previous": {
+        "end": "2025-09-30",
+        "sales": 14662000000,
+        "cost": 8909000000,
+        "inventory": 4141000000
+      }
+    },
+    {
+      "ticker": "WAF.DE",
+      "name": "Siltronic AG",
+      "identifier": "5299003NKV26NNGHHR90",
+      "market": "EU",
+      "unit": "EUR",
+      "basis": "IFRS",
+      "form": "FY",
+      "scope": "group",
+      "inventoryBasis": "total",
+      "source": "Annual report",
+      "links": [
+        "https://www.siltronic.com/fileadmin/investorrelations/Archiv/2025/Q4/260312_Siltronic_Annual_Report_2025_safe.pdf#page=109",
+        "https://www.siltronic.com/fileadmin/investorrelations/Archiv/2025/Q4/260312_Siltronic_Annual_Report_2025_safe.pdf#page=111"
+      ],
+      "released": null,
+      "latest": {
+        "end": "2025-12-31",
+        "sales": 1346700000,
+        "cost": 1235500000,
+        "inventory": 300800000
+      },
+      "previous": {
+        "end": "2024-12-31",
+        "sales": 1412800000,
+        "cost": 1137400000,
+        "inventory": 308300000
+      }
+    }
+  ]
+}

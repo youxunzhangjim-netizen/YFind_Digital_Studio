@@ -191,19 +191,44 @@
       "group": "EU",
       "target": 6,
       "published": [
+        "ASM.AS",
         "ASML",
-        "STM"
+        "BESI.AS",
+        "IFX.DE",
+        "STM",
+        "WAF.DE"
       ]
     },
     {
       "group": "JP",
       "target": 12,
-      "published": []
+      "published": [
+        "285A.T",
+        "3436.T",
+        "4062.T",
+        "4063.T",
+        "4186.T",
+        "6146.T",
+        "6525.T",
+        "6723.T",
+        "6857.T",
+        "6920.T",
+        "7735.T",
+        "8035.T"
+      ]
     },
     {
       "group": "KR",
       "target": 7,
-      "published": []
+      "published": [
+        "000660.KS",
+        "000990.KS",
+        "005930.KS",
+        "042700.KS",
+        "058470.KS",
+        "240810.KS",
+        "403870.KS"
+      ]
     }
   ]
 }

@@ -1,4 +1,5 @@
 import {z} from 'zod';
+import {regional,grossMargin,type Regional} from './regional';
 import registry from './watchlist.2026-12.json';
 import {type Pulse} from './radarPulse';
 import {pct,type Point} from './radarTrends';
@@ -40,6 +41,7 @@ type Sale=Pulse['tw']['rows'][number];
 type Values=ReturnType<typeof calculate>;
 export type Metric=keyof Values;
 export interface Company {
+  local?:Regional;
   id:string; name:string; decisions:Decision[]; studyDate?:string; symbol:string; ticker:string; cik?:string; reports:Report[]; studies:Study[];
   sale?:Sale; values:Values[]; prior:number; changes:Change[];
 }
@@ -147,13 +149,18 @@ const lists=z.array(z.object({group:z.enum(['US','TW','EU','JP','KR']),target:z.
     return new Set(ids).size===ids.length && new Set(list.map(r=>r.group)).size===list.length &&
       list.every(r=>r.target>=r.published.length);
   });
+export function marketGroups(bio:boolean){
+  return lists.parse(bio?registry.bio:registry.semi);
+}
+
 export function coverage(data:Pulse,bio:boolean){
-  const groups=lists.parse(bio?registry.bio:registry.semi);
+  const groups=marketGroups(bio);
   const filings=new Set(Object.values(data.sec.names).map(n=>n.ticker));
   const taiwan=new Set(data.tw.rows.map(r=>r.code));
-  const active=new Set([...filings,...taiwan]);
+  const other=bio?[]:regional.rows.map(r=>r.ticker);
+  const active=new Set([...filings,...taiwan,...other]);
   const markets=groups.map(g=>({group:g.group,total:g.target,shown:g.published.filter(x=>active.has(x)).length}));
-  return {filers:filings.size,taiwan:taiwan.size,shared:filings.size+taiwan.size-active.size,
+  return {filers:filings.size,taiwan:taiwan.size,shared:filings.size+taiwan.size+other.length-active.size,regional:other.length,
     count:active.size,total:groups.reduce((n,g)=>n+g.target,0),markets,
     classified:markets.reduce((n,g)=>n+g.shown,0)===active.size};
 }
@@ -179,7 +186,28 @@ export function companies(raw:unknown,data:Pulse,bio:boolean){
     build(n.symbol,n.ticker,n.symbol,n.name,cik,data.tw.rows.find(r=>r.code===n.ticker));
   }
   for(const r of data.tw.rows)if(!all.some(c=>c.ticker===r.code))build(r.code,r.code,r.code,r.name,undefined,r);
+  if(!bio)for(const local of regional.rows){
+    if(all.some(c=>c.ticker===local.ticker))throw Error('Duplicate local issuer');
+    build(local.ticker,local.ticker,local.ticker,local.name);
+    const c=all[all.length-1];
+    c.local=local;
+    c.changes=regionalChanges(local,regional.asOf);
+  }
   return all.sort((a,b)=>a.symbol.localeCompare(b.symbol));
+}
+
+// National statements retain their own native units, filing dates and accounting scope.
+export function regionalChanges(r:Regional,asOf:string):Change[]{
+  const hits:Change[]=[];
+  const {latest:a,previous:b,released:date}=r;
+  if(!date||date>asOf||elapsed(asOf,date)>rules.oldFilingDays)return hits;
+  const sales=growth(a.sales,b.sales),inventory=growth(a.inventory,b.inventory);
+  if(r.inventoryBasis!=='wip-materials'&&sales!==null&&inventory!==null&&inventory>0&&inventory-sales>=rules.inventorySpread&&a.inventory!==null&&b.inventory!==null)
+    hits.push({date,rule:'inventory',metric:'balance',delta:inventory,other:sales,from:b.inventory,to:a.inventory});
+  const from=grossMargin(b),to=grossMargin(a);
+  if(Math.abs(to-from)>=rules.grossMarginPoints)
+    hits.push({date,rule:'margin',metric:'margin',delta:to-from,from,to});
+  return hits;
 }
 
 export function tradeChanges(points:Point[],end:number){

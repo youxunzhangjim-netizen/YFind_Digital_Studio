@@ -35,6 +35,14 @@ for(const [kind,slug,symbol] of [['semi','semidiff-radar','NVDA'],['bio','biotec
     await page.locator('.change-list [open] a.read').click();
     assert.ok(page.url().includes('company='));
     await page.locator('#mast nav a').nth(1).click();
+    if(kind==='semi'){
+      const select=page.locator('.market-search select');
+      for(const [market,n] of [['JP',12],['EU',6],['KR',7]]){
+        await select.selectOption(market);
+        assert.equal(await page.locator('.directory .issuer-row').count(),n);
+      }
+      await select.selectOption('');
+    }
     await page.locator('.directory input').fill(symbol);
     await page.locator('.directory .issuer-row').first().click();
     await page.locator('.issuer-title').waitFor();
@@ -49,6 +57,13 @@ for(const [kind,slug,symbol] of [['semi','semidiff-radar','NVDA'],['bio','biotec
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hant');
     assert.ok(page.url().includes(symbol));
     await capture('zh');
+    if(kind==='semi')for(const id of ['005930.KS','8035.T','IFX.DE']){
+      await page.goto(start+'?company='+id);
+      await capture('local'+id);
+      assert.equal(await page.locator('table.metrics tbody tr').count(),4);
+      assert.ok(await page.locator('.company-block .refs a').count());
+      assert.ok(await page.locator('.table-scroll').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+    }
     await page.goto(start+'?view=statements&filed=2026-11#filings');
     await capture('reports');
     if(await page.locator('.pulse-fields select').inputValue()==='2026-11')assert.ok(await page.locator('#pulse tbody a').count()>0);

@@ -1,0 +1,92 @@
+/* Daily edition: dates stay local to each source. */
+.issue-ref{font-size:14px;margin:8px 0 0;text-wrap:balance}
+.issue-ref span,#pulse .pulse-scope a{white-space:nowrap}
+.wrap .hero .lead{text-wrap:pretty}
+#pulse .pulse-unit{color:var(--muted);font-size:14px}
+#pulse .pulse-unit:not(:empty){padding-block:3px 6px}
+#filings{scroll-margin-top:16px}
+#pulse {font:15px/1.55 var(--sans);font-variant-numeric:tabular-nums;padding:20px 0 24px}
+#pulse h2,#pulse h3,#pulse p {margin:0}
+#pulse button,#pulse select,#pulse input {font:inherit;color:var(--ink);background:none;border:0;border-radius:0;min-height:38px;cursor:pointer}
+#pulse input,#pulse select {padding:6px 10px;border:1px solid var(--border);color-scheme:dark;min-width:0;background:var(--surface-2)}
+#pulse input{cursor:text;width:min(245px,100%)}
+#pulse input::placeholder{color:var(--muted)}
+#pulse button:hover,#pulse summary:hover {color:var(--accent)}
+#pulse .pulse-menu,#pulse .pulse-key,#pulse .pulse-tabs,#pulse .pulse-fields,#pulse .pulse-locations{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+#pulse .pulse-menu h2 {margin-right:auto}
+#pulse .pulse-menu button{padding:0;color:var(--muted)}
+#pulse .pulse-key{gap:5px 19px;color:var(--muted);font-size:14px;margin:10px 0 12px}
+#pulse .pulse-key span:before{content:"";display:inline-block;width:20px;border-top:2px solid #a5b9b1;vertical-align:middle;margin-right:7px}
+#pulse .pulse-key span:first-child:before{border-top:2px dashed var(--accent)}
+#pulse small{display:block;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+#pulse .pulse-panel{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--border);padding:12px 0}
+#pulse .pulse-metric {display:grid;grid-template-columns:1fr 42%;align-items:center;gap:0 12px;padding-right:24px}
+#pulse .pulse-metric + .pulse-metric{border-left:1px solid var(--border);padding:0 0 0 26px}
+#pulse .pulse-metric h3{font:500 16px/1.5 var(--sans)}
+#pulse .pulse-metric strong{display:inline-block;font:500 34px/1.4 var(--serif);color:var(--accent);margin-right:12px}
+#pulse .pulse-metric span,#pulse .pulse-metric p{font-size:14px;color:var(--muted);white-space:nowrap}
+#pulse .pulse-metric p{grid-column:1/-1;white-space:normal}
+#pulse svg{display:block;width:100%}
+#pulse .pulse-scope{margin:12px 0 4px}
+#pulse details,#pulse .pulse-units{font-size:14px;color:var(--muted)}
+#pulse details p{margin:5px 0 10px;white-space:pre-line}
+#pulse summary{cursor:pointer;padding:7px 0;color:var(--accent)}
+#pulse .pulse-tabs{gap:8px 22px;border-bottom:1px solid var(--border);margin-top:14px}
+#pulse .pulse-tabs button{padding:7px 0;border-bottom:2px solid transparent;color:var(--muted)}
+#pulse .pulse-tabs button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
+#pulse .pulse-fields {margin:14px 0 8px;gap:8px 10px}
+#pulse .pulse-fields span{margin-left:auto;color:var(--muted);font-size:14px}
+#pulse table{font:14px/1.45 var(--sans);font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%}
+#pulse th,#pulse td{color:inherit;padding:9px 10px 9px 0;text-align:left;border:0;border-bottom:1px solid var(--border);vertical-align:middle;background:none}
+#pulse th {color:var(--muted);font-size:13px;font-weight:500}
+#pulse td:not(:nth-child(2)){white-space:nowrap}
+#pulse td:nth-child(2) small{max-width:292px}
+#pulse td:last-child,#pulse th:last-child{padding-right:0}
+#pulse table.reports :is(td,th):nth-child(n+5),#pulse table.sales :is(td,th):nth-child(n+2){text-align:right}
+#pulse .pulse-more{font-size:14px;color:var(--accent);padding:5px 0}
+#pulse .pulse-units{margin-top:9px}
+#trends {scroll-margin-top:6px}
+@media(max-width:950px){
+  #pulse table.reports td:nth-child(4){white-space:normal}
+  #pulse table.reports td:nth-child(2){max-width:155px}
+}
+@media(max-width:760px){
+  #pulse .pulse-menu{gap:10px;font-size:14px}
+  #pulse .pulse-menu h2{font-size:20px}
+  #pulse .pulse-key small{display:none}
+  #pulse .pulse-panel{grid-template-columns:1fr 1fr;gap:0;padding:10px 0}
+  #pulse .pulse-metric{display:flex;align-items:stretch;flex-direction:column;padding-right:12px}
+  #pulse .pulse-metric + .pulse-metric{padding-left:12px}
+  #pulse .pulse-metric h3{font-size:14px}
+  #pulse .pulse-metric strong{font-size:29px;display:block}
+  #pulse .pulse-metric p,#pulse .pulse-metric span{font-size:13px}
+  #pulse svg{margin:4px 0;height:48px}
+  #pulse .pulse-tabs{display:grid;grid-template-columns:auto 1fr;gap:0 15px}
+  #pulse .pulse-tabs button{justify-self:start;text-align:left;font-size:14px}
+  #pulse .pulse-fields{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px}
+  #pulse input,#pulse select{font-size:16px;max-width:100%}
+  #pulse .pulse-fields input{width:100%}
+  #pulse .pulse-fields select[hidden]+input{grid-column:1/-1}
+  #pulse .pulse-fields span{grid-column:1/-1;margin:0;font-size:13px}
+  #pulse table:not(.sales) :is(thead){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #pulse table:not(.sales),#pulse table:not(.sales) tbody{display:block}
+  #pulse table:not(.sales) tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start;border-block-start:1px solid var(--border);padding:10px 0}
+  #pulse table:not(.sales) td{border:0;padding:0;white-space:normal;text-align:left;max-width:none}
+  #pulse table:not(.sales) td:first-child{grid-column:2;grid-row:1;color:var(--muted)}
+  #pulse table:not(.sales) td:nth-child(2){grid-column:1;grid-row:1;font-weight:600}
+  #pulse td small{font-weight:400;font-size:12px}
+  #pulse table:not(.sales) td:nth-child(n+4){grid-column:1/-1;display:flex;justify-content:space-between;gap:12px}
+  #pulse table:not(.sales) td:nth-child(n+4):before{content:attr(data-label);color:var(--muted);flex-shrink:0}
+  #pulse table:not(.sales) td:nth-child(4){font-size:13px}
+  #pulse table.sales{font-size:13px}
+  #pulse table.sales :is(th,td){white-space:normal;padding:9px 3px}
+  #pulse table.sales td:first-child{white-space:normal;max-width:94px}
+  #pulse table.sales td:first-child small{font-size:11px}
+  #pulse table.sales td:nth-child(n+2){white-space:nowrap}
+}
+@media(max-width:390px){
+  #pulse table.sales{font-size:12px}
+  #pulse .pulse-metric span{white-space:normal}
+  #pulse table:not(.sales) td:nth-child(4){display:block}
+  #pulse table:not(.sales) td:nth-child(4):before{display:block}
+}

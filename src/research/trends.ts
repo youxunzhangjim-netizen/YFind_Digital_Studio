@@ -1,5 +1,6 @@
 import {changes, direction, observations, parseSnapshot, scale, type Amount, type Point} from "../engine/radarTrends";
 import {renderFlow} from "./flows";
+import {startPulse} from "./pulse";
 import {display} from "./markets";
 import {colors, plot} from "./plot";
 
@@ -105,7 +106,7 @@ function start(){
   menu.append(chooseMetric,chooseEnd,period,type);
   const routes=el("div","","route-block"), markets=el("nav","","trend-markets");
   const top=el("div","","trend-title");
-  top.append(el("h2","近期走勢"),el("span","資料擷取 "+data.fetched.slice(0,10)));
+  top.append(el("h2","完整月報 · "+months.at(-1)),el("span","資料擷取 "+data.fetched.slice(0,10)));
   const controls=el("div","","trend-search");
   search.type="search";search.placeholder="搜尋國家、地區或代碼";search.setAttribute("aria-label",search.placeholder);
   search.oninput=()=>{query=search.value.trim().toLowerCase().replaceAll("臺","台").replace(/^(韓國|韩国|南韩|大韓民國|south korea|대한민국)$/,"南韓");limit=10;table()};
@@ -283,6 +284,7 @@ function start(){
   draw();
   new ResizeObserver(drawPlot).observe(chart);
 }
+startPulse(root.dataset.kind==="bio");
 try {start()} catch (error) {
   console.error("Radar data unavailable",error instanceof Error?error.name:"unknown");
   root.textContent="這份月報的資料不完整，已停止顯示圖表。請稍後再試。";

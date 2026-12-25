@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SemiDiff Radar — 美國與歐盟半導體進出口月報｜又尋數位工作室</title>
-    <meta name="description" content="美國與歐盟從哪裡進口晶片？半導體設備又銷往哪裡？切換申報市場和商品，查看主要貿易夥伴與每月變化。" />
+    <title>SemiDiff Radar — 半導體財報與進出口月報｜又尋數位工作室</title>
+    <meta name="description" content="查公司最新財報、台股月營收，再看美國與歐盟的半導體設備和晶片流向。" />
     <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
     <style>
       :root {
@@ -191,8 +191,10 @@
       }
     </style>
     <link rel="stylesheet" href="./trends.css" />
+    <link rel="stylesheet" href="./pulse.css" />
     <script defer src="./semi-history.js"></script>
     <script defer src="./eu-history.js"></script>
+    <script defer src="./semi-pulse.js"></script>
     <script defer src="./radar-view.js"></script>
   </head>
   <body>
@@ -203,10 +205,11 @@
       </header>
 
       <div class="hero">
-        <h1>半導體設備與晶片貿易</h1>
-        <p class="lead">美國與歐盟從哪裡進口晶片？半導體設備又銷往哪裡？切換申報市場和商品，查看主要貿易夥伴與每月變化。</p>
-        <p>週報 01　半導體設備輸往中國大陸　<a href="./issue-01/zh-TW.html">繁體中文</a> · <a href="./issue-01/en.html" lang="en">English</a></p>
+        <h1>半導體財報與晶片貿易</h1>
+        <p class="lead">查公司最新財報、台股月營收，再看美國與歐盟的半導體設備和晶片流向。</p>
+        <p class="issue-ref">週報 01　設備輸往中國大陸 <span><a href="./issue-01/zh-TW.html">中文</a> · <a href="./issue-01/en.html" lang="en">English</a></span></p>
       </div>
+      <section id="pulse" aria-label="最新動態與本月暫計">正在載入公司申報與本月統計。</section>
       <section id="trends" data-kind="semi">
         載入月報中。請確認已開啟 JavaScript，且資料檔與網頁位於相同目錄。
       </section>
@@ -329,7 +332,7 @@
 
       <aside class="notice" role="note">
         <strong>資料歸屬與免責聲明：</strong>
-        本頁僅為編輯覆核樣本，數據範圍嚴格限於各卡片所列產品代碼、發行人與會計期間，不構成任何投資建議或買賣依據。
+        追蹤名單僅涵蓋部分公司，申報與貿易資料各有發布時程，不構成任何投資建議或買賣依據。
         <br />
         このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。
       </aside>

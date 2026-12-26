@@ -9,3 +9,6 @@ reports/
 
 # Generated single-file preview (includes bundled React).
 Studio.html
+
+# Validated ESEF originals stay outside public assets.
+/.cache/esef/

@@ -4,6 +4,11 @@ on:
     # 18:37 Taipei, after the US filing day and usual registry update.
     - cron: '37 10 * * *'
   workflow_dispatch:
+    inputs:
+      europe_only:
+        description: Check just the European annual reports
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -16,7 +21,7 @@ jobs:
   refresh:
     if: github.ref == 'refs/heads/main' && github.repository == 'youxunzhangjim-netizen/YFind_Digital_Studio'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -28,20 +33,41 @@ jobs:
         run: |
           python -m pip install --only-binary=:all: --require-hashes -r scripts/markets/requirements.txt
           python -m unittest discover -s scripts/markets -v
+      - name: Determine international refresh window
+        id: periods
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$(date -u +%u)" == 7 ]]; then
+            echo 'enabled=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Refresh each source independently
+        if: ${{ !inputs.europe_only }}
         id: collect
         run: python scripts/markets/daily.py
-      - name: Check international sales on Sundays and manual runs
-        if: ${{ !cancelled() && (steps.collect.outcome == 'success' || steps.collect.outcome == 'failure') }}
+      - name: Check Japanese and Korean sales
+        if: ${{ !cancelled() && steps.periods.outputs.enabled == 'true' && !inputs.europe_only }}
         env:
           EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
           OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
-        run: |
-          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$(date -u +%u)" == 7 ]]; then
-            python scripts/markets/period_feed.py
-          fi
+        run: python scripts/markets/period_feed.py --region asia
+      - name: Restore validated annual reports
+        if: ${{ !cancelled() && steps.periods.outputs.enabled == 'true' }}
+        uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: .cache/esef
+          key: esef-json-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: esef-json-v1-
+      - name: Check European sales by company and reporting period
+        id: europe
+        if: ${{ !cancelled() && steps.periods.outputs.enabled == 'true' }}
+        run: python -u scripts/markets/period_feed.py --region eu
+      - name: Preserve verified reports even after a partial refresh
+        if: ${{ !cancelled() && steps.periods.outputs.enabled == 'true' && hashFiles('.cache/esef/**/*.gz') != '' }}
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: .cache/esef
+          key: esef-json-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Commit verified snapshots even if another source was unavailable
-        if: ${{ !cancelled() && (steps.collect.outcome == 'success' || steps.collect.outcome == 'failure') }}
+        if: ${{ !cancelled() && steps.periods.outcome == 'success' }}
         run: |
           git add -- public/research/{semi,bio}-pulse.js
           if git diff --cached --quiet; then

@@ -3,6 +3,10 @@ Do not mix these snapshots into the manually reviewed metrics.
 Provider credentials are accepted through the environment only.
 """
 from pathlib import Path
+from itertools import groupby
+import argparse
+import zlib
+import esef_io
 from datetime import date, timedelta
 import os,json,re,sys,time,zipfile,csv,io
 import httpx
@@ -168,46 +172,107 @@ def esef(raw,lei,r,end,link,seen):
     return Point(ticker=r['ticker'],sales=one(values),months=12,end=end,currency=r['unit'],basis='IFRS',
                  link=link,source='ESEF',filed=seen)
 
-def europe(client,r,day):
-    lei=EU_LEI.get(r['ticker'],r['identifier'])
-    if not re.fullmatch('[A-Z0-9]{20}',lei):return
-    index=request(client,'https://filings.xbrl.org/api/filings',{'filter[entity.identifier]':lei,'sort':'-period_end'})
-    rows=TypeAdapter(dict).validate_json(index)['data']
-    found={}
-    for item in rows:
-        attr=item['attributes']
-        path=attr.get('json_url','')
-        if not path or not re.fullmatch('/'+lei+r'/[A-Za-z0-9_./-]+\.json',path) or '..' in path:continue
-        end=date.fromisoformat(attr['period_end'])
-        if not 0<=(day-end).days<=1200:continue
-        url='https://filings.xbrl.org'+path
-        point=esef(request(client,url,{}),lei,r,end,url,day)
-        if end in found and found[end].sales!=point.sales:raise ValueError('Ambiguous ESEF reports')
-        found[end]=point
-    if not found:raise ValueError('No eligible ESEF reports')
-    yield from found.values()
+def _read_annual(client, filing, lei, row, day, cache):
+    url = filing.url(lei)
+    path = filing.location(cache, lei)
+    if path.is_file():
+        try:
+            raw, checked = esef_io.read_cache(path, url, filing.period_end, day)
+            return esef(raw, lei, row, filing.period_end, url, checked), 'cache'
+        except (OSError, EOFError, zlib.error, ValueError, KeyError, TypeError, ArithmeticError):
+            print(f"::warning::{row['ticker']} {filing.period_end} invalid cache, fetching again")
+    raw = esef_io.download(client, url)
+    point = esef(raw, lei, row, filing.period_end, url, day)
+    try:
+        esef_io.store(path, url, day, raw)
+    except OSError as exc:
+        print(f"::warning::ESEF {row['ticker']} cache write failed ({type(exc).__name__})")
+    return point, 'download'
 
-def collect(client,day,keys,days=14):
+
+def europe(client, r, day, cache=esef_io.DEFAULT_CACHE, status=None):
+    ticker = r['ticker']
+    lei = EU_LEI.get(ticker, r['identifier'])
+    if status is None:
+        status = {}
+    status.update(download=[], cache=[], skipped=[], latest=None)
+    print(f"ESEF {ticker} checking index", flush=True)
+    filings = esef_io.reports(client, lei, day)
+    status['latest'] = filings[0].period_end
+    # Validate each revision independently. Never pick arbitrarily between conflicting amounts.
+    for end, group in groupby(filings, key=lambda f: f.period_end):
+        checked = []
+        for filing in group:
+            try:
+                checked.append(_read_annual(client, filing, lei, r, day, cache))
+            except (httpx.HTTPError, ValueError, KeyError, TypeError, ArithmeticError, OverflowError) as exc:
+                status['skipped'].append(f"{end} {type(exc).__name__}")
+                print(f"::warning::ESEF {ticker} {end} {type(exc).__name__}, keeping prior observations.", flush=True)
+        if not checked:
+            continue
+        if len({p.sales for p, _ in checked}) != 1:
+            status['skipped'].append(f"{end} conflict")
+            print(f"::warning::ESEF {ticker} {end} conflicting filings, review required.")
+            continue
+        point, source = checked[0]
+        status[source].append(end)
+        print(f"ESEF {ticker} {end} {source} verified {point.currency}", flush=True)
+        yield point
+
+
+def summary(results, folder=PULSE):
+    previous = {}
+    for kind in ('semi', 'bio'):
+        content = (folder / (kind+'-pulse.js')).read_text(encoding='utf8')
+        data = json.loads(content.strip().removeprefix('window.radarPulse = ').removesuffix(';'))
+        for p in TypeAdapter(list[Point]).validate_python(data.get('statements',{}).get('rows',[])):
+            if p.source == 'ESEF':
+                previous.setdefault(p.ticker, set()).add(p.end)
+    lines = ['### European annual reports', '',
+             '| Company | Latest in index | Downloaded | Rechecked from cache | Previously retained | Issues |',
+             '|---|---|---|---|---|---|']
+    def dates(items):
+        return ', '.join(map(str,sorted(items,reverse=True))) or '—'
+    latest_count = 0
+    for ticker, item in results.items():
+        checked = set(item['download'] + item['cache'])
+        latest_count += item['latest'] in checked
+        retained = previous.get(ticker,set()) - checked
+        lines.append(f"| {ticker} | {item['latest'] or '—'} | {dates(item['download'])} | "
+                     f"{dates(item['cache'])} | {dates(retained)} | {', '.join(item['skipped']) or '—'} |")
+    lines.append(f"\nLatest indexed period verified for {latest_count}/{len(results)} companies. "
+                 "Cached reports keep their original retrieval dates.")
+    print('\n'.join(lines),flush=True)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf8") as out:
+            out.write('\n'.join(lines)+'\n')
+    return latest_count
+
+
+def collect(client,day,keys,days=14,*,region="all",results=None,cache=esef_io.DEFAULT_CACHE):
+    if results is None:results={}
     rows=names()
-    if keys['EDINET_API_KEY']:
+    if region!='eu' and keys['EDINET_API_KEY']:
         ids={r['ticker']:r['identifier'] for k,r in rows if r['market']=='JP'}
         yield from japan(client,keys['EDINET_API_KEY'],ids,day,days)
-    else:print('::warning::EDINET key absent. Last confirmed periods retained.')
-    if not keys['OPENDART_API_KEY']:print('::warning::OpenDART key absent. Last confirmed periods retained.')
+    elif region!='eu':print('::warning::EDINET key absent. Last confirmed periods retained.')
+    if region!='eu' and not keys['OPENDART_API_KEY']:print('::warning::OpenDART key absent. Last confirmed periods retained.')
     for _,r in rows:
         try:
-            if r['market']=='EU' and r['ticker']!='ROG.SW':
-                yield from europe(client,r,day)
-            if r['market']=='KR' and keys['OPENDART_API_KEY']:
+            if region!='asia' and r['market']=='EU' and r['ticker']!='ROG.SW':
+                status=results.setdefault(r['ticker'],{})
+                yield from europe(client,r,day,cache,status)
+            if region!='eu' and r['market']=='KR' and keys['OPENDART_API_KEY']:
                 for y in (day.year,day.year-1):
                     for m in reversed(KR_CODES):
                         if date(y,m,1)+timedelta(days=30)>day:continue
                         point=korea(client,keys['OPENDART_API_KEY'],r,y,m)
                         if point:yield point
         except Exception as exc:
+            if r['market']=='EU':results[r['ticker']]['skipped'].append('index '+type(exc).__name__)
             print(f"::warning::{r['ticker']} {type(exc).__name__}, previous reports retained.",flush=True)
 
-def save(points,day,folder=PULSE):
+def save(points,day,folder=PULSE,*,results=None):
     from daily import publish
     lookup={r['ticker']:k for k,r in names()}
     by_kind={'semi':{},'bio':{}}
@@ -226,6 +291,11 @@ def save(points,day,folder=PULSE):
         retained={(p.ticker,p.end,p.months):p for p in previous}
         for key,p in index.items():
             if key in duplicate or key in retained and retained[key].sales!=p.sales:
+                if results is not None and p.ticker in results:
+                    status=results[p.ticker]
+                    for source in ('download','cache'):
+                        if p.end in status[source]:status[source].remove(p.end)
+                    status['skipped'].append(f"{p.end} revision")
                 print('::warning::Review revised amounts for',p.ticker,p.end)
                 continue
             retained.setdefault(key,p)
@@ -238,7 +308,20 @@ def save(points,day,folder=PULSE):
 if __name__=='__main__':
     from datetime import datetime,timezone
     today=datetime.now(timezone.utc).date()
-    with httpx.Client(timeout=22,headers={'User-Agent':'YFind Digital Studio youxunzhangjim@gmail.com'}) as client:
-        fresh=list(collect(client,today,credentials()))
-        if not save(fresh,today):
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--region',choices=('all','asia','eu'),default='all')
+    parser.add_argument('--cache',type=Path,default=esef_io.DEFAULT_CACHE)
+    args=parser.parse_args()
+    results={}
+    with httpx.Client(timeout=22,limits=httpx.Limits(keepalive_expiry=45),
+                      headers={'User-Agent':'YFind Digital Studio youxunzhangjim@gmail.com'}) as client:
+        fresh=list(collect(client,today,credentials(),region=args.region,cache=args.cache,results=results))
+        save(fresh,today,results=results)
+        if results:
+            verified=summary(results)
+            if verified<len(results):
+                print(f'::warning::ESEF latest period incomplete ({verified}/{len(results)}). Check summary.')
+            if not verified:
+                sys.exit('No latest ESEF reports verified. Previous periods retained.')
+        if not fresh:
             sys.exit('No new source responses with eligible financial data. Last verified snapshot retained.')

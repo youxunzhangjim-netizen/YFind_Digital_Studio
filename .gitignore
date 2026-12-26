@@ -12,3 +12,5 @@ Studio.html
 
 # Validated ESEF originals stay outside public assets.
 /.cache/esef/
+
+debug.log

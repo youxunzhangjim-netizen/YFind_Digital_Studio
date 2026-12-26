@@ -33,10 +33,10 @@ export const STUDIO_CONFIG = {
   startingFeeTwd: 3_000,
   startingFeeUsd: 95,
   paymentMethods: {
-    "zh": "付款方式依確認後的報價與產品結帳頁提供；金流介接準備中",
-    "en": "Payment methods follow the confirmed quote and available checkout; integration in progress",
-    "fr": "Paiement selon le devis confirmé et les options disponibles ; intégration en cours",
-    "ja": "確定見積と利用可能な決済画面に従います。決済連携準備中"
+    "zh": "線上產品支援綠界科技 ECPay 新台幣單次信用卡付款（不自動續扣）；客製專案依確認後的報價單執行",
+    "en": "Software licenses support one-time TWD checkout via ECPay (no auto-renewal); custom projects follow the confirmed quote",
+    "fr": "Les licences logicielles prennent en charge le paiement unique en TWD via ECPay (sans renouvellement automatique) ; les projets sur mesure suivent le devis confirmé",
+    "ja": "製品ライセンスはECPayによる台湾ドル単発決済（自動更新なし）に対応。受託開発は確定見積に従います"
 },
 } as const;
 
@@ -461,16 +461,16 @@ export const STUDIO_PRODUCTS: readonly StudioProduct[] = [
     "ja": "料理や調香を楽しむ人"
   },
   "freeTierSummary": {
-    "zh": "目前只提供免費版",
-    "en": "Only the free edition is available",
-    "fr": "Seule la version gratuite est disponible",
-    "ja": "現在は無料版のみ公開中"
+    "zh": "免費探索全部風格與試算；25 項庫存、5 筆日誌、3 份自訂配方",
+    "en": "Free exploration and core calculator; up to 25 pantry items, 5 logs and 3 custom recipes",
+    "fr": "Exploration et calculs de base gratuits ; jusqu'à 25 stocks, 5 notes et 3 recettes",
+    "ja": "全スタイルの探索と基本計算は無料（在庫25件・日誌5件・自作3件まで）"
   },
   "paidPricingLabel": {
-    "zh": "",
-    "en": "",
-    "fr": "",
-    "ja": ""
+    "zh": "Creator Pro NT$220/30天（NT$1,890/年） · R&D Studio NT$760/30天（NT$7,290/年）",
+    "en": "Creator Pro NT$220/30d (NT$1,890/yr) · R&D Studio NT$760/30d (NT$7,290/yr)",
+    "fr": "Creator Pro NT$220/30j (NT$1,890/an) · R&D Studio NT$760/30j (NT$7,290/an)",
+    "ja": "Creator Pro NT$220/30日（NT$1,890/年）・R&D Studio NT$760/30日（NT$7,290/年）"
   },
   "highlights": {
     "zh": [

@@ -151,6 +151,10 @@ def japan(client,key,targets,today,days,cache=None):
 EU_LEI={'BAYN.DE':'549300J4U55H3WP1XT59','IPN.PA':'549300M6SGDPB4Z94P11',
         'MRK.DE':'529900OAREIS0MOPTW25','UCB.BR':'2138008J191VLSGY5A09',
         'SOBI.ST':'549300124Y3MQI87PT35','ZEAL.CO':'549300ITBB1ULBL4CZ12'}
+# The other nine issuers in the European watchlist close in December.
+EU_YEAR_END = {'IFX.DE': '09-30'}
+
+
 def esef(raw,lei,r,end,link,seen):
     from decimal import Decimal
     data=TypeAdapter(dict).validate_json(raw)
@@ -197,7 +201,12 @@ def europe(client, r, day, cache=esef_io.DEFAULT_CACHE, status=None):
         status = {}
     status.update(download=[], cache=[], skipped=[], latest=None)
     print(f"ESEF {ticker} checking index", flush=True)
-    filings = esef_io.reports(client, lei, day)
+    try:
+        filings = esef_io.reports(client, lei, day, EU_YEAR_END.get(ticker, '12-31'))
+    except esef_io.NoAnnualReports as exc:
+        status['skipped'].append(str(exc))
+        print(f"ESEF {ticker} {exc}, previous reports retained.", flush=True)
+        return
     status['latest'] = filings[0].period_end
     # Validate each revision independently. Never pick arbitrarily between conflicting amounts.
     for end, group in groupby(filings, key=lambda f: f.period_end):
@@ -228,9 +237,17 @@ def summary(results, folder=PULSE):
         for p in TypeAdapter(list[Point]).validate_python(data.get('statements',{}).get('rows',[])):
             if p.source == 'ESEF':
                 previous.setdefault(p.ticker, set()).add(p.end)
+    # The research page can also show manually checked issuer statements.
+    # Never count these as newly retrieved or as a successful ESEF call.
+    pdf = {r['ticker']:date.fromisoformat(r['latest']['end']) for _,r in names()
+           if r.get('source') == 'Annual report'}
+    annual = load(SCHEMA / 'europeAnnual.2026-12.json')
+    pdf.update({r['ticker']:date.fromisoformat(annual['end']) for r in annual['reports']})
     lines = ['### European annual reports', '',
-             '| Company | Latest in index | Downloaded | Rechecked from cache | Previously retained | Issues |',
-             '|---|---|---|---|---|---|']
+             'An empty index means the request succeeded but there were no filings. '
+             'Interim statements are excluded. Prior observations are not counted as new.', '',
+             '| Company | Latest annual period in index | Downloaded | Rechecked from cache | Previously retained | Reviewed PDF on site | Issues |',
+             '|---|---|---|---|---|---|---|']
     def dates(items):
         return ', '.join(map(str,sorted(items,reverse=True))) or '—'
     latest_count = 0
@@ -239,8 +256,9 @@ def summary(results, folder=PULSE):
         latest_count += item['latest'] in checked
         retained = previous.get(ticker,set()) - checked
         lines.append(f"| {ticker} | {item['latest'] or '—'} | {dates(item['download'])} | "
-                     f"{dates(item['cache'])} | {dates(retained)} | {', '.join(item['skipped']) or '—'} |")
-    lines.append(f"\nLatest indexed period verified for {latest_count}/{len(results)} companies. "
+                     f"{dates(item['cache'])} | {dates(retained)} | "
+                     f"{pdf.get(ticker, '—')} | {', '.join(item['skipped']) or '—'} |")
+    lines.append(f"\nLatest indexed annual period verified for {latest_count}/{len(results)} companies. "
                  "Cached reports keep their original retrieval dates.")
     print('\n'.join(lines),flush=True)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

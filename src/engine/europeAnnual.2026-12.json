@@ -1,0 +1,60 @@
+{
+  "asOf": "2026-12-26",
+  "end": "2025-12-31",
+  "previousEnd": "2024-12-31",
+  "reports": [
+    {
+      "ticker": "BAYN.DE",
+      "link": "https://reports.bayer.com/annual-report-2025/en/_assets/downloads/financial-statements-bayer-ar25.pdf#page=1",
+      "sha256": "3b2fe106ea799a1e39b35bb4ee2fb37b78f1197f1a945471ada590f19344a6a9",
+      "line": "Net sales",
+      "current": 45575000000,
+      "previous": 46606000000,
+      "unit": "EUR"
+    },
+    {
+      "ticker": "MRK.DE",
+      "link": "https://www.reports.emdgroup.com/en/annualreport/2025/_assets/downloads/cfs-consolidated-financial-statements-emd-ar25.pdf#page=2",
+      "sha256": "53cd83dfb96e412ca9ab019a509d1bef2defc73dc3aa598bd5f0adbf876f1133",
+      "line": "Net sales",
+      "current": 21102000000,
+      "previous": 21156000000,
+      "unit": "EUR"
+    },
+    {
+      "ticker": "UCB.BR",
+      "link": "https://www.ucb.com/sites/default/files/2026-02/IAR_2025_Financial_Statements.pdf#page=15",
+      "sha256": "bf5d7fa047ec4d039662ce7a0bc3a6422e12105976c650bb8bf31024897a0cfa",
+      "line": "Revenue",
+      "current": 7741000000,
+      "previous": 6152000000,
+      "unit": "EUR"
+    },
+    {
+      "ticker": "IPN.PA",
+      "link": "https://www.ipsen.com/wp-content/uploads/2026/04/EN_IPSEN-SA_UNIVERSAL-REGISTRATION-DOCUMENT-2025.pdf#page=90",
+      "sha256": "7ba4f003c8d98b07d5171bcd09c67934b237a8f91b191050ddd793c68ad013e6",
+      "line": "Revenue",
+      "current": 3929200000,
+      "previous": 3574500000,
+      "unit": "EUR"
+    },
+    {
+      "ticker": "SOBI.ST",
+      "link": "https://www.sobi.com/sites/sobi/files/pr/202603260876-1.pdf#page=96",
+      "sha256": "51c2b4349948a99634e51ce78b44874a423397371dc8c67ac84d42888dac9e30",
+      "line": "Total revenue",
+      "current": 28238000000,
+      "previous": 26027000000,
+      "unit": "SEK"
+    }
+  ],
+  "comparisonPrecision": [
+    {
+      "ticker": "ASM.AS",
+      "period": "2024-12-31",
+      "presentedIn": "2025-12-31",
+      "decimals": -5
+    }
+  ]
+}

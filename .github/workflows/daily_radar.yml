@@ -39,6 +39,11 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$(date -u +%u)" == 7 ]]; then
             echo 'enabled=true' >> "$GITHUB_OUTPUT"
           fi
+          # A weekly job can start more than seven days after the previous save.
+          # Restore midweek too, without contacting the register or publishing any data.
+          if [[ "$(date -u +%u)" == 3 ]]; then
+            echo 'retain=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Refresh each source independently
         if: ${{ !inputs.europe_only }}
         id: collect
@@ -50,7 +55,7 @@ jobs:
           OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
         run: python scripts/markets/period_feed.py --region asia
       - name: Restore validated annual reports
-        if: ${{ !cancelled() && steps.periods.outputs.enabled == 'true' }}
+        if: ${{ !cancelled() && (steps.periods.outputs.enabled == 'true' || steps.periods.outputs.retain == 'true') }}
         uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
         with:
           path: .cache/esef
@@ -61,7 +66,7 @@ jobs:
         if: ${{ !cancelled() && steps.periods.outputs.enabled == 'true' }}
         run: python -u scripts/markets/period_feed.py --region eu
       - name: Preserve verified reports even after a partial refresh
-        if: ${{ !cancelled() && steps.periods.outputs.enabled == 'true' && hashFiles('.cache/esef/**/*.gz') != '' }}
+        if: ${{ !cancelled() && steps.europe.outcome != 'skipped' && steps.periods.outputs.enabled == 'true' && hashFiles('.cache/esef/**/*.gz') != '' }}
         uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
         with:
           path: .cache/esef

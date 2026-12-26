@@ -23,6 +23,10 @@ MAX_AGE_DAYS = 1200
 DEFAULT_CACHE = Path(__file__).resolve().parents[2] / ".cache" / "esef"
 
 
+class NoAnnualReports(ValueError):
+    """The index was reachable, but contains no eligible annual reports."""
+
+
 class Filing(BaseModel):
     period_end: date
     json_url: str
@@ -96,20 +100,26 @@ def download(client: httpx.Client, url: str, params: dict | None = None) -> byte
     raise RuntimeError("No HTTP attempts configured")
 
 
-def reports(client: httpx.Client, lei: str, today: date) -> list[Filing]:
+def reports(client: httpx.Client, lei: str, today: date, year_end: str = "12-31") -> list[Filing]:
     if not re.fullmatch("[A-Z0-9]{20}", lei):
         raise ValueError("Invalid ESEF identifier")
     raw = download(client, INDEX, {"filter[entity.identifier]": lei, "sort": "-period_end"})
     candidates = {}
-    for item in Index.model_validate_json(raw).data:
+    records = Index.model_validate_json(raw).data
+    if not records:
+        raise NoAnnualReports("empty index")
+    for item in records:
         attr = item.get("attributes")
         if not isinstance(attr, dict) or not attr.get("json_url"):
             continue
         filing = Filing.model_validate(attr)
-        if 0 <= (today - filing.period_end).days <= MAX_AGE_DAYS:
+        # The Danish registry also includes quarters and half years. Use the period
+        # in the index, not the filename, then require a full year in the facts.
+        if (filing.period_end.strftime("%m-%d") == year_end
+                and 0 <= (today - filing.period_end).days <= MAX_AGE_DAYS):
             candidates[filing.url(lei)] = filing
     if not candidates:
-        raise ValueError("No eligible ESEF reports")
+        raise NoAnnualReports("no eligible annual period")
     return sorted(candidates.values(), key=lambda f: f.period_end, reverse=True)
 
 

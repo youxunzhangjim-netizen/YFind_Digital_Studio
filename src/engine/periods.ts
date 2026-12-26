@@ -2,6 +2,26 @@ import {z} from 'zod';
 import type {Company} from './research';
 import {filingLink} from './radarPulse';
 import {accounts} from './evidence';
+import annualSnapshot from './europeAnnual.2026-12.json';
+
+// These are reviewed comparative columns from issuer PDFs, separate from live ESEF observations.
+const issuerOrigins: Record<string,string>={
+  'MRK.DE':'www.reports.emdgroup.com','BAYN.DE':'reports.bayer.com',
+  'UCB.BR':'www.ucb.com','IPN.PA':'www.ipsen.com','SOBI.ST':'www.sobi.com'
+};
+const annualData=z.object({
+  end:z.iso.date(),previousEnd:z.iso.date(),asOf:z.iso.date(),
+  reports:z.array(z.object({
+    ticker:z.string(),link:z.url(),sha256:z.string().regex(/^[a-f0-9]{64}$/),
+    unit:z.enum(['EUR','SEK']),line:z.enum(['Net sales','Revenue','Total revenue']),current:z.int().nonnegative(),previous:z.int().nonnegative()
+  }).refine(r=>/^https:\/\/[a-z.]+\/[\w./-]+\.pdf#page=[1-9]\d*$/.test(r.link)&&
+    !r.link.includes('..')&&new URL(r.link).host===issuerOrigins[r.ticker]&&r.unit===(r.ticker==='SOBI.ST'?'SEK':'EUR'))),
+  comparisonPrecision:z.array(z.object({
+    ticker:z.string(),period:z.iso.date(),presentedIn:z.iso.date(),decimals:z.int().min(-6).max(0)
+  }))
+}).refine(a=>a.asOf>=a.end && a.previousEnd===String(Number(a.end.slice(0,4))-1)+a.end.slice(4) &&
+  new Set(a.reports.map(r=>r.ticker)).size===a.reports.length).parse(annualSnapshot);
+
 
 const safeOrigins={
   OpenDART:/^https:\/\/dart\.fss\.or\.kr\/dsaf001\/main\.do\?rcpNo=\d{14}$/,
@@ -58,11 +78,27 @@ export function revenueSeries(c:Company,extra:Extra):PeriodRow[]{
       const value=r?(i?r.previous:r.latest).sales:(i?v!.previous:v!.latest).revenue;
       const matching=out.find(x=>x.end===end&&x.months===months&&x.source===source);
       if(matching){
-        if(value!==null&&matching.sales!==value)matching.sales=null;
+        // A comparative column may be rounded more coarsely than the original year's filing.
+        // Only accept rounding documented for this specific issuer, filing and fiscal period.
+        const precision=source==='ESEF'&&i===1&&r?annualData.comparisonPrecision.find(x=>
+          x.ticker===c.ticker&&x.period===end&&x.presentedIn===r.latest.end):undefined;
+        const unit=precision?10**(-precision.decimals):1;
+        if(value!==null&&matching.sales!==null&&Math.round(matching.sales/unit)*unit!==value)matching.sales=null;
         continue;
       }
       const link=links[i===1&&(v?.market==='KR'||r?.market==='KR')?1:0]??links[0];
       out.push({source,basis,end,months,sales:value,currency:(r??v)!.unit,link});
+    }
+  }
+  const issuer=v?.market==='EU'?annualData.reports.find(a=>a.ticker===c.ticker):undefined;
+  if(issuer){
+    // Don't splice an interim sales line or a different source into an annual revenue comparison.
+    const pair=[[annualData.end,issuer.current],[annualData.previousEnd,issuer.previous]] as const;
+    const covered=pair.every(([end,sales])=>out.some(p=>p.source==='ESEF'&&p.end===end&&
+      p.months===12&&p.currency===issuer.unit&&p.sales===sales));
+    if(!covered)for(const [end,sales] of pair){
+      out.push({end,months:12,currency:issuer.unit,sales,source:'Annual report',
+        basis:'IFRS · '+issuer.line,link:issuer.link});
     }
   }
   return out.sort((a,b)=>b.end.localeCompare(a.end)||a.months-b.months);

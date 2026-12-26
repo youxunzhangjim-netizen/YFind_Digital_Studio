@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {describe,expect,it} from 'vitest';
+import {regional} from './regional';
 import {parsePulse} from './radarPulse';
 import {companies,type Company} from './research';
 import {annualGrowth,peers,revenueSeries,supplements,type PeriodRow} from './periods';
@@ -30,6 +31,33 @@ describe('revenue comparisons',()=>{
   it('rejects unsafe external evidence',()=>{
     const raw={statements:{asOf:now.end,rows:[{...now,ticker:'123456.KS',filed:now.end,source:'OpenDART',currency:'KRW',basis:'K-IFRS CFS',link:'https://example.com'}]}};
     expect(supplements.safeParse(raw).success).toBe(false);
+  });
+  it('accepts the known rounded ASM comparative but hides a real discrepancy',()=>{
+    const local=regional.rows.find(x=>x.ticker==='ASM.AS')!;
+    const test=(sales:number)=>{
+      const item={ticker:local.ticker,source:'ESEF',currency:'EUR',months:12,basis:'IFRS',sales,
+        filed:'2026-12-26',end:local.previous.end,link:local.links[0]};
+      return revenueSeries({...base,ticker:local.ticker,local},
+        supplements.parse({statements:{asOf:item.filed,rows:[item]}})).find(p=>p.end===item.end)?.sales;
+    };
+    expect(test(2932724000)).toBe(2932724000);
+    expect(test(2932800000)).toBeNull();
+  });
+  it('keeps reviewed annual income statements apart from interim and ESEF data',()=>{
+    const raw=JSON.parse(readFileSync('public/research/bio-pulse.js','utf8').split(' = ')[1].trim().slice(0,-1));
+    const all=companies(raw,parsePulse(raw,true),true);
+    for(const [ticker,sales] of Object.entries({'BAYN.DE':45575000000,'MRK.DE':21102000000,
+      'IPN.PA':3929200000,'UCB.BR':7741000000,'SOBI.ST':28238000000})){
+      const c=all.find(v=>v.ticker===ticker)!;
+      const series=revenueSeries(c,{}).filter(r=>r.source==='Annual report');
+      expect(series).toHaveLength(2);
+      expect(series[0]).toMatchObject({end:'2025-12-31',sales,months:12,currency:ticker==='SOBI.ST'?'SEK':'EUR'});
+      expect(series[0].link).toMatch(/\.pdf#page=\d+$/);
+      const rows=series.map(r=>({...r,ticker,source:'ESEF',basis:'IFRS',filed:'2026-12-26',
+        link:'https://filings.xbrl.org/549300J4U55H3WP1XT59/example.json'}));
+      const extra=supplements.parse({statements:{rows,asOf:'2026-12-26'}});
+      expect(revenueSeries(c,extra).some(r=>r.source==='Annual report')).toBe(false);
+    }
   });
   for(const bio of [false,true])it('keeps each of 100 '+(bio?'biotech':'semiconductor')+' profiles distinct',()=>{
     const raw=JSON.parse(readFileSync('public/research/'+(bio?'bio':'semi')+'-pulse.js','utf8').split(' = ')[1].trim().slice(0,-1));

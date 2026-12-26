@@ -123,3 +123,22 @@ class EuropeTests(unittest.TestCase):
         self.assertEqual(len(self.calls),10)
         self.assertNotIn('ROG.SW',results)
         self.assertEqual(len({r.url.params['filter[entity.identifier]'] for r in self.calls}),10)
+        self.assertTrue(all(item["skipped"]==["empty index"] for item in results.values()))
+
+    def test_newer_interim_filings_are_not_treated_as_missing_years(self):
+        quarter=filing(2026)
+        attr=quarter["attributes"]
+        attr["period_end"]="2026-09-30"
+        attr["json_url"]=attr["json_url"].replace("12-31","09-30")
+        index={"data":[quarter,filing()]}
+        status={}
+        with self.client(index,report(),index,{"data":[quarter]}) as c:
+            annual=list(feed.europe(c,ISSUER,DAY,self.cache,status))
+            self.assertEqual(status["latest"],date(2025,12,31))
+            self.assertEqual(status["skipped"],[])
+            self.assertEqual([p.end for p in annual],[date(2025,12,31)])
+            dates=[r.period_end for r in io.reports(c,LEI,DAY,feed.EU_YEAR_END["IFX.DE"])]
+            self.assertEqual(dates,[date(2026,9,30)])
+            with self.assertRaisesRegex(io.NoAnnualReports,"no eligible annual"):
+                io.reports(c,LEI,DAY)
+        self.assertEqual(len(self.calls),4)
